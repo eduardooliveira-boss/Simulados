@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulado de Matemática</title>
+    
+    <!-- Biblioteca KaTeX para renderizar fórmulas matemáticas -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #f0f4f8;
+            color: #1e293b;
+            display: flex;
+            justify-content: center;
+            padding: 20px;
+            margin: 0;
+        }
+        .container {
+            background-color: #ffffff;
+            max-width: 720px;
+            width: 100%;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+        }
+        h1 {
+            color: #1e3a8a;
+            text-align: center;
+            margin-top: 0;
+            margin-bottom: 15px;
+        }
+        .instrucoes {
+            background-color: #e0e7ff;
+            padding: 14px 16px;
+            border-radius: 8px;
+            font-size: 0.95em;
+            margin-bottom: 20px;
+            color: #1e3a8a;
+            line-height: 1.5;
+        }
+        .painel-controles {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 25px;
+        }
+        @media (max-width: 600px) {
+            .painel-controles {
+                grid-template-columns: 1fr;
+            }
+        }
+        .campo label {
+            display: block;
+            font-weight: 600;
+            margin-bottom: 6px;
+            font-size: 0.9em;
+        }
+        .campo input, .campo select {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #cbd5e1;
+            border-radius: 6px;
+            font-size: 15px;
+            box-sizing: border-box;
+            background-color: #fff;
+        }
+        .questao {
+            margin-bottom: 22px;
+            padding: 18px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            background-color: #f8fafc;
+        }
+        .meta-questao {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+            font-size: 0.8em;
+        }
+        .badge-fonte {
+            background-color: #dbeafe;
+            color: #1e40af;
+            padding: 3px 8px;
+            border-radius: 4px;
+            font-weight: bold;
+        }
+        .badge-tema {
+            color: #64748b;
+            font-weight: 600;
+        }
+        .enunciado {
+            font-weight: 600;
+            margin-top: 0;
+            margin-bottom: 12px;
+            font-size: 1.05em;
+            line-height: 1.5;
+        }
+        .img-questao {
+            max-width: 100%;
+            max-height: 300px;
+            display: block;
+            margin: 12px auto;
+            border-radius: 6px;
+            border: 1px solid #cbd5e1;
+        }
+        .opcao {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin: 8px 0;
+            cursor: pointer;
+            padding: 8px 10px;
+            border-radius: 6px;
+            border: 1px solid transparent;
+            transition: background 0.15s;
+        }
+        .opcao:hover {
+            background-color: #e2e8f0;
+        }
+        .letra-opcao {
+            font-weight: bold;
+            color: #1e3a8a;
+            min-width: 22px;
+        }
+        button {
+            width: 100%;
+            padding: 14px;
+            background-color: #2563eb;
+            color: white;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 10px;
+            transition: background 0.2s;
+        }
+        button:hover {
+            background-color: #1d4ed8;
+        }
+        .btn-secundario {
+            background-color: #64748b;
+            margin-top: 12px;
+        }
+        .btn-secundario:hover {
+            background-color: #475569;
+        }
+        .erro-msg {
+            display: none;
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #f87171;
+            border-radius: 8px;
+            text-align: center;
+            font-weight: 600;
+            line-height: 1.5;
+        }
+        #tela-aprovado {
+            display: none;
+            text-align: center;
+            padding: 40px 25px;
+            border: 3px dashed #16a34a;
+            border-radius: 12px;
+            background-color: #f0fdf4;
+        }
+        #tela-aprovado h2 {
+            color: #15803d;
+            font-size: 2em;
+            margin-bottom: 10px;
+        }
+        .btn-imprimir {
+            background-color: #16a34a;
+            margin-top: 25px;
+        }
+        .btn-imprimir:hover {
+            background-color: #15803d;
+        }
+        #carregando {
+            text-align: center;
+            padding: 30px;
+            color: #64748b;
+            font-weight: bold;
+        }
+
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #tela-aprovado, #tela-aprovado * {
+                visibility: visible;
+            }
+            #tela-aprovado {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+                box-sizing: border-box;
+            }
+            .btn-imprimir {
+                display: none !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <div id="carregando">Carregando banco de questões...</div>
+
+    <!-- SEÇÃO DO TESTE -->
+    <div id="area-teste" style="display: none;">
+        <h1>Simulado de Matemática</h1>
+        <div class="instrucoes">
+            Responda às <strong id="texto-qtd-questoes">10 questões</strong> sorteadas abaixo. Você precisa acertar <strong id="texto-minimo">pelo menos 70%</strong> para liberar seu comprovante de aprovação.
+        </div>
+
+        <div class="painel-controles">
+            <div class="campo">
+                <label for="nomeAluno">Nome completo do aluno:</label>
+                <input type="text" id="nomeAluno" placeholder="Digite seu nome completo...">
+            </div>
+            <div class="campo">
+                <label for="filtroTema">Filtrar por tema:</label>
+                <select id="filtroTema" onchange="sortearERenderizar()">
+                    <option value="TODOS">Todos os temas (Misto)</option>
+                </select>
+            </div>
+        </div>
+
+        <div id="lista-questoes"></div>
+
+        <button onclick="corrigirTeste()">Verificar Respostas</button>
+        <div id="mensagem-erro" class="erro-msg"></div>
+    </div>
+
+    <!-- SEÇÃO FINAL (DESBLOQUEADA APENAS SE APROVADO) -->
+    <div id="tela-aprovado">
+        <h2>OK, você conseguiu!</h2>
+        <p style="font-size: 1.2em;">Parabéns, <strong id="nome-certificado"></strong>!</p>
+        <p>Você concluiu o Simulado de Matemática (<span id="tema-certificado"></span>) com sucesso.</p>
+        <p style="font-size: 1.15em; margin-top: 15px;">
+            Pontuação obtida: <strong id="nota-certificado"></strong> de <span id="total-certificado"></span> questões (<strong id="percentual-certificado"></strong>).
+        </p>
+        <p style="font-size: 0.9em; color: #555; margin-top: 20px;" id="data-certificado"></p>
+
+        <button class="btn-imprimir" onclick="window.print()">🖨️ Imprimir / Salvar Comprovante</button>
+    </div>
+</div>
+
+<script>
+    // CONFIGURAÇÕES PRINCIPAIS
+    const MAX_QUESTOES = 10;          // Quantidade máxima de questões por prova
+    const PERCENTUAL_APROVACAO = 0.70; // 0.70 = 70% de acertos necessários
+
+    let bancoCompleto = [];
+    let questoesAtuais = [];
+
+    function embaralhar(array) {
+        const copia = [...array];
+        for (let i = copia.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [copia[i], copia[j]] = [copia[j], copia[i]];
+        }
+        return copia;
+    }
+
+    async function iniciarAplicacao() {
+        try {
+            const resposta = await fetch('questoes.json?v=' + new Date().getTime());
+            if (!resposta.ok) throw new Error('Falha ao carregar JSON');
+            
+            bancoCompleto = await resposta.json();
+            
+            preencherFiltroTemas();
+            sortearERenderizar();
+
+            document.getElementById('carregando').style.display = 'none';
+            document.getElementById('area-teste').style.display = 'block';
+        } catch (erro) {
+            document.getElementById('carregando').innerHTML = 
+                `<span style="color: #991b1b;">Erro ao carregar o banco de questões. Verifique se o arquivo <b>questoes.json</b> está válido e na mesma pasta no GitHub.</span>`;
+        }
+    }
+
+    function preencherFiltroTemas() {
+        const select = document.getElementById('filtroTema');
+        const temasUnicos = [...new Set(bancoCompleto.map(q => q.tema).filter(Boolean))].sort();
+        
+        temasUnicos.forEach(tema => {
+            const option = document.createElement('option');
+            option.value = tema;
+            option.innerText = tema;
+            select.appendChild(option);
+        });
+    }
+
+    function sortearERenderizar() {
+        const temaEscolhido = document.getElementById('filtroTema').value;
+        const msgErro = document.getElementById('mensagem-erro');
+        msgErro.style.display = 'none';
+
+        const filtradas = temaEscolhido === 'TODOS' 
+            ? bancoCompleto 
+            : bancoCompleto.filter(q => q.tema === temaEscolhido);
+
+        const qtdSorteada = Math.min(MAX_QUESTOES, filtradas.length);
+        const minimoAcertos = Math.ceil(qtdSorteada * PERCENTUAL_APROVACAO);
+
+        document.getElementById('texto-qtd-questoes').innerText = `${qtdSorteada} questões`;
+        document.getElementById('texto-minimo').innerText = `pelo menos ${minimoAcertos} de ${qtdSorteada} (${Math.round(PERCENTUAL_APROVACAO * 100)}%)`;
+
+        const selecionadas = embaralhar(filtradas).slice(0, qtdSorteada);
+
+        questoesAtuais = selecionadas.map(q => {
+            const opcoesComStatus = q.opcoes.map((texto, idx) => ({
+                texto: texto,
+                ehCorreta: idx === q.correta
+            }));
+            return {
+                fonte: q.fonte || '',
+                tema: q.tema || '',
+                imagem: q.imagem || '',
+                pergunta: q.pergunta,
+                opcoes: embaralhar(opcoesComStatus)
+            };
+        });
+
+        renderizarQuestoes();
+    }
+
+    function renderizarQuestoes() {
+        const container = document.getElementById('lista-questoes');
+        container.innerHTML = '';
+        const letras = ['A', 'B', 'C', 'D', 'E'];
+
+        questoesAtuais.forEach((q, index) => {
+            const divQuestao = document.createElement('div');
+            divQuestao.className = 'questao';
+
+            const metaHTML = (q.fonte || q.tema) ? `
+                <div class="meta-questao">
+                    ${q.fonte ? `<span class="badge-fonte">${q.fonte}</span>` : '<span></span>'}
+                    ${q.tema ? `<span class="badge-tema">${q.tema}</span>` : ''}
+                </div>
+            ` : '';
+
+            const imagemHTML = q.imagem ? `<img src="${q.imagem}" alt="Figura da questão ${index + 1}" class="img-questao">` : '';
+
+            let opcoesHTML = '';
+            q.opcoes.forEach((op, opIndex) => {
+                const letra = letras[opIndex] || '';
+                opcoesHTML += `
+                    <label class="opcao">
+                        <input type="radio" name="q${index}" value="${op.ehCorreta ? 'certo' : 'errado'}">
+                        <span class="letra-opcao">${letra})</span>
+                        <span>${op.texto}</span>
+                    </label>
+                `;
+            });
+
+            divQuestao.innerHTML = `
+                ${metaHTML}
+                <p class="enunciado">${index + 1}) ${q.pergunta}</p>
+                ${imagemHTML}
+                ${opcoesHTML}
+            `;
+            container.appendChild(divQuestao);
+        });
+
+        // Renderiza as fórmulas matemáticas com KaTeX após inserir no HTML
+        if (window.renderMathInElement) {
+            renderMathInElement(container, {
+                delimiters: [
+                    {left: '$$', right: '$$', display: true},
+                    {left: '$', right: '$', display: false}
+                ]
+            });
+        }
+    }
+
+    function corrigirTeste() {
+        const nome = document.getElementById('nomeAluno').value.trim();
+        const msgErro = document.getElementById('mensagem-erro');
+
+        if (nome === "") {
+            msgErro.style.display = "block";
+            msgErro.innerText = "Por favor, digite seu nome completo antes de enviar.";
+            return;
+        }
+
+        let acertos = 0;
+        const total = questoesAtuais.length;
+        const minimoAcertos = Math.ceil(total * PERCENTUAL_APROVACAO);
+
+        for (let i = 0; i < total; i++) {
+            const marcada = document.querySelector(`input[name="q${i}"]:checked`);
+            if (!marcada) {
+                msgErro.style.display = "block";
+                msgErro.innerText = `Você ainda não respondeu a questão ${i + 1}.`;
+                return;
+            }
+            if (marcada.value === "certo") {
+                acertos++;
+            }
+        }
+
+        if (acertos >= minimoAcertos) {
+            const temaSelecionado = document.getElementById('filtroTema');
+            const nomeTema = temaSelecionado.options[temaSelecionado.selectedIndex].text;
+            const percentual = Math.round((acertos / total) * 100);
+
+            document.getElementById('area-teste').style.display = "none";
+            document.getElementById('tela-aprovado').style.display = "block";
+
+            document.getElementById('nome-certificado').innerText = nome;
+            document.getElementById('tema-certificado').innerText = nomeTema;
+            document.getElementById('nota-certificado').innerText = acertos;
+            document.getElementById('total-certificado').innerText = total;
+            document.getElementById('percentual-certificado').innerText = `${percentual}%`;
+            
+            const hoje = new Date();
+            document.getElementById('data-certificado').innerText = "Concluído em: " + hoje.toLocaleDateString('pt-BR');
+        } else {
+            msgErro.style.display = "block";
+            msgErro.innerHTML = `Você acertou ${acertos} de ${total} (mínimo necessário: ${minimoAcertos} acertos).<br>Revise seus cálculos e tente novamente ou sorteie novas questões!
+            <button type="button" class="btn-secundario" onclick="sortearERenderizar()">Sortear Novas Questões</button>`;
+        }
+    }
+
+    // Garante que o KaTeX esteja carregado antes de iniciar
+    window.addEventListener('DOMContentLoaded', iniciarAplicacao);
+</script>
+
+</body>
+</html>
