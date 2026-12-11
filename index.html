@@ -5,6 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Simulado SAEB - Matemática 5º Ano</title>
     <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -69,6 +70,12 @@
                     </svg>
                     <span id="texto-btn-professor">Banco de Questões (Professor)</span>
                 </button>
+                <button id="btn-dashboard" onclick="abrirDashboard()" class="text-xs sm:text-sm bg-emerald-500/90 hover:bg-emerald-500 text-white font-semibold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 shadow-sm">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
+                    </svg>
+                    <span>Estatísticas</span>
+                </button>
             </div>
         </div>
     </header>
@@ -86,7 +93,7 @@
                     Olá, estudante! Pronto para treinar para o SAEB?
                 </h2>
                 <p class="text-slate-600 max-w-2xl mx-auto text-base sm:text-lg mb-8 leading-relaxed">
-                    Vamos sortear <strong>10 questões diferentes</strong> sobre mapas, formas geométricas, medidas, frações, gráficos e números. No final, você verá sua pontuação, dicas gentis para cada questão e o que vale a pena revisar!
+                    Escolha a quantidade de questões (de <strong>5 a 30</strong>) sobre mapas, formas geométricas, medidas, frações, gráficos e números. No final, você verá sua pontuação, dicas gentis para cada questão e o que vale a pena revisar!
                 </p>
 
                 <!-- Cartões de destaque -->
@@ -94,8 +101,8 @@
                     <div class="bg-blue-50/80 border border-blue-100 p-4 rounded-2xl flex items-start gap-3">
                         <span class="text-2xl">🎲</span>
                         <div>
-                            <h3 class="font-bold text-blue-900 text-sm">10 Questões Sorteadas</h3>
-                            <p class="text-xs text-blue-700 mt-0.5">Cada tentativa traz desafios variados do 5º ano.</p>
+                            <h3 class="font-bold text-blue-900 text-sm">5 a 30 Questões</h3>
+                            <p class="text-xs text-blue-700 mt-0.5">Você escolhe o tamanho do desafio em cada rodada.</p>
                         </div>
                     </div>
                     <div class="bg-emerald-50/80 border border-emerald-100 p-4 rounded-2xl flex items-start gap-3">
@@ -115,22 +122,38 @@
                 </div>
 
                 <!-- Formulário de entrada -->
-                <div class="max-w-md mx-auto bg-slate-50 p-5 rounded-2xl border border-slate-200 mb-6">
-                    <label for="input-nome-aluno" class="block text-left text-sm font-semibold text-slate-700 mb-2">
-                        Como você se chama? <span class="text-slate-400 font-normal">(opcional)</span>
-                    </label>
-                    <input type="text" id="input-nome-aluno" placeholder="Digite seu nome aqui..." class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-slate-800 bg-white text-base">
+                <div class="max-w-md mx-auto bg-slate-50 p-5 rounded-2xl border border-slate-200 mb-6 space-y-4">
+                    <div>
+                        <label for="input-nome-aluno" class="block text-center text-sm font-semibold text-slate-700 mb-2">
+                            Como você se chama? <span class="text-slate-400 font-normal">(opcional)</span>
+                        </label>
+                        <input type="text" id="input-nome-aluno" placeholder="Digite seu nome aqui..." style="text-align: center;" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-slate-800 bg-white text-base text-center font-medium">
+                    </div>
+
+                    <div class="pt-2 border-t border-slate-200/80">
+                        <div class="flex items-center justify-between mb-2">
+                            <label for="input-qtd-questoes" class="text-sm font-semibold text-slate-700">Quantidade de questões:</label>
+                            <span id="badge-qtd-escolhida" class="bg-blue-600 text-white font-display font-bold text-sm px-3 py-0.5 rounded-full">10 questões</span>
+                        </div>
+                        <input type="range" id="input-qtd-questoes" min="5" max="30" value="10" step="1" oninput="atualizarQtdEscolhida(this.value)" class="w-full accent-blue-600 cursor-pointer h-2 bg-slate-200 rounded-lg">
+                        <div class="flex justify-between text-[11px] font-semibold text-slate-400 mt-1">
+                            <span>5 (Rápido)</span>
+                            <span>10 (Padrão)</span>
+                            <span>20 (Médio)</span>
+                            <span>30 (Completo)</span>
+                        </div>
+                    </div>
                 </div>
 
                 <button onclick="iniciarSimulado()" class="bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-display font-bold text-lg sm:text-xl px-8 py-4 rounded-2xl shadow-lg shadow-blue-600/25 transition inline-flex items-center gap-3">
-                    <span>Iniciar Teste de 10 Questões</span>
+                    <span id="texto-btn-iniciar">Iniciar Teste de 10 Questões</span>
                     <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
                         <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
                     </svg>
                 </button>
 
                 <p class="text-xs text-slate-400 mt-5">
-                    Banco atual com <span id="contador-banco-inicio" class="font-semibold text-slate-600">28</span> questões ilustradas • Baseado na Jornada SAEB 5º Ano
+                    Banco atual com <span id="contador-banco-inicio" class="font-semibold text-slate-600">32</span> questões ilustradas • Baseado na Jornada SAEB 5º Ano
                 </p>
             </div>
         </section>
@@ -237,7 +260,7 @@
 
                 <!-- Mapa visual de acertos e erros -->
                 <div class="max-w-xl mx-auto">
-                    <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">Resumo das 10 Questões</p>
+                    <p id="titulo-mapa-respostas" class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">Resumo das Questões</p>
                     <div id="mapa-respostas" class="grid grid-cols-5 sm:grid-cols-10 gap-2"></div>
                 </div>
 
@@ -247,7 +270,7 @@
                         <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                             <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
                         </svg>
-                        <span>Fazer Novo Teste (Sortear outras 10)</span>
+                        <span>Fazer Novo Teste (Sortear outras)</span>
                     </button>
                     <button onclick="window.print()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-5 py-3.5 rounded-2xl transition flex items-center gap-2">
                         <span>🖨️ Imprimir Resultado</span>
@@ -279,29 +302,34 @@
             <!-- Botão inferior para refazer -->
             <div class="text-center pt-4 pb-8 no-print">
                 <button onclick="iniciarSimulado()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-8 py-4 rounded-2xl shadow-lg transition inline-flex items-center gap-2">
-                    <span>🎲 Sortear Novo Simulado de 10 Questões</span>
+                    <span>🎲 Sortear Novo Simulado</span>
                 </button>
             </div>
         </section>
 
-        <!-- TELA 4: MODO PROFESSOR (BANCO DE QUESTÕES) -->
+        <!-- TELA 4: MODO PROFESSOR (BANCO DE QUESTÕES E IMPORTAÇÃO) -->
         <section id="tela-professor" class="hidden fade-in space-y-6">
             <div class="bg-white rounded-3xl shadow-md border border-slate-200 p-6 sm:p-8">
                 <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100">
                     <div>
                         <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">Painel Pedagógico</span>
                         <h2 class="text-2xl font-bold text-slate-800 mt-2">Banco de Questões (SAEB 5º Ano)</h2>
-                        <p class="text-sm text-slate-600">Total de <strong id="total-questoes-prof">28</strong> questões disponíveis para o sorteio aleatório.</p>
+                        <p class="text-sm text-slate-600">Total de <strong id="total-questoes-prof">32</strong> questões disponíveis para o sorteio aleatório. <span id="status-nuvem-prof" class="text-xs text-emerald-600 font-semibold"></span></p>
                     </div>
-                    <button onclick="voltarInicio()" class="bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition">
-                        ← Voltar para Tela do Aluno
-                    </button>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="exportarBancoJSON()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold px-4 py-2.5 rounded-xl transition">
+                            ⬇️ Exportar Banco (JSON)
+                        </button>
+                        <button onclick="voltarInicio()" class="bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition">
+                            ← Voltar para Tela do Aluno
+                        </button>
+                    </div>
                 </div>
 
-                <!-- Formulário rápido para o professor adicionar uma questão extra na sessão -->
-                <details class="bg-blue-50/70 border border-blue-200 rounded-2xl p-4 mb-6">
+                <!-- Formulário rápido para o professor adicionar uma questão extra -->
+                <details class="bg-blue-50/70 border border-blue-200 rounded-2xl p-4 mb-4">
                     <summary class="font-bold text-blue-900 cursor-pointer select-none flex items-center gap-2">
-                        <span>➕ Adicionar Nova Questão ao Banco</span>
+                        <span>➕ Adicionar Nova Questão Individualmente</span>
                     </summary>
                     <form onsubmit="adicionarQuestaoProfessor(event)" class="mt-4 space-y-3 text-sm">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -361,6 +389,31 @@
                     </form>
                 </details>
 
+                <!-- Importação em Lote via JSON ou CSV -->
+                <details class="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-4 mb-6">
+                    <summary class="font-bold text-indigo-900 cursor-pointer select-none flex items-center gap-2">
+                        <span>📥 Importar Várias Questões de Uma Vez (JSON ou CSV)</span>
+                    </summary>
+                    <div class="mt-4 space-y-3 text-sm">
+                        <p class="text-slate-600 text-xs leading-relaxed">
+                            Cole abaixo um texto em formato <strong>JSON</strong> ou <strong>CSV</strong> (separado por ponto e vírgula <code class="bg-white px-1.5 py-0.5 rounded border">Tema;Enunciado;OpA;OpB;OpC;OpD;IndiceCorreta(0a3);ExplicacaoAcerto;DicaErro</code>) ou carregue um arquivo:
+                        </p>
+                        <div class="flex flex-wrap items-center gap-2">
+                            <input type="file" id="arquivo-importacao" accept=".json,.csv,.txt" onchange="lerArquivoImportacao(event)" class="text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-indigo-600 file:text-white hover:file:bg-indigo-700 cursor-pointer">
+                            <button type="button" onclick="preencherExemploImportacao()" class="text-xs text-indigo-700 underline hover:text-indigo-900">
+                                Ver exemplo de formato
+                            </button>
+                        </div>
+                        <textarea id="texto-importacao" rows="4" placeholder='[{"tema":"Frações","enunciado":"Quanto é 1/2 + 1/2?","opcoes":["1","2","1/4","0"],"correta":0,"explicacaoAcerto":"Duas metades formam 1 inteiro!","dicaErro":"Some os numeradores e mantenha o denominador 2."}]' class="w-full p-3 rounded-xl border border-slate-300 bg-white font-mono text-xs"></textarea>
+                        <div class="flex items-center justify-between gap-3">
+                            <span id="feedback-importacao" class="text-xs font-semibold"></span>
+                            <button type="button" onclick="processarImportacaoLote()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-5 py-2.5 rounded-xl transition">
+                                Importar Questões
+                            </button>
+                        </div>
+                    </div>
+                </details>
+
                 <!-- Filtro por tema no modo professor -->
                 <div class="mb-4 flex flex-wrap items-center gap-2">
                     <label for="filtro-tema-prof" class="text-sm font-semibold text-slate-600">Filtrar por tema:</label>
@@ -373,6 +426,116 @@
             </div>
         </section>
 
+        <!-- TELA 5: DASHBOARD ESTATÍSTICO -->
+        <section id="tela-dashboard" class="hidden fade-in space-y-6">
+            <div class="bg-white rounded-3xl shadow-md border border-slate-200 p-6 sm:p-8">
+                <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100">
+                    <div>
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">Indicadores e Desempenho</span>
+                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 mt-2">Dashboard Estatístico das Avaliações</h2>
+                        <p class="text-sm text-slate-600">Acompanhe o desempenho dos alunos, taxa de acerto por questão e temas com maior dificuldade.</p>
+                    </div>
+                    <div class="flex flex-wrap gap-2">
+                        <button onclick="exportarRelatorioCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold px-4 py-2.5 rounded-xl transition flex items-center gap-1.5 shadow-sm">
+                            <span>📊 Exportar Relatório (CSV)</span>
+                        </button>
+                        <button onclick="voltarInicio()" class="bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition">
+                            ← Voltar
+                        </button>
+                    </div>
+                </div>
+
+                <!-- KPIs Principais -->
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+                    <div class="bg-blue-50/80 border border-blue-100 rounded-2xl p-4">
+                        <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Avaliações Realizadas</span>
+                        <p id="kpi-total-avaliacoes" class="text-3xl font-display font-bold text-blue-950 mt-1">0</p>
+                        <span class="text-xs text-blue-700">Total de testes concluídos</span>
+                    </div>
+                    <div class="bg-emerald-50/80 border border-emerald-100 rounded-2xl p-4">
+                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Média Geral de Acertos</span>
+                        <p id="kpi-media-geral" class="text-3xl font-display font-bold text-emerald-950 mt-1">0%</p>
+                        <span id="kpi-media-nota" class="text-xs text-emerald-700">Aproveitamento médio</span>
+                    </div>
+                    <div class="bg-rose-50/80 border border-rose-100 rounded-2xl p-4">
+                        <span class="text-xs font-bold uppercase tracking-wider text-rose-600">Questão Mais Difícil</span>
+                        <p id="kpi-mais-dificil" class="text-lg font-display font-bold text-rose-950 mt-1 truncate">-</p>
+                        <span id="kpi-mais-dificil-taxa" class="text-xs text-rose-700">Menor taxa de acerto</span>
+                    </div>
+                    <div class="bg-amber-50/80 border border-amber-100 rounded-2xl p-4">
+                        <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Questão Mais Fácil</span>
+                        <p id="kpi-mais-facil" class="text-lg font-display font-bold text-amber-950 mt-1 truncate">-</p>
+                        <span id="kpi-mais-facil-taxa" class="text-xs text-amber-800">Maior taxa de acerto</span>
+                    </div>
+                </div>
+
+                <!-- Gráficos Interativos (Chart.js) -->
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+                        <h3 class="font-bold text-slate-800 text-base mb-1">Distribuição de Notas dos Participantes</h3>
+                        <p class="text-xs text-slate-500 mb-4">Quantidade de avaliações por faixa de aproveitamento (%)</p>
+                        <div class="relative h-64">
+                            <canvas id="grafico-distribuicao"></canvas>
+                        </div>
+                    </div>
+                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
+                        <h3 class="font-bold text-slate-800 text-base mb-1">Desempenho Médio por Tema</h3>
+                        <p class="text-xs text-slate-500 mb-4">Percentual de acertos em cada bloco de conteúdo</p>
+                        <div class="relative h-64">
+                            <canvas id="grafico-temas"></canvas>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tabela de Desempenho por Questão Específica -->
+                <div class="mb-8">
+                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
+                        <div>
+                            <h3 class="font-bold text-slate-800 text-lg">Indicadores por Questão Específica</h3>
+                            <p class="text-xs text-slate-500">Ordenado das questões com menor taxa de acerto (mais difíceis) para as mais fáceis.</p>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-700 text-xs uppercase">
+                                    <th class="py-3 px-4 font-bold">ID</th>
+                                    <th class="py-3 px-4 font-bold">Tema</th>
+                                    <th class="py-3 px-4 font-bold">Enunciado Resumido</th>
+                                    <th class="py-3 px-4 font-bold text-center">Respostas</th>
+                                    <th class="py-3 px-4 font-bold text-center">Acertos</th>
+                                    <th class="py-3 px-4 font-bold text-center">Taxa de Acerto</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabela-questoes-estatisticas" class="divide-y divide-slate-200 bg-white">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Histórico de Participantes -->
+                <div>
+                    <h3 class="font-bold text-slate-800 text-lg mb-3">Histórico Recente de Participantes</h3>
+                    <div class="overflow-x-auto border border-slate-200 rounded-2xl">
+                        <table class="w-full text-left border-collapse text-sm">
+                            <thead>
+                                <tr class="bg-slate-100 text-slate-700 text-xs uppercase">
+                                    <th class="py-3 px-4 font-bold">Data / Hora</th>
+                                    <th class="py-3 px-4 font-bold">Estudante</th>
+                                    <th class="py-3 px-4 font-bold text-center">Questões</th>
+                                    <th class="py-3 px-4 font-bold text-center">Acertos</th>
+                                    <th class="py-3 px-4 font-bold text-center">Nota (%)</th>
+                                    <th class="py-3 px-4 font-bold">Temas para Revisar</th>
+                                </tr>
+                            </thead>
+                            <tbody id="tabela-historico-alunos" class="divide-y divide-slate-200 bg-white">
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
     </main>
 
     <!-- Rodapé -->
@@ -380,7 +543,11 @@
         Simulado SAEB • Matemática 5º Ano • Material de apoio pedagógico
     </footer>
 
-    <script>
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+        import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
         // =========================================================================
         // DICAS DE ESTUDO POR TEMA (Para o Relatório Pedagógico Final)
         // =========================================================================
@@ -945,20 +1112,188 @@
                 correta: 1,
                 explicacaoAcerto: "Perfeito! Maçã teve 22 votos e Uva teve 14 votos. A diferença entre eles é 22 - 14 = 8 alunos.",
                 dicaErro: "Sempre que a pergunta pedir 'quanto a mais', fazemos uma subtração: pegue o valor da Maçã (22) e subtraia o da Uva (14): 22 - 14 = 8."
+            },
+            {
+                id: 29,
+                tema: "Números Decimais",
+                enunciado: "Mariana comprou uma maçã por R$ 2,35 e uma banana por R$ 1,45. Quanto ela gastou no total?",
+                svg: null,
+                opcoes: ["R$ 3,70", "R$ 3,80", "R$ 4,80", "R$ 3,90"],
+                correta: 1,
+                explicacaoAcerto: "Muito bem! Somando 2,35 + 1,45 com vírgula embaixo de vírgula, obtemos R$ 3,80.",
+                dicaErro: "Alinhe as vírgulas: 5 + 5 = 10 centavos (fica 0 e sobe 1); 1 + 3 + 4 = 8 décimos; 2 + 1 = 3 reais. Total: R$ 3,80."
+            },
+            {
+                id: 30,
+                tema: "Proporcionalidade",
+                enunciado: "Uma impressora imprime 15 páginas em 1 minuto. Mantendo esse mesmo ritmo, quantas páginas ela imprimirá em 4 minutos?",
+                svg: null,
+                opcoes: ["45 páginas", "60 páginas", "75 páginas", "30 páginas"],
+                correta: 1,
+                explicacaoAcerto: "Excelente! Como o tempo quadruplicou (4 minutos), multiplicamos 15 × 4 = 60 páginas.",
+                dicaErro: "Se em 1 minuto saem 15 páginas, em 4 minutos teremos 15 + 15 + 15 + 15 = 60 páginas."
+            },
+            {
+                id: 31,
+                tema: "Gráficos e Tabelas",
+                enunciado: "A tabela mostra os pontos de dois times em um campeonato: Time Azul (18 pontos no 1º turno e 24 no 2º turno) e Time Verde (21 pontos no 1º turno e 19 no 2º turno). Qual time fez mais pontos no total e quantos pontos ele fez?",
+                svg: null,
+                opcoes: [
+                    "Time Azul, com 42 pontos",
+                    "Time Verde, com 40 pontos",
+                    "Time Azul, com 40 pontos",
+                    "Empataram com 42 pontos"
+                ],
+                correta: 0,
+                explicacaoAcerto: "Perfeito! Time Azul fez 18 + 24 = 42 pontos, enquanto o Time Verde fez 21 + 19 = 40 pontos.",
+                dicaErro: "Some os dois turnos de cada time separadamente: Azul (18 + 24 = 42) e Verde (21 + 19 = 40). O Azul venceu com 42 pontos!"
+            },
+            {
+                id: 32,
+                tema: "Unidades de Tempo",
+                enunciado: "Um jogo de futebol tem dois tempos de 45 minutos cada, mais 15 minutos de intervalo. Qual é a duração total desse evento em horas e minutos?",
+                svg: null,
+                opcoes: [
+                    "1 hora e 30 minutos",
+                    "1 hora e 45 minutos",
+                    "2 horas e 05 minutos",
+                    "1 hora e 15 minutos"
+                ],
+                correta: 1,
+                explicacaoAcerto: "Mandou bem! 45 + 45 + 15 = 105 minutos. Tirando 60 minutos (1 hora), sobram 45 minutos: 1h 45min.",
+                dicaErro: "Some todos os minutos: 45 + 45 + 15 = 105 minutos. Como 1 hora tem 60 minutos, 105 - 60 = 45 minutos, ou seja, 1 hora e 45 minutos."
             }
         ];
 
         // =========================================================================
-        // ESTADO DA APLICAÇÃO
+        // ESTADO DA APLICAÇÃO E PERSISTÊNCIA FIREBASE
         // =========================================================================
         let nomeAluno = "";
+        let quantidadeDesejada = 10;
         let questoesSorteio = [];
         let respostasAluno = [];
         let indiceAtual = 0;
 
+        let historicoAvaliacoes = [];
+        let chartDistribuicao = null;
+        let chartTemas = null;
+
+        let db = null;
+        let auth = null;
+        let currentUser = null;
+        const appId = typeof __app_id !== 'undefined' ? __app_id : 'saeb-matematica-5ano';
+
+        async function inicializarFirebase() {
+            try {
+                if (typeof __firebase_config === 'undefined') return;
+                const firebaseConfig = JSON.parse(__firebase_config);
+                const app = initializeApp(firebaseConfig);
+                auth = getAuth(app);
+                db = getFirestore(app);
+
+                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+                    await signInWithCustomToken(auth, __initial_auth_token);
+                } else {
+                    await signInAnonymously(auth);
+                }
+
+                onAuthStateChanged(auth, (user) => {
+                    currentUser = user;
+                    if (user) {
+                        escutarDadosNuvem();
+                    }
+                });
+            } catch (err) {
+                console.warn("Modo offline ativo (Firebase indisponível):", err);
+            }
+        }
+
+        function escutarDadosNuvem() {
+            if (!db || !currentUser) return;
+
+            // Escuta avaliações realizadas
+            const refAvaliacoes = collection(db, 'artifacts', appId, 'public', 'data', 'avaliacoes');
+            onSnapshot(refAvaliacoes, (snapshot) => {
+                const lista = [];
+                snapshot.forEach(doc => {
+                    lista.push({ idDoc: doc.id, ...doc.data() });
+                });
+                lista.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+                historicoAvaliacoes = lista;
+
+                if (!document.getElementById('tela-dashboard').classList.contains('hidden')) {
+                    renderizarDashboard();
+                }
+            }, (error) => {
+                console.error("Erro ao ler avaliações:", error);
+            });
+
+            // Escuta questões extras adicionadas pelo professor
+            const refQuestoesExtras = collection(db, 'artifacts', appId, 'public', 'data', 'questoes_extras');
+            onSnapshot(refQuestoesExtras, (snapshot) => {
+                let adicionadas = 0;
+                snapshot.forEach(doc => {
+                    const q = doc.data();
+                    if (!BANCO_QUESTOES.some(existente => existente.id === q.id)) {
+                        BANCO_QUESTOES.push(q);
+                        adicionadas++;
+                    }
+                });
+                if (adicionadas > 0) {
+                    atualizarLimitesQuantidade();
+                    if (!document.getElementById('tela-professor').classList.contains('hidden')) {
+                        renderizarBancoProfessor();
+                    }
+                }
+                const statusEl = document.getElementById('status-nuvem-prof');
+                if (statusEl) statusEl.innerText = "• Sincronizado com a nuvem";
+            }, (error) => {
+                console.error("Erro ao ler questões extras:", error);
+            });
+        }
+
+        async function salvarAvaliacaoNuvem(registro) {
+            historicoAvaliacoes.unshift(registro);
+            if (!db || !currentUser) return;
+            try {
+                const refAvaliacoes = collection(db, 'artifacts', appId, 'public', 'data', 'avaliacoes');
+                await addDoc(refAvaliacoes, registro);
+            } catch (err) {
+                console.error("Erro ao salvar avaliação:", err);
+            }
+        }
+
+        async function salvarQuestaoExtraNuvem(questao) {
+            if (!db || !currentUser) return;
+            try {
+                const refQuestoesExtras = collection(db, 'artifacts', appId, 'public', 'data', 'questoes_extras');
+                await addDoc(refQuestoesExtras, questao);
+            } catch (err) {
+                console.error("Erro ao salvar questão na nuvem:", err);
+            }
+        }
+
         // =========================================================================
-        // FUNÇÕES DE SORTEIO INTELIGENTE (Garante variedade máxima de temas)
+        // FUNÇÕES DE SORTEIO INTELIGENTE (5 a 30 questões variadas)
         // =========================================================================
+        function atualizarQtdEscolhida(valor) {
+            quantidadeDesejada = parseInt(valor, 10);
+            document.getElementById('badge-qtd-escolhida').innerText = `${quantidadeDesejada} questões`;
+            document.getElementById('texto-btn-iniciar').innerText = `Iniciar Teste de ${quantidadeDesejada} Questões`;
+        }
+
+        function atualizarLimitesQuantidade() {
+            const slider = document.getElementById('input-qtd-questoes');
+            const maxDisponivel = Math.min(30, BANCO_QUESTOES.length);
+            slider.max = maxDisponivel;
+            if (quantidadeDesejada > maxDisponivel) {
+                quantidadeDesejada = maxDisponivel;
+                slider.value = maxDisponivel;
+                atualizarQtdEscolhida(maxDisponivel);
+            }
+            document.getElementById('contador-banco-inicio').innerText = BANCO_QUESTOES.length;
+        }
+
         function embaralhar(lista) {
             const arr = [...lista];
             for (let i = arr.length - 1; i > 0; i--) {
@@ -968,36 +1303,36 @@
             return arr;
         }
 
-        function sortear10QuestoesVariadas() {
-            // Agrupa por tema para garantir que o simulado misture temas distintos primeiro
+        function sortearQuestoesVariadas(qtd) {
+            const alvo = Math.min(qtd, BANCO_QUESTOES.length);
             const porTema = {};
             BANCO_QUESTOES.forEach(q => {
                 if (!porTema[q.tema]) porTema[q.tema] = [];
                 porTema[q.tema].push(q);
             });
 
-            const temasEmbaralhados = embaralhar(Object.keys(porTema));
             const escolhidas = [];
             const idsUsados = new Set();
 
-            // Pega 1 questão aleatória de cada tema até completar 10
-            for (const tema of temasEmbaralhados) {
-                if (escolhidas.length >= 10) break;
-                const opcoesTema = embaralhar(porTema[tema]);
-                const q = opcoesTema[0];
-                escolhidas.push(q);
-                idsUsados.add(q.id);
-            }
+            // Distribui em rodadas pelos temas para garantir diversidade máxima
+            while (escolhidas.length < alvo) {
+                let adicionouNestaRodada = false;
+                const temasEmbaralhados = embaralhar(Object.keys(porTema));
 
-            // Se houver menos de 10 temas, completa com outras questões não usadas
-            if (escolhidas.length < 10) {
-                const restantes = embaralhar(BANCO_QUESTOES.filter(q => !idsUsados.has(q.id)));
-                while (escolhidas.length < 10 && restantes.length > 0) {
-                    escolhidas.push(restantes.pop());
+                for (const tema of temasEmbaralhados) {
+                    if (escolhidas.length >= alvo) break;
+                    const disponiveisNoTema = embaralhar(porTema[tema].filter(q => !idsUsados.has(q.id)));
+                    if (disponiveisNoTema.length > 0) {
+                        const q = disponiveisNoTema[0];
+                        escolhidas.push(q);
+                        idsUsados.add(q.id);
+                        adicionouNestaRodada = true;
+                    }
                 }
+                if (!adicionouNestaRodada) break;
             }
 
-            // Embaralha a ordem final das 10 questões e também embaralha as alternativas
+            // Embaralha a ordem final das questões e das alternativas
             return embaralhar(escolhidas).map(q => {
                 const alternativasComIndice = q.opcoes.map((texto, idx) => ({
                     texto,
@@ -1022,12 +1357,13 @@
             document.getElementById('tela-teste').classList.add('hidden');
             document.getElementById('tela-resultado').classList.add('hidden');
             document.getElementById('tela-professor').classList.add('hidden');
+            document.getElementById('tela-dashboard').classList.add('hidden');
         }
 
         function voltarInicio() {
             esconderTodasTelas();
             document.getElementById('tela-inicio').classList.remove('hidden');
-            document.getElementById('contador-banco-inicio').innerText = BANCO_QUESTOES.length;
+            atualizarLimitesQuantidade();
             document.getElementById('texto-btn-professor').innerText = "Banco de Questões (Professor)";
         }
 
@@ -1037,7 +1373,7 @@
                 nomeAluno = inputNome.value.trim();
             }
 
-            questoesSorteio = sortear10QuestoesVariadas();
+            questoesSorteio = sortearQuestoesVariadas(quantidadeDesejada);
             respostasAluno = new Array(questoesSorteio.length).fill(null);
             indiceAtual = 0;
 
@@ -1048,9 +1384,6 @@
             window.scrollTo({ top: 0, behavior: 'smooth' });
         }
 
-        // =========================================================================
-        // RENDERIZAÇÃO DA QUESTÃO DURANTE O TESTE
-        // =========================================================================
         function renderizarQuestaoAtual() {
             const q = questoesSorteio[indiceAtual];
             const total = questoesSorteio.length;
@@ -1062,7 +1395,7 @@
             document.getElementById('status-respondidas').innerText = `${respondidas} de ${total} respondidas`;
             document.getElementById('barra-progresso').style.width = `${((indiceAtual + 1) / total) * 100}%`;
 
-            // Bolinhas de navegação
+            // Mini-navegador de bolinhas
             const containerBolinhas = document.getElementById('bolinhas-navegacao');
             containerBolinhas.innerHTML = '';
             questoesSorteio.forEach((_, idx) => {
@@ -1074,7 +1407,7 @@
                     renderizarQuestaoAtual();
                 };
 
-                let classes = "w-7 h-7 rounded-full text-xs font-bold transition flex items-center justify-center ";
+                let classes = "w-7 h-7 rounded-full text-xs font-bold transition ";
                 if (idx === indiceAtual) {
                     classes += "bg-blue-600 text-white ring-2 ring-blue-300 scale-110";
                 } else if (respostasAluno[idx] !== null) {
@@ -1231,6 +1564,7 @@
             document.getElementById('placar-estrelas').innerText = estrelas;
 
             // Mapa visual de acertos/erros
+            document.getElementById('titulo-mapa-respostas').innerText = `Resumo das ${total} Questões`;
             const mapaDiv = document.getElementById('mapa-respostas');
             mapaDiv.innerHTML = '';
             detalhesQuestoes.forEach(item => {
@@ -1242,6 +1576,23 @@
                 mapaDiv.appendChild(card);
             });
 
+            // Registra estatísticas da avaliação no Firestore e histórico
+            const registroEstatistico = {
+                nome: nomeAluno || "Estudante Anônimo",
+                dataFormatada: new Date().toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }),
+                timestamp: Date.now(),
+                totalQuestoes: total,
+                acertos: acertos,
+                percentual: percentual,
+                temasRevisar: Object.keys(errosPorTema),
+                respostasDetalhadas: detalhesQuestoes.map(d => ({
+                    questaoId: d.questao.id,
+                    tema: d.questao.tema,
+                    acertou: d.acertou
+                }))
+            };
+            salvarAvaliacaoNuvem(registroEstatistico);
+
             // Plano de Estudos ("O que estudar mais")
             const listaRec = document.getElementById('lista-recomendacoes');
             const msgIncentivo = document.getElementById('mensagem-incentivo-final');
@@ -1251,7 +1602,7 @@
             if (temasComErro.length === 0) {
                 document.getElementById('titulo-plano-estudos').innerText = "Missão Cumprida! Nenhuma pendência de estudo";
                 document.getElementById('subtitulo-plano-estudos').innerText = "Você acertou todos os temas sorteados nesta rodada!";
-                msgIncentivo.innerHTML = `🎉 <strong>Continue assim${saudacaoNome}!</strong> Que tal clicar em <em>"Fazer Novo Teste"</em> para enfrentar outras 10 questões diferentes do banco e testar seus conhecimentos em novos temas do SAEB?`;
+                msgIncentivo.innerHTML = `🎉 <strong>Continue assim${saudacaoNome}!</strong> Que tal clicar em <em>"Fazer Novo Teste"</em> para enfrentar outras ${total} questões diferentes do banco e testar seus conhecimentos em novos temas do SAEB?`;
             } else {
                 document.getElementById('titulo-plano-estudos').innerText = "O que você deve estudar mais";
                 document.getElementById('subtitulo-plano-estudos').innerText =
@@ -1413,8 +1764,9 @@
 
         function adicionarQuestaoProfessor(e) {
             e.preventDefault();
+            const novoId = BANCO_QUESTOES.reduce((max, q) => Math.max(max, q.id), 0) + 1;
             const nova = {
-                id: BANCO_QUESTOES.length + 1,
+                id: novoId,
                 tema: document.getElementById('nova-tema').value,
                 enunciado: document.getElementById('nova-enunciado').value.trim(),
                 svg: null,
@@ -1430,10 +1782,361 @@
             };
 
             BANCO_QUESTOES.push(nova);
+            salvarQuestaoExtraNuvem(nova);
             e.target.reset();
             alternarModoProfessor();
             alternarModoProfessor();
         }
+
+        // =========================================================================
+        // IMPORTAÇÃO EM LOTE (JSON / CSV) E EXPORTAÇÃO DO BANCO
+        // =========================================================================
+        function preencherExemploImportacao() {
+            const exemplo = [
+                {
+                    tema: "Frações",
+                    enunciado: "Ana comeu 2/5 de uma pizza. Que fração da pizza sobrou?",
+                    opcoes: ["3/5", "2/5", "1/5", "5/5"],
+                    correta: 0,
+                    explicacaoAcerto: "Isso mesmo! A pizza inteira tem 5/5. Tirando 2/5, sobram 3/5.",
+                    dicaErro: "Subtraia 2 partes de um total de 5 partes iguais: 5 - 2 = 3, ou seja, 3/5."
+                }
+            ];
+            document.getElementById('texto-importacao').value = JSON.stringify(exemplo, null, 2);
+        }
+
+        function lerArquivoImportacao(event) {
+            const arquivo = event.target.files[0];
+            if (!arquivo) return;
+            const leitor = new FileReader();
+            leitor.onload = (e) => {
+                document.getElementById('texto-importacao').value = e.target.result;
+            };
+            leitor.readAsText(arquivo, 'UTF-8');
+        }
+
+        function processarImportacaoLote() {
+            const bruto = document.getElementById('texto-importacao').value.trim();
+            const feedback = document.getElementById('feedback-importacao');
+            if (!bruto) {
+                feedback.className = "text-xs font-semibold text-rose-600";
+                feedback.innerText = "Cole um JSON ou CSV antes de importar.";
+                return;
+            }
+
+            let novasLista = [];
+            try {
+                if (bruto.startsWith('[') || bruto.startsWith('{')) {
+                    const parsed = JSON.parse(bruto);
+                    const arr = Array.isArray(parsed) ? parsed : [parsed];
+                    novasLista = arr.map(item => ({
+                        tema: item.tema || "Números Naturais",
+                        enunciado: String(item.enunciado || "").trim(),
+                        svg: item.svg || null,
+                        opcoes: Array.isArray(item.opcoes) ? item.opcoes.map(String) : [],
+                        correta: parseInt(item.correta ?? 0, 10),
+                        explicacaoAcerto: item.explicacaoAcerto || "Excelente! Você resolveu corretamente.",
+                        dicaErro: item.dicaErro || "Releia o enunciado com atenção e refaça os cálculos passo a passo."
+                    })).filter(q => q.enunciado && q.opcoes.length >= 2);
+                } else {
+                    // Formato CSV separado por ponto e vírgula
+                    const linhas = bruto.split(/\r?\n/).filter(l => l.trim() !== "");
+                    linhas.forEach(linha => {
+                        const cols = linha.split(';').map(c => c.trim());
+                        if (cols.length >= 7 && cols[1].toLowerCase() !== "enunciado") {
+                            novasLista.push({
+                                tema: cols[0] || "Números Naturais",
+                                enunciado: cols[1],
+                                svg: null,
+                                opcoes: [cols[2], cols[3], cols[4], cols[5]],
+                                correta: Math.min(3, Math.max(0, parseInt(cols[6], 10) || 0)),
+                                explicacaoAcerto: cols[7] || "Muito bem! Resposta correta.",
+                                dicaErro: cols[8] || "Revise os dados do problema e tente novamente."
+                            });
+                        }
+                    });
+                }
+
+                if (novasLista.length === 0) {
+                    throw new Error("Nenhuma questão válida encontrada.");
+                }
+
+                let proximoId = BANCO_QUESTOES.reduce((max, q) => Math.max(max, q.id), 0) + 1;
+                novasLista.forEach(q => {
+                    q.id = proximoId++;
+                    BANCO_QUESTOES.push(q);
+                    salvarQuestaoExtraNuvem(q);
+                });
+
+                feedback.className = "text-xs font-semibold text-emerald-700";
+                feedback.innerText = `✅ ${novasLista.length} ${novasLista.length === 1 ? 'questão importada' : 'questões importadas'} com sucesso!`;
+                document.getElementById('texto-importacao').value = "";
+                atualizarLimitesQuantidade();
+                renderizarBancoProfessor();
+            } catch (err) {
+                feedback.className = "text-xs font-semibold text-rose-600";
+                feedback.innerText = `Erro ao importar: verifique a estrutura do JSON ou CSV (${err.message}).`;
+            }
+        }
+
+        function exportarBancoJSON() {
+            const dados = JSON.stringify(BANCO_QUESTOES, null, 2);
+            const blob = new Blob([dados], { type: "application/json;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = "banco_questoes_saeb_5ano.json";
+            link.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // =========================================================================
+        // DASHBOARD ESTATÍSTICO E EXPORTAÇÃO CSV
+        // =========================================================================
+        function abrirDashboard() {
+            esconderTodasTelas();
+            document.getElementById('tela-dashboard').classList.remove('hidden');
+            document.getElementById('texto-btn-professor').innerText = "Banco de Questões (Professor)";
+            renderizarDashboard();
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        function renderizarDashboard() {
+            const totalAvaliacoes = historicoAvaliacoes.length;
+            document.getElementById('kpi-total-avaliacoes').innerText = totalAvaliacoes;
+
+            // Calcula média geral
+            const mediaGeral = totalAvaliacoes > 0
+                ? Math.round(historicoAvaliacoes.reduce((acc, item) => acc + (item.percentual || 0), 0) / totalAvaliacoes)
+                : 0;
+            document.getElementById('kpi-media-geral').innerText = `${mediaGeral}%`;
+            document.getElementById('kpi-media-nota').innerText = totalAvaliacoes > 0
+                ? `Média em ${totalAvaliacoes} ${totalAvaliacoes === 1 ? 'avaliação' : 'avaliações'}`
+                : "Aguardando avaliações";
+
+            // Consolida estatísticas por questão e por tema
+            const statsQuestoes = {};
+            BANCO_QUESTOES.forEach(q => {
+                statsQuestoes[q.id] = {
+                    id: q.id,
+                    tema: q.tema,
+                    enunciado: q.enunciado,
+                    totalRespostas: 0,
+                    acertos: 0
+                };
+            });
+
+            const statsTemas = {};
+            historicoAvaliacoes.forEach(av => {
+                (av.respostasDetalhadas || []).forEach(r => {
+                    if (statsQuestoes[r.questaoId]) {
+                        statsQuestoes[r.questaoId].totalRespostas++;
+                        if (r.acertou) statsQuestoes[r.questaoId].acertos++;
+                    }
+                    const temaNome = r.tema || "Outros";
+                    if (!statsTemas[temaNome]) statsTemas[temaNome] = { total: 0, acertos: 0 };
+                    statsTemas[temaNome].total++;
+                    if (r.acertou) statsTemas[temaNome].acertos++;
+                });
+            });
+
+            const listaStatsQuestoes = Object.values(statsQuestoes).map(s => ({
+                ...s,
+                taxa: s.totalRespostas > 0 ? Math.round((s.acertos / s.totalRespostas) * 100) : null
+            }));
+
+            const respondidas = listaStatsQuestoes.filter(s => s.totalRespostas > 0);
+            if (respondidas.length > 0) {
+                const ordenadasPorDificuldade = [...respondidas].sort((a, b) => a.taxa - b.taxa);
+                const maisDificil = ordenadasPorDificuldade[0];
+                const maisFacil = ordenadasPorDificuldade[ordenadasPorDificuldade.length - 1];
+
+                document.getElementById('kpi-mais-dificil').innerText = `Q#${maisDificil.id} • ${maisDificil.tema}`;
+                document.getElementById('kpi-mais-dificil-taxa').innerText = `${maisDificil.taxa}% de acerto (${maisDificil.acertos}/${maisDificil.totalRespostas})`;
+
+                document.getElementById('kpi-mais-facil').innerText = `Q#${maisFacil.id} • ${maisFacil.tema}`;
+                document.getElementById('kpi-mais-facil-taxa').innerText = `${maisFacil.taxa}% de acerto (${maisFacil.acertos}/${maisFacil.totalRespostas})`;
+            } else {
+                document.getElementById('kpi-mais-dificil').innerText = "Sem dados";
+                document.getElementById('kpi-mais-dificil-taxa').innerText = "Realize um teste para medir";
+                document.getElementById('kpi-mais-facil').innerText = "Sem dados";
+                document.getElementById('kpi-mais-facil-taxa').innerText = "Realize um teste para medir";
+            }
+
+            // Renderiza Tabela de Questões (mais difíceis no topo, depois não respondidas)
+            const tbodyQuestoes = document.getElementById('tabela-questoes-estatisticas');
+            tbodyQuestoes.innerHTML = '';
+            const ordenadasTabela = [...listaStatsQuestoes].sort((a, b) => {
+                if (a.taxa === null && b.taxa === null) return a.id - b.id;
+                if (a.taxa === null) return 1;
+                if (b.taxa === null) return -1;
+                return a.taxa - b.taxa;
+            });
+
+            ordenadasTabela.forEach(q => {
+                const tr = document.createElement('tr');
+                tr.className = "hover:bg-slate-50 transition";
+
+                let badgeTaxa = `<span class="text-xs text-slate-400 font-medium">Não sorteada</span>`;
+                if (q.taxa !== null) {
+                    const corBadge = q.taxa < 50
+                        ? "bg-rose-100 text-rose-800"
+                        : q.taxa < 80
+                            ? "bg-amber-100 text-amber-800"
+                            : "bg-emerald-100 text-emerald-800";
+                    badgeTaxa = `<span class="text-xs font-bold px-2.5 py-1 rounded-full ${corBadge}">${q.taxa}%</span>`;
+                }
+
+                tr.innerHTML = `
+                    <td class="py-3 px-4 font-bold text-slate-700">#${q.id}</td>
+                    <td class="py-3 px-4 font-medium text-indigo-700 whitespace-nowrap">${q.tema}</td>
+                    <td class="py-3 px-4 text-slate-600 max-w-md truncate" title="${q.enunciado}">${q.enunciado}</td>
+                    <td class="py-3 px-4 text-center font-semibold text-slate-700">${q.totalRespostas}</td>
+                    <td class="py-3 px-4 text-center font-semibold text-emerald-700">${q.acertos}</td>
+                    <td class="py-3 px-4 text-center">${badgeTaxa}</td>
+                `;
+                tbodyQuestoes.appendChild(tr);
+            });
+
+            // Renderiza Histórico de Participantes
+            const tbodyAlunos = document.getElementById('tabela-historico-alunos');
+            tbodyAlunos.innerHTML = '';
+            if (historicoAvaliacoes.length === 0) {
+                tbodyAlunos.innerHTML = `<tr><td colspan="6" class="py-6 px-4 text-center text-slate-400">Nenhuma avaliação concluída ainda. Faça um simulado para ver os indicadores aqui!</td></tr>`;
+            } else {
+                historicoAvaliacoes.slice(0, 30).forEach(av => {
+                    const tr = document.createElement('tr');
+                    tr.className = "hover:bg-slate-50 transition";
+                    const temasTexto = (av.temasRevisar && av.temasRevisar.length > 0)
+                        ? av.temasRevisar.join(", ")
+                        : "Nenhum (Gabaritou!)";
+
+                    tr.innerHTML = `
+                        <td class="py-3 px-4 text-xs text-slate-500 whitespace-nowrap">${av.dataFormatada || '-'}</td>
+                        <td class="py-3 px-4 font-semibold text-slate-800">${av.nome || 'Estudante'}</td>
+                        <td class="py-3 px-4 text-center text-slate-600">${av.totalQuestoes}</td>
+                        <td class="py-3 px-4 text-center font-bold text-blue-700">${av.acertos}</td>
+                        <td class="py-3 px-4 text-center font-bold text-emerald-700">${av.percentual}%</td>
+                        <td class="py-3 px-4 text-xs text-slate-600">${temasTexto}</td>
+                    `;
+                    tbodyAlunos.appendChild(tr);
+                });
+            }
+
+            renderizarGraficosDashboard(statsTemas);
+        }
+
+        function renderizarGraficosDashboard(statsTemas) {
+            if (typeof Chart === 'undefined') return;
+
+            // Gráfico 1: Distribuição de Notas
+            const faixas = [0, 0, 0, 0]; // 0-49%, 50-69%, 70-89%, 90-100%
+            historicoAvaliacoes.forEach(av => {
+                const p = av.percentual || 0;
+                if (p < 50) faixas[0]++;
+                else if (p < 70) faixas[1]++;
+                else if (p < 90) faixas[2]++;
+                else faixas[3]++;
+            });
+
+            const ctxDist = document.getElementById('grafico-distribuicao').getContext('2d');
+            if (chartDistribuicao) chartDistribuicao.destroy();
+            chartDistribuicao = new Chart(ctxDist, {
+                type: 'bar',
+                data: {
+                    labels: ['0% a 49%', '50% a 69%', '70% a 89%', '90% a 100%'],
+                    datasets: [{
+                        label: 'Avaliações',
+                        data: faixas,
+                        backgroundColor: ['#f43f5e', '#f59e0b', '#3b82f6', '#10b981'],
+                        borderRadius: 8
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        y: { beginAtZero: true, ticks: { precision: 0 } }
+                    }
+                }
+            });
+
+            // Gráfico 2: Desempenho por Tema
+            const temasLabels = Object.keys(statsTemas);
+            const temasValores = temasLabels.map(t => Math.round((statsTemas[t].acertos / statsTemas[t].total) * 100));
+
+            const ctxTemas = document.getElementById('grafico-temas').getContext('2d');
+            if (chartTemas) chartTemas.destroy();
+            chartTemas = new Chart(ctxTemas, {
+                type: 'bar',
+                data: {
+                    labels: temasLabels.length > 0 ? temasLabels : ['Sem dados'],
+                    datasets: [{
+                        label: '% de Acerto',
+                        data: temasValores.length > 0 ? temasValores : [0],
+                        backgroundColor: '#6366f1',
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    indexAxis: 'y',
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } },
+                    scales: {
+                        x: { beginAtZero: true, max: 100 }
+                    }
+                }
+            });
+        }
+
+        function exportarRelatorioCSV() {
+            const linhas = [
+                ["Data", "Estudante", "Total Questoes", "Acertos", "Aproveitamento (%)", "Temas para Revisar"].join(";")
+            ];
+            historicoAvaliacoes.forEach(av => {
+                const temas = (av.temasRevisar && av.temasRevisar.length > 0) ? av.temasRevisar.join(", ") : "Nenhum";
+                linhas.push([
+                    `"${av.dataFormatada || ''}"`,
+                    `"${(av.nome || 'Estudante').replace(/"/g, '""')}"`,
+                    av.totalQuestoes,
+                    av.acertos,
+                    av.percentual,
+                    `"${temas}"`
+                ].join(";"));
+            });
+
+            const csvConteudo = "\uFEFF" + linhas.join("\n");
+            const blob = new Blob([csvConteudo], { type: "text/csv;charset=utf-8;" });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement("a");
+            link.href = url;
+            link.download = `relatorio_saeb_matematica_${new Date().toISOString().slice(0, 10)}.csv`;
+            link.click();
+            URL.revokeObjectURL(url);
+        }
+
+        // Expõe funções no escopo global para os eventos inline do HTML
+        window.voltarInicio = voltarInicio;
+        window.iniciarSimulado = iniciarSimulado;
+        window.atualizarQtdEscolhida = atualizarQtdEscolhida;
+        window.mudarQuestao = mudarQuestao;
+        window.irParaPrimeiraSemResposta = irParaPrimeiraSemResposta;
+        window.finalizarSimulado = finalizarSimulado;
+        window.alternarModoProfessor = alternarModoProfessor;
+        window.renderizarBancoProfessor = renderizarBancoProfessor;
+        window.adicionarQuestaoProfessor = adicionarQuestaoProfessor;
+        window.preencherExemploImportacao = preencherExemploImportacao;
+        window.lerArquivoImportacao = lerArquivoImportacao;
+        window.processarImportacaoLote = processarImportacaoLote;
+        window.exportarBancoJSON = exportarBancoJSON;
+        window.abrirDashboard = abrirDashboard;
+        window.exportarRelatorioCSV = exportarRelatorioCSV;
+
+        // Inicializa limites e banco na nuvem
+        atualizarLimitesQuantidade();
+        inicializarFirebase();
     </script>
 </body>
 </html>
