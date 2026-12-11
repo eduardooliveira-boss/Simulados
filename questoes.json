@@ -1,170 +1,519 @@
-[
-  {
-    "fonte": "ENEM (Adaptada)",
-    "tema": "Porcentagem e Finanças",
-    "imagem": "",
-    "pergunta": "Um produto que custava R$ 200,00 recebeu um desconto de 15% para pagamento à vista. Qual o valor final pago pelo cliente?",
-    "opcoes": [
-      "R$ 170,00",
-      "R$ 185,00",
-      "R$ 165,00",
-      "R$ 175,00",
-      "R$ 180,00"
-    ],
-    "correta": 0
-  },
-  {
-    "fonte": "Prova Paulista (Adaptada)",
-    "tema": "Álgebra e Equações",
-    "imagem": "",
-    "pergunta": "Quais são as raízes reais da equação do 2º grau $x^2 - 5x + 6 = 0$?",
-    "opcoes": [
-      "$x_1 = 2$ e $x_2 = 3$",
-      "$x_1 = -2$ e $x_2 = -3$",
-      "$x_1 = 1$ e $x_2 = 6$",
-      "$x_1 = -1$ e $x_2 = 6$",
-      "$x_1 = 2$ e $x_2 = -3$"
-    ],
-    "correta": 0
-  },
-  {
-    "fonte": "ENEM (Adaptada)",
-    "tema": "Geometria Plana",
-    "imagem": "",
-    "pergunta": "Um terreno retangular possui $12\\text{ m}$ de frente por $25\\text{ m}$ de fundo. Qual é a área total desse terreno?",
-    "opcoes": [
-      "$300\\text{ m}^2$",
-      "$74\\text{ m}^2$",
-      "$37\\text{ m}^2$",
-      "$150\\text{ m}^2$",
-      "$600\\text{ m}^2$"
-    ],
-    "correta": 0
-  },
-  {
-    "fonte": "Prova Paulista (Adaptada)",
-    "tema": "Frações e Proporção",
-    "imagem": "",
-    "pergunta": "Qual é o resultado da soma das frações $\\frac{1}{4} + \\frac{2}{3}$?",
-    "opcoes": [
-      "$\\frac{11}{12}$",
-      "$\\frac{3}{7}$",
-      "$\\frac{3}{12}$",
-      "$\\frac{8}{12}$",
-      "$\\frac{5}{7}$"
-    ],
-    "correta": 0
-  },
-  {
-    "fonte": "ENEM (Adaptada)",
-    "tema": "Estatística e Média",
-    "imagem": "",
-    "pergunta": "As notas de um estudante em quatro avaliações foram $6,5$; $7,0$; $8,5$ e $8,0$. Qual foi sua média aritmética?",
-    "opcoes": [
-      "$7,5$",
-      "$7,0$",
-      "$8,0$",
-      "$7,25$",
-      "$7,75$"
-    ],
-    "correta": 0
-  },
-  {
-    "fonte": "Prova Paulista (Adaptada)",
-    "tema": "Geometria Plana",
-    "imagem": "",
-    "pergunta": "Em um triângulo retângulo, os catetos medem $6\\text{ cm}$ e $8\\text{ cm}$. Qual é a medida da hipotenusa?",
-    "opcoes": [
-      "$10\\text{ cm}$",
-      "$14\\text{ cm}$",
-      "$48\\text{ cm}$",
-      "$12\\text{ cm}$",
-      "$\\sqrt{14}\\text{ cm}$"
-    ],
-    "correta": 0
-  },
-  {
-    "fonte": "ENEM (Adaptada)",
-    "tema": "Porcentagem e Finanças",
-    "imagem": "",
-    "pergunta": "Em uma turma de 40 alunos, 30% utilizam transporte público para chegar à escola. Quantos alunos vão de transporte público?",
-    "opcoes": [
-      "12 alunos",
-      "10 alunos",
-      "15 alunos",
-      "28 alunos",
-      "8 alunos"
-    ],
-    "correta": 0
-  },
-  {
-    "fonte": "Prova Paulista (Adaptada)",
-    "tema": "Álgebra e Equações",
-    "imagem": "",
-    "pergunta": "Dada a função afim $f(x) = 3x - 4$, qual é o valor de $f(5)$?",
-    "opcoes": [
-      "$11$",
-      "$19$",
-      "$15$",
-      "$4$",
-      "$-11$"
-    ],
-    "correta": 0
-  },
-  {
-    "fonte": "ENEM (Adaptada)",
-    "tema": "Frações e Proporção",
-    "imagem": "",
-    "pergunta": "Um carro percorre $240\\text{ km}$ com $20\\text{ litros}$ de combustível. Mantendo o mesmo consumo, quantos litros serão necessários para percorrer $360\\text{ km}$?",
-    "opcoes": [
-      "30 litros",
-      "25 litros",
-      "35 litros",
-      "40 litros",
-      "28 litros"
-    ],
-    "correta": 0
-  },
-  {
-    "fonte": "Prova Paulista (Adaptada)",
-    "tema": "Potenciação e Raízes",
-    "imagem": "",
-    "pergunta": "Qual é o valor da expressão $\\sqrt{49} + 2^3 - 5^0$?",
-    "opcoes": [
-      "$14$",
-      "$15$",
-      "$12$",
-      "$13$",
-      "$16$"
-    ],
-    "correta": 0
-  },
-  {
-    "fonte": "ENEM (Adaptada)",
-    "tema": "Probabilidade",
-    "imagem": "",
-    "pergunta": "Ao lançar um dado comum de 6 faces não viciado, qual é a probabilidade de obter um número primo?",
-    "opcoes": [
-      "$50\\%$",
-      "$33,3\\%$",
-      "$66,6\\%$",
-      "$16,6\\%$",
-      "$25\\%$"
-    ],
-    "correta": 0
-  },
-  {
-    "fonte": "Prova Paulista (Adaptada)",
-    "tema": "Geometria Espacial",
-    "imagem": "",
-    "pergunta": "Qual é o volume de uma caixa cúbica cuja aresta mede $4\\text{ cm}$?",
-    "opcoes": [
-      "$64\\text{ cm}^3$",
-      "$16\\text{ cm}^3$",
-      "$12\\text{ cm}^3$",
-      "$48\\text{ cm}^3$",
-      "$32\\text{ cm}^3$"
-    ],
-    "correta": 0
-  }
-]
+{
+  "versaoBanco": "2.2",
+  "atualizadoEm": "2026-12-11",
+  "totalQuestoes": 32,
+  "questoes": [
+    {
+      "id": "Q01",
+      "tema": "Mapas e Localização",
+      "enunciado": "A figura mostra um teatro onde as cadeiras da plateia são numeradas de 1 a 25 (5 fileiras com 5 cadeiras cada). Mara recebeu um ingresso dizendo que sua cadeira fica bem no centro da plateia. Qual é o número da cadeira de Mara?",
+      "svg": "<svg viewBox=\"0 0 260 175\" width=\"250\" height=\"170\"><rect x=\"25\" y=\"8\" width=\"210\" height=\"22\" rx=\"4\" fill=\"#e2e8f0\" stroke=\"#94a3b8\"/><text x=\"130\" y=\"23\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#334155\">PALCO</text><g font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e3a8a\"><rect x=\"35\" y=\"38\" width=\"34\" height=\"22\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#60a5fa\"/><text x=\"52\" y=\"53\">1</text><rect x=\"74\" y=\"38\" width=\"34\" height=\"22\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#60a5fa\"/><text x=\"91\" y=\"53\">2</text><rect x=\"113\" y=\"38\" width=\"34\" height=\"22\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#60a5fa\"/><text x=\"130\" y=\"53\">3</text><rect x=\"152\" y=\"38\" width=\"34\" height=\"22\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#60a5fa\"/><text x=\"169\" y=\"53\">4</text><rect x=\"191\" y=\"38\" width=\"34\" height=\"22\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#60a5fa\"/><text x=\"208\" y=\"53\">5</text><rect x=\"35\" y=\"64\" width=\"34\" height=\"22\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#60a5fa\"/><text x=\"52\" y=\"79\">6</text><rect x=\"74\" y=\"64\" width=\"34\" height=\"22\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#60a5fa\"/><text x=\"91\" y=\"79\">7</text><rect x=\"113\" y=\"64\" width=\"34\" height=\"22\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#60a5fa\"/><text x=\"130\" y=\"79\">8</text><rect x=\"152\" y=\"64\" width=\"34\" height=\"22\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#60a5fa\"/><text x=\"169\" y=\"79\">9</text><rect x=\"191\" y=\"64\" width=\"34\" height=\"22\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#60a5fa\"/><text x=\"208\" y=\"79\">10</text><rect x=\"35\" y=\"90\" width=\"34\" height=\"22\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#60a5fa\"/><text x=\"52\" y=\"105\">11</text><rect x=\"74\" y=\"90\" width=\"34\" height=\"22\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#60a5fa\"/><text x=\"91\" y=\"105\">12</text><rect x=\"113\" y=\"90\" width=\"34\" height=\"22\" rx=\"3\" fill=\"#fef08a\" stroke=\"#eab308\" stroke-width=\"1.5\"/><text x=\"130\" y=\"105\">?</text><rect x=\"152\" y=\"90\" width=\"34\" height=\"22\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#60a5fa\"/><text x=\"169\" y=\"105\">14</text><rect x=\"191\" y=\"90\" width=\"34\" height=\"22\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#60a5fa\"/><text x=\"208\" y=\"105\">15</text><rect x=\"35\" y=\"116\" width=\"34\" height=\"22\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#60a5fa\"/><text x=\"52\" y=\"131\">16</text><rect x=\"74\" y=\"116\" width=\"34\" height=\"22\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#60a5fa\"/><text x=\"91\" y=\"131\">17</text><rect x=\"113\" y=\"116\" width=\"34\" height=\"22\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#60a5fa\"/><text x=\"130\" y=\"131\">18</text><rect x=\"152\" y=\"116\" width=\"34\" height=\"22\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#60a5fa\"/><text x=\"169\" y=\"131\">19</text><rect x=\"191\" y=\"116\" width=\"34\" height=\"22\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#60a5fa\"/><text x=\"208\" y=\"131\">20</text><rect x=\"35\" y=\"142\" width=\"34\" height=\"22\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#60a5fa\"/><text x=\"52\" y=\"157\">21</text><rect x=\"74\" y=\"142\" width=\"34\" height=\"22\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#60a5fa\"/><text x=\"91\" y=\"157\">22</text><rect x=\"113\" y=\"142\" width=\"34\" height=\"22\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#60a5fa\"/><text x=\"130\" y=\"157\">23</text><rect x=\"152\" y=\"142\" width=\"34\" height=\"22\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#60a5fa\"/><text x=\"169\" y=\"157\">24</text><rect x=\"191\" y=\"142\" width=\"34\" height=\"22\" rx=\"3\" fill=\"#dbeafe\" stroke=\"#60a5fa\"/><text x=\"208\" y=\"157\">25</text></g></svg>",
+      "alternativas": [
+        "12",
+        "13",
+        "22",
+        "23"
+      ],
+      "correta": 1,
+      "explicacaoAcerto": "Como há 5 fileiras, a fileira central é a 3ª (11, 12, 13, 14, 15), e a cadeira do meio dessa fileira é a de número 13.",
+      "dicaErro": "Conte até a 3ª fileira (que fica bem no meio entre a 1ª e a 5ª) e encontre a cadeira do meio entre 11 e 15.",
+      "dicaEstudo": "Pratique localizar posições centrais e coordenadas em tabelas de linhas e colunas."
+    },
+    {
+      "id": "Q02",
+      "tema": "Mapas e Localização",
+      "enunciado": "Observe os desenhos na malha quadriculada abaixo. Qual desenho está localizado na posição (5, P)?",
+      "svg": "<svg viewBox=\"0 0 260 175\" width=\"250\" height=\"170\"><g stroke=\"#94a3b8\" stroke-width=\"1\" fill=\"none\"><rect x=\"45\" y=\"15\" width=\"180\" height=\"120\"/><line x1=\"75\" y1=\"15\" x2=\"75\" y2=\"135\"/><line x1=\"105\" y1=\"15\" x2=\"105\" y2=\"135\"/><line x1=\"135\" y1=\"15\" x2=\"135\" y2=\"135\"/><line x1=\"165\" y1=\"15\" x2=\"165\" y2=\"135\"/><line x1=\"195\" y1=\"15\" x2=\"195\" y2=\"135\"/><line x1=\"45\" y1=\"45\" x2=\"225\" y2=\"45\"/><line x1=\"45\" y1=\"75\" x2=\"225\" y2=\"75\"/><line x1=\"45\" y1=\"105\" x2=\"225\" y2=\"105\"/></g><g font-size=\"12\" font-weight=\"bold\" fill=\"#334155\" text-anchor=\"middle\"><text x=\"30\" y=\"34\">R</text><text x=\"30\" y=\"64\">Q</text><text x=\"30\" y=\"94\">P</text><text x=\"30\" y=\"124\">O</text><text x=\"60\" y=\"152\">1</text><text x=\"90\" y=\"152\">2</text><text x=\"120\" y=\"152\">3</text><text x=\"150\" y=\"152\">4</text><text x=\"180\" y=\"152\">5</text><text x=\"210\" y=\"152\">6</text></g><text x=\"90\" y=\"35\" font-size=\"16\" text-anchor=\"middle\">⭐</text><text x=\"150\" y=\"65\" font-size=\"16\" text-anchor=\"middle\">☀️</text><text x=\"180\" y=\"95\" font-size=\"16\" text-anchor=\"middle\">🌙</text><text x=\"120\" y=\"125\" font-size=\"16\" text-anchor=\"middle\">❤️</text></svg>",
+      "alternativas": [
+        "Estrela (⭐)",
+        "Sol (☀️)",
+        "Lua (🌙)",
+        "Coração (❤️)"
+      ],
+      "correta": 2,
+      "explicacaoAcerto": "Subindo pela coluna 5 e cruzando com a linha P na horizontal, encontramos exatamente a Lua (🌙).",
+      "dicaErro": "Em coordenadas como (5, P), o primeiro valor (5) indica a coluna embaixo e o segundo (P) indica a linha na lateral.",
+      "dicaEstudo": "Treine o cruzamento de coordenadas (coluna, linha) como em um jogo de batalha naval."
+    },
+    {
+      "id": "Q03",
+      "tema": "Mapas e Localização",
+      "enunciado": "Observe o caminho percorrido por Tiago do ponto A até o ponto B na malha quadriculada (cada lado de quadradinho vale 1 passo). Como ele fez para chegar ao ponto B?",
+      "svg": "<svg viewBox=\"0 0 260 155\" width=\"250\" height=\"150\"><defs><pattern id=\"g3\" width=\"25\" height=\"25\" patternUnits=\"userSpaceOnUse\"><path d=\"M 25 0 L 0 0 0 25\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"1\"/></pattern></defs><rect x=\"25\" y=\"15\" width=\"200\" height=\"125\" fill=\"url(#g3)\" stroke=\"#94a3b8\"/><circle cx=\"50\" cy=\"40\" r=\"5\" fill=\"#2563eb\"/><text x=\"38\" y=\"36\" font-size=\"12\" font-weight=\"bold\" fill=\"#1e3a8a\">A</text><polyline points=\"50,40 175,40 175,115\" fill=\"none\" stroke=\"#ef4444\" stroke-width=\"3.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><circle cx=\"175\" cy=\"115\" r=\"5\" fill=\"#16a34a\"/><text x=\"186\" y=\"120\" font-size=\"12\" font-weight=\"bold\" fill=\"#166534\">B</text></svg>",
+      "alternativas": [
+        "Avançou 6, girou para a esquerda, avançou 4.",
+        "Avançou 5, girou para a direita, avançou 3.",
+        "Avançou 5, girou para a esquerda, avançou 3.",
+        "Avançou 4, girou para a direita, avançou 2."
+      ],
+      "correta": 1,
+      "explicacaoAcerto": "Tiago andou 5 quadradinhos para frente, virou à sua direita (para baixo no desenho) e andou mais 3 quadradinhos até B.",
+      "dicaErro": "Imagine-se caminhando sobre a linha vermelha saindo de A: ao chegar na esquina após 5 passos, virar para baixo é virar para a sua direita!",
+      "dicaEstudo": "Pratique deslocamentos em malhas quadriculadas identificando giros à direita e à esquerda."
+    },
+    {
+      "id": "Q04",
+      "tema": "Mapas e Localização",
+      "enunciado": "Siga as pistas na malha começando antes da coluna A: (1) Avance 2 casas para a frente; (2) Suba 4 casas; (3) Vire 1 casa à esquerda; (4) Suba 1 casa; (5) Avance 5 casas para a frente. Em qual coluna você vai parar?",
+      "svg": "<svg viewBox=\"0 0 260 155\" width=\"250\" height=\"150\"><g stroke=\"#94a3b8\" stroke-width=\"1\" fill=\"#f8fafc\"><rect x=\"45\" y=\"15\" width=\"22\" height=\"115\"/><rect x=\"67\" y=\"15\" width=\"22\" height=\"115\"/><rect x=\"89\" y=\"15\" width=\"22\" height=\"115\"/><rect x=\"111\" y=\"15\" width=\"22\" height=\"115\"/><rect x=\"133\" y=\"15\" width=\"22\" height=\"115\"/><rect x=\"155\" y=\"15\" width=\"22\" height=\"115\"/><rect x=\"177\" y=\"15\" width=\"22\" height=\"115\"/><rect x=\"199\" y=\"15\" width=\"22\" height=\"115\"/></g><g font-size=\"11\" font-weight=\"bold\" fill=\"#1e293b\" text-anchor=\"middle\"><text x=\"56\" y=\"144\">A</text><text x=\"78\" y=\"144\">B</text><text x=\"100\" y=\"144\">C</text><text x=\"122\" y=\"144\">D</text><text x=\"144\" y=\"144\">E</text><text x=\"166\" y=\"144\">F</text><text x=\"188\" y=\"144\">G</text><text x=\"210\" y=\"144\">H</text></g><text x=\"24\" y=\"120\" font-size=\"18\" text-anchor=\"middle\">🚲</text></svg>",
+      "alternativas": [
+        "Coluna A",
+        "Coluna E",
+        "Coluna F",
+        "Coluna H"
+      ],
+      "correta": 2,
+      "explicacaoAcerto": "Avançando 2 casas chega em B; subindo continua em B; voltando 1 à esquerda vai para A; avançando 5 casas (B, C, D, E, F) para na coluna F.",
+      "dicaErro": "Subir não muda a coluna! Acompanhe apenas os movimentos para frente (direita) e para trás (esquerda) entre as letras.",
+      "dicaEstudo": "Faça o traçado passo a passo com o dedo sobre cada comando de direção."
+    },
+    {
+      "id": "Q05",
+      "tema": "Poliedros",
+      "enunciado": "Observe com atenção o prisma chamado cubo abaixo. É correto afirmar que ele possui:",
+      "svg": "<svg viewBox=\"0 0 220 160\" width=\"210\" height=\"155\"><g stroke=\"#2563eb\" stroke-width=\"2\" fill=\"#dbeafe\" fill-opacity=\"0.4\"><polygon points=\"65,55 135,55 135,125 65,125\"/><polygon points=\"95,30 165,30 165,100 95,100\"/><line x1=\"65\" y1=\"55\" x2=\"95\" y2=\"30\"/><line x1=\"135\" y1=\"55\" x2=\"165\" y2=\"30\"/><line x1=\"135\" y1=\"125\" x2=\"165\" y2=\"100\"/><line x1=\"65\" y1=\"125\" x2=\"95\" y2=\"100\"/></g><g fill=\"#dc2626\"><circle cx=\"65\" cy=\"55\" r=\"4\"/><circle cx=\"135\" cy=\"55\" r=\"4\"/><circle cx=\"135\" cy=\"125\" r=\"4\"/><circle cx=\"65\" cy=\"125\" r=\"4\"/><circle cx=\"95\" cy=\"30\" r=\"4\"/><circle cx=\"165\" cy=\"30\" r=\"4\"/><circle cx=\"165\" cy=\"100\" r=\"4\"/><circle cx=\"95\" cy=\"100\" r=\"4\"/></g></svg>",
+      "alternativas": [
+        "6 faces, 12 arestas e 8 vértices",
+        "12 faces, 8 arestas e 6 vértices",
+        "5 faces, 7 arestas e 4 vértices",
+        "4 faces, 4 arestas e 4 vértices"
+      ],
+      "correta": 0,
+      "explicacaoAcerto": "O cubo tem 6 lados quadrados (faces), 12 linhas de encontro (arestas) e 8 pontas vermelhas (vértices).",
+      "dicaErro": "Lembre-se de um dado de jogo: ele tem números de 1 a 6 (6 faces), 8 quinas (vértices) e 12 linhas (arestas).",
+      "dicaEstudo": "Revise a diferença entre faces (lados planos), arestas (linhas) e vértices (pontas) nos prismas."
+    },
+    {
+      "id": "Q06",
+      "tema": "Poliedros",
+      "enunciado": "Observe os sólidos geométricos desenhados abaixo: I (Pirâmide), II (Cilindro), III (Cubo) e IV (Cone). Quais desses sólidos são corpos redondos?",
+      "svg": "<svg viewBox=\"0 0 280 130\" width=\"270\" height=\"125\"><g stroke=\"#334155\" stroke-width=\"1.8\" fill=\"#e0f2fe\"><polygon points=\"35,25 12,95 58,95\"/><line x1=\"35\" y1=\"25\" x2=\"38\" y2=\"95\"/><ellipse cx=\"98\" cy=\"32\" rx=\"20\" ry=\"7\"/><path d=\"M78,32 L78,92 A20,7 0 0,0 118,92 L118,32\"/><rect x=\"140\" y=\"40\" width=\"48\" height=\"48\"/><polygon points=\"140,40 154,26 202,26 188,40\"/><polygon points=\"188,40 202,26 202,74 188,88\"/><ellipse cx=\"242\" cy=\"92\" rx=\"20\" ry=\"7\"/><path d=\"M222,92 L242,25 L262,92\"/></g><g font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#0f172a\"><text x=\"35\" y=\"116\">I</text><text x=\"98\" y=\"116\">II</text><text x=\"166\" y=\"116\">III</text><text x=\"242\" y=\"116\">IV</text></g></svg>",
+      "alternativas": [
+        "I e II",
+        "I e III",
+        "II e III",
+        "II e IV"
+      ],
+      "correta": 3,
+      "explicacaoAcerto": "O cilindro (II) e o cone (IV) possuem superfícies arredondadas (curvas) e conseguem rolar, sendo classificados como corpos redondos.",
+      "dicaErro": "Corpos redondos são aqueles que têm partes curvas (como uma lata ou chapéu de festa), diferentemente dos poliedros que só têm faces planas.",
+      "dicaEstudo": "Compare objetos do dia a dia para diferenciar poliedros (caixas) de corpos redondos (latas, bolas, cones)."
+    },
+    {
+      "id": "Q07",
+      "tema": "Poliedros",
+      "enunciado": "Fernanda montará uma tenda em formato de pirâmide cuja base é um polígono de 7 lados (heptágono). O número de vértices e de arestas que essa pirâmide terá é, respectivamente:",
+      "svg": "<svg viewBox=\"0 0 220 140\" width=\"210\" height=\"135\"><polygon points=\"110,18 55,95 75,118 145,118 165,95\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"2\"/><line x1=\"110\" y1=\"18\" x2=\"75\" y2=\"118\" stroke=\"#d97706\" stroke-width=\"1.5\"/><line x1=\"110\" y1=\"18\" x2=\"145\" y2=\"118\" stroke=\"#d97706\" stroke-width=\"1.5\"/><text x=\"110\" y=\"134\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#92400e\">Base com 7 lados + 1 topo</text></svg>",
+      "alternativas": [
+        "7 e 7",
+        "7 e 14",
+        "8 e 8",
+        "8 e 14"
+      ],
+      "correta": 3,
+      "explicacaoAcerto": "Uma pirâmide de base com 7 lados tem 7 vértices na base + 1 no topo = 8 vértices, e 7 arestas na base + 7 laterais = 14 arestas.",
+      "dicaErro": "Não esqueça de contar a ponta superior (ápice) nos vértices e de somar as linhas da base com as linhas que sobem até o topo!",
+      "dicaEstudo": "Pratique calcular vértices (n + 1) e arestas (2 × n) de pirâmides a partir do número de lados da base."
+    },
+    {
+      "id": "Q08",
+      "tema": "Planificações",
+      "enunciado": "Observe o bumbo que Beto gosta de tocar, que tem a forma de um cilindro. Qual conjunto de formas geométricas compõe o molde (planificação) desse cilindro?",
+      "svg": "<svg viewBox=\"0 0 220 140\" width=\"210\" height=\"135\"><ellipse cx=\"110\" cy=\"35\" rx=\"45\" ry=\"14\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/><path d=\"M65,35 L65,100 A45,14 0 0,0 155,100 L155,35\" fill=\"#93c5fd\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><ellipse cx=\"110\" cy=\"35\" rx=\"45\" ry=\"14\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-width=\"2\"/></svg>",
+      "alternativas": [
+        "Dois triângulos e três retângulos.",
+        "Um círculo e um setor arredondado.",
+        "Um quadrado e quatro triângulos.",
+        "Dois círculos e um retângulo."
+      ],
+      "correta": 3,
+      "explicacaoAcerto": "Ao desmontar um cilindro, a tampa e o fundo formam 2 círculos, e a lateral desenrolada forma 1 retângulo.",
+      "dicaErro": "Imagine tirar o rótulo de uma lata cilíndrica e esticá-lo na mesa: ele vira um retângulo, junto com as duas tampas redondas.",
+      "dicaEstudo": "Estude as planificações dos principais sólidos: cilindro, cone, cubo e pirâmides."
+    },
+    {
+      "id": "Q09",
+      "tema": "Planificações",
+      "enunciado": "Um sólido geométrico será construído com 2 peças quadradas de papelão e 4 peças retangulares. Qual sólido será montado com essas peças?",
+      "svg": "<svg viewBox=\"0 0 250 130\" width=\"240\" height=\"125\"><rect x=\"20\" y=\"40\" width=\"35\" height=\"35\" fill=\"#bbf7d0\" stroke=\"#15803d\" stroke-width=\"1.5\"/><rect x=\"62\" y=\"40\" width=\"35\" height=\"35\" fill=\"#bbf7d0\" stroke=\"#15803d\" stroke-width=\"1.5\"/><rect x=\"110\" y=\"25\" width=\"26\" height=\"65\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><rect x=\"142\" y=\"25\" width=\"26\" height=\"65\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><rect x=\"174\" y=\"25\" width=\"26\" height=\"65\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/><rect x=\"206\" y=\"25\" width=\"26\" height=\"65\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"1.5\"/></svg>",
+      "alternativas": [
+        "Cubo",
+        "Cone",
+        "Pirâmide triangular",
+        "Prisma de base quadrada (Paralelepípedo)"
+      ],
+      "correta": 3,
+      "explicacaoAcerto": "Os 2 quadrados servem como bases (chão e teto) e os 4 retângulos formam as paredes laterais de um prisma de base quadrada.",
+      "dicaErro": "Um cubo precisa de 6 quadrados iguais. Como aqui temos 2 quadrados e 4 retângulos compridos, formamos uma caixa retangular (prisma).",
+      "dicaEstudo": "Relacione o formato das faces planas com o sólido tridimensional montado."
+    },
+    {
+      "id": "Q10",
+      "tema": "Planificações",
+      "enunciado": "Em um dado comum, a soma dos números em duas faces opostas é sempre 7. No molde abaixo, o 3 e o 4 já estão em faces opostas. Quais algarismos completam a fileira central (1º, 2º, 3º e 4º quadrados) na ordem correta?",
+      "svg": "<svg viewBox=\"0 0 240 155\" width=\"230\" height=\"150\"><g stroke=\"#1e293b\" stroke-width=\"2\" fill=\"#f8fafc\"><rect x=\"75\" y=\"15\" width=\"35\" height=\"35\"/><rect x=\"40\" y=\"50\" width=\"35\" height=\"35\"/><rect x=\"75\" y=\"50\" width=\"35\" height=\"35\"/><rect x=\"110\" y=\"50\" width=\"35\" height=\"35\"/><rect x=\"145\" y=\"50\" width=\"35\" height=\"35\"/><rect x=\"75\" y=\"85\" width=\"35\" height=\"35\"/></g><text x=\"92\" y=\"38\" font-size=\"15\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#2563eb\">3</text><text x=\"92\" y=\"108\" font-size=\"15\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#2563eb\">4</text><g font-size=\"12\" fill=\"#64748b\" text-anchor=\"middle\"><text x=\"57\" y=\"72\">1º</text><text x=\"92\" y=\"72\">2º</text><text x=\"127\" y=\"72\">3º</text><text x=\"162\" y=\"72\">4º</text></g></svg>",
+      "alternativas": [
+        "1, 2, 5, 6",
+        "1, 5, 2, 6",
+        "1, 2, 6, 5",
+        "2, 6, 1, 5"
+      ],
+      "correta": 2,
+      "explicacaoAcerto": "Ao dobrar a faixa de 4 quadrados, o 1º fica oposto ao 3º (1 + 6 = 7) e o 2º fica oposto ao 4º (2 + 5 = 7).",
+      "dicaErro": "Quando dobramos 4 quadrados em linha para fechar um cubo, eles pulam um quadrado para ficar de frente um para o outro (1º com 3º, 2º com 4º).",
+      "dicaEstudo": "Experimente desenhar, recortar e dobrar uma cruz de 6 quadrados para visualizar faces opostas."
+    },
+    {
+      "id": "Q11",
+      "tema": "Polígonos",
+      "enunciado": "Mariana colou quatro figuras diferentes em seu caderno: um retângulo, um quadrado, um losango e um trapézio. O que todas essas figuras têm em comum?",
+      "svg": "<svg viewBox=\"0 0 260 110\" width=\"250\" height=\"105\"><g fill=\"#c7d2fe\" stroke=\"#4338ca\" stroke-width=\"2\"><rect x=\"15\" y=\"30\" width=\"50\" height=\"35\"/><rect x=\"80\" y=\"25\" width=\"42\" height=\"42\"/><polygon points=\"155,22 175,46 155,70 135,46\"/><polygon points=\"195,68 245,68 232,28 205,28\"/></g></svg>",
+      "alternativas": [
+        "O mesmo tamanho.",
+        "O mesmo número de lados.",
+        "A forma de quadrado.",
+        "Todos os ângulos retos."
+      ],
+      "correta": 1,
+      "explicacaoAcerto": "Todas são quadriláteros, ou seja, possuem exatamente 4 lados.",
+      "dicaErro": "Conte quantos lados tem cada uma das quatro figuras desenhadas: todas têm 4 lados!",
+      "dicaEstudo": "Revise a classificação dos polígonos pelo número de lados (triângulos, quadriláteros, pentágonos)."
+    },
+    {
+      "id": "Q12",
+      "tema": "Polígonos",
+      "enunciado": "Fabiano fez o mapa de seu passeio pela cidade e notou que o trajeto formava um quadrilátero com apenas um par de lados paralelos e quatro ângulos diferentes. Qual quadrilátero representa esse percurso?",
+      "svg": "<svg viewBox=\"0 0 220 125\" width=\"210\" height=\"120\"><polygon points=\"45,95 175,95 145,30 65,30\" fill=\"#fed7aa\" stroke=\"#c2410c\" stroke-width=\"2.5\"/><text x=\"110\" y=\"22\" font-size=\"10\" text-anchor=\"middle\" fill=\"#7c2d12\">Lados paralelos</text><text x=\"110\" y=\"112\" font-size=\"10\" text-anchor=\"middle\" fill=\"#7c2d12\">Lados paralelos</text></svg>",
+      "alternativas": [
+        "Quadrado",
+        "Losango",
+        "Trapézio",
+        "Retângulo"
+      ],
+      "correta": 2,
+      "explicacaoAcerto": "O trapézio é o quadrilátero caracterizado por possuir exatamente um par de lados paralelos.",
+      "dicaErro": "Quadrados, retângulos e losangos têm dois pares de lados paralelos. Apenas o trapézio tem um único par de lados paralelos.",
+      "dicaEstudo": "Estude as propriedades dos quadriláteros notáveis: trapézio, paralelogramo, retângulo, losango e quadrado."
+    },
+    {
+      "id": "Q13",
+      "tema": "Perímetro",
+      "enunciado": "Na malha quadriculada abaixo, cada lado do quadradinho indica 1 metro de construção. A parte cinza representa um coreto. Quantos metros de construção serão necessários para fazer todo o contorno do coreto?",
+      "svg": "<svg viewBox=\"0 0 210 140\" width=\"200\" height=\"135\"><defs><pattern id=\"g13\" width=\"25\" height=\"25\" patternUnits=\"userSpaceOnUse\"><path d=\"M 25 0 L 0 0 0 25\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"1\"/></pattern></defs><rect x=\"30\" y=\"15\" width=\"150\" height=\"100\" fill=\"url(#g13)\" stroke=\"#94a3b8\"/><polygon points=\"55,40 130,40 130,65 105,65 105,90 80,90 80,65 55,65\" fill=\"#94a3b8\" stroke=\"#1e293b\" stroke-width=\"2.5\"/></svg>",
+      "alternativas": [
+        "4 metros",
+        "6 metros",
+        "8 metros",
+        "10 metros"
+      ],
+      "correta": 3,
+      "explicacaoAcerto": "Contando todos os segmentos externos que cercam a figura cinza (3 em cima + 3 à direita + 1 embaixo + 3 à esquerda), temos 10 metros de perímetro.",
+      "dicaErro": "Não conte os quadradinhos de dentro (isso seria a área). Passe o dedo por fora da borda preta contando cada tracinho de 1 metro!",
+      "dicaEstudo": "Pratique calcular o perímetro de figuras irregulares na malha quadriculada."
+    },
+    {
+      "id": "Q14",
+      "tema": "Perímetro",
+      "enunciado": "Para cercar seu canteiro retangular de alface, o senhor Aroldo mediu 6 metros de comprimento e 3 metros de largura. Qual é o perímetro total desse canteiro?",
+      "svg": "<svg viewBox=\"0 0 230 135\" width=\"220\" height=\"130\"><rect x=\"45\" y=\"30\" width=\"140\" height=\"70\" fill=\"#bbf7d0\" stroke=\"#15803d\" stroke-width=\"2.5\"/><text x=\"115\" y=\"22\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#166534\">6 m</text><text x=\"115\" y=\"116\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#166534\">6 m</text><text x=\"28\" y=\"69\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#166534\">3 m</text><text x=\"202\" y=\"69\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#166534\">3 m</text></svg>",
+      "alternativas": [
+        "6 m",
+        "9 m",
+        "12 m",
+        "18 m"
+      ],
+      "correta": 3,
+      "explicacaoAcerto": "Somando os quatro lados do canteiro retangular: 6 + 3 + 6 + 3 = 18 metros.",
+      "dicaErro": "Um retângulo tem 4 lados! Não some apenas 6 + 3; lembre-se de somar os outros dois lados opostos também.",
+      "dicaEstudo": "Reforce o cálculo do perímetro de retângulos e quadrados somando todos os lados."
+    },
+    {
+      "id": "Q15",
+      "tema": "Perímetro",
+      "enunciado": "Observe um retângulo de lados 8 cm e 5 cm. O que acontecerá com o perímetro desse retângulo se duplicarmos (multiplicarmos por 2) as medidas de todos os seus lados?",
+      "svg": "<svg viewBox=\"0 0 240 120\" width=\"230\" height=\"115\"><rect x=\"25\" y=\"35\" width=\"75\" height=\"45\" fill=\"#e0e7ff\" stroke=\"#4f46e5\" stroke-width=\"2\"/><text x=\"62\" y=\"28\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#3730a3\">8 cm × 5 cm</text><text x=\"122\" y=\"62\" font-size=\"16\" font-weight=\"bold\" fill=\"#4f46e5\">➔ ×2</text><rect x=\"150\" y=\"22\" width=\"75\" height=\"70\" fill=\"#c7d2fe\" stroke=\"#4f46e5\" stroke-width=\"2\" stroke-dasharray=\"4\"/><text x=\"187\" y=\"106\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#3730a3\">16 cm × 10 cm</text></svg>",
+      "alternativas": [
+        "A medida do perímetro será a mesma.",
+        "A medida do perímetro será duas vezes maior.",
+        "A medida do perímetro será quatro vezes maior.",
+        "A medida do perímetro ficará reduzida pela metade."
+      ],
+      "correta": 1,
+      "explicacaoAcerto": "O perímetro original era 8+5+8+5 = 26 cm. Dobrando os lados (16+10+16+10), o novo perímetro é 52 cm, que é exatamente 2 vezes maior.",
+      "dicaErro": "Quando dobramos os lados de uma figura, o contorno (perímetro) também dobra. Quem fica 4 vezes maior é a área!",
+      "dicaEstudo": "Compare o que acontece com o perímetro e com a área quando ampliamos ou reduzimos uma figura."
+    },
+    {
+      "id": "Q16",
+      "tema": "Área",
+      "enunciado": "O lado de cada quadradinho da malha quadriculada abaixo mede 1 cm. Qual é a área total ocupada pela figura em forma de letra H?",
+      "svg": "<svg viewBox=\"0 0 200 145\" width=\"190\" height=\"140\"><defs><pattern id=\"g16\" width=\"20\" height=\"20\" patternUnits=\"userSpaceOnUse\"><path d=\"M 20 0 L 0 0 0 20\" fill=\"none\" stroke=\"#cbd5e1\" stroke-width=\"1\"/></pattern></defs><rect x=\"30\" y=\"15\" width=\"140\" height=\"120\" fill=\"url(#g16)\" stroke=\"#94a3b8\"/><polygon points=\"50,25 70,25 70,65 110,65 110,25 130,25 130,125 110,125 110,85 70,85 70,125 50,125\" fill=\"#3b82f6\" fill-opacity=\"0.75\" stroke=\"#1d4ed8\" stroke-width=\"2\"/></svg>",
+      "alternativas": [
+        "12 cm²",
+        "13 cm²",
+        "24 cm²",
+        "26 cm²"
+      ],
+      "correta": 0,
+      "explicacaoAcerto": "A letra H é formada por 5 quadradinhos na coluna esquerda + 5 na direita + 2 no meio = 12 quadradinhos, ou seja, 12 cm².",
+      "dicaErro": "Para calcular a área na malha, conte quantos quadradinhos inteiros estão pintados por dentro da figura.",
+      "dicaEstudo": "Pratique a contagem de unidades de área em malhas quadriculadas."
+    },
+    {
+      "id": "Q17",
+      "tema": "Área",
+      "enunciado": "Um jardim retangular de 3 m por 2 m foi ampliado para um novo projeto com o dobro das dimensões (6 m por 4 m). A área do novo projeto será:",
+      "svg": "<svg viewBox=\"0 0 240 120\" width=\"230\" height=\"115\"><rect x=\"20\" y=\"45\" width=\"54\" height=\"36\" fill=\"#86efac\" stroke=\"#15803d\" stroke-width=\"2\"/><text x=\"47\" y=\"96\" font-size=\"10\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#166534\">3m × 2m</text><rect x=\"105\" y=\"20\" width=\"108\" height=\"72\" fill=\"#4ade80\" stroke=\"#15803d\" stroke-width=\"2\"/><text x=\"159\" y=\"106\" font-size=\"10\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#166534\">6m × 4m</text></svg>",
+      "alternativas": [
+        "2 vezes maior que o primeiro.",
+        "3 vezes maior que o primeiro.",
+        "4 vezes maior que o primeiro.",
+        "6 vezes maior que o primeiro."
+      ],
+      "correta": 2,
+      "explicacaoAcerto": "A área inicial era 3 × 2 = 6 m². A nova área é 6 × 4 = 24 m². Como 24 ÷ 6 = 4, a área ficou 4 vezes maior.",
+      "dicaErro": "Calcule as duas áreas multiplicando comprimento × largura (3×2 = 6 e 6×4 = 24) e veja quantas vezes 6 cabe dentro de 24!",
+      "dicaEstudo": "Revise o cálculo da área de retângulos (base × altura) e o efeito de dobrar seus lados."
+    },
+    {
+      "id": "Q18",
+      "tema": "Área",
+      "enunciado": "Paulinho desenhou uma figura na malha quadriculada composta por 23 quadradinhos inteiros e 16 triângulos que valem metade de um quadradinho cada. Qual é a área total dessa figura?",
+      "svg": "<svg viewBox=\"0 0 220 115\" width=\"210\" height=\"110\"><rect x=\"25\" y=\"25\" width=\"45\" height=\"45\" fill=\"#93c5fd\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"47\" y=\"86\" font-size=\"10\" text-anchor=\"middle\" fill=\"#1e3a8a\">1 inteiro</text><polygon points=\"125,70 170,70 125,25\" fill=\"#fde047\" stroke=\"#ca8a04\" stroke-width=\"2\"/><polygon points=\"175,25 175,70 130,25\" fill=\"#fef08a\" stroke=\"#ca8a04\" stroke-width=\"1.5\" stroke-dasharray=\"3\"/><text x=\"150\" y=\"86\" font-size=\"10\" text-anchor=\"middle\" fill=\"#854d0e\">2 metades = 1 inteiro</text></svg>",
+      "alternativas": [
+        "30 unidades",
+        "31 unidades",
+        "35 unidades",
+        "39 unidades"
+      ],
+      "correta": 1,
+      "explicacaoAcerto": "Cada 2 metades formam 1 quadrado inteiro, então 16 metades formam 8 inteiros. Somando 23 + 8 = 31 unidades de área.",
+      "dicaErro": "Junte os triângulos de dois em dois para formar quadrados inteiros: metade de 16 é 8. Depois some com os 23 inteiros!",
+      "dicaEstudo": "Treine compor áreas juntando metades de quadradinhos na malha."
+    },
+    {
+      "id": "Q19",
+      "tema": "Medidas de Grandeza",
+      "enunciado": "Entre os recipientes abaixo (uma caneca de café, uma jarra de suco, um garrafão de água mineral e um tambor de obra), qual deles pode conter exatamente 1 litro de água?",
+      "svg": "<svg viewBox=\"0 0 260 115\" width=\"250\" height=\"110\"><g stroke=\"#0284c7\" stroke-width=\"2\" fill=\"#e0f2fe\"><rect x=\"25\" y=\"60\" width=\"24\" height=\"28\" rx=\"3\"/><path d=\"M49,66 L56,66 L56,82 L49,82\" fill=\"none\"/><path d=\"M85,42 L115,42 L112,88 L88,88 Z\"/><path d=\"M115,48 L123,48 L123,75 L113,75\" fill=\"none\"/><rect x=\"150\" y=\"30\" width=\"36\" height=\"58\" rx=\"8\"/><rect x=\"162\" y=\"22\" width=\"12\" height=\"8\"/><rect x=\"210\" y=\"18\" width=\"38\" height=\"70\" rx=\"2\"/></g><g font-size=\"10\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#0369a1\"><text x=\"37\" y=\"103\">Caneca</text><text x=\"100\" y=\"103\">Jarra</text><text x=\"168\" y=\"103\">Garrafão</text><text x=\"229\" y=\"103\">Tambor</text></g></svg>",
+      "alternativas": [
+        "A caneca",
+        "A jarra",
+        "O garrafão",
+        "O tambor"
+      ],
+      "correta": 1,
+      "explicacaoAcerto": "Uma jarra comum de mesa comporta cerca de 1 litro (equivalente a uma caixa de leite), enquanto a caneca é menor e o garrafão e o tambor são bem maiores.",
+      "dicaErro": "Use uma caixa de leite (1 litro) como referência: ela transbordaria na caneca e sobraria muito espaço no garrafão.",
+      "dicaEstudo": "Compare capacidades cotidianas em litros (L) e mililitros (mL)."
+    },
+    {
+      "id": "Q20",
+      "tema": "Medidas de Grandeza",
+      "enunciado": "Carla mediu o comprimento da mesa da cozinha usando o palmo de sua mão, que mede 22 cm. Ela precisou de exatamente 6 palmos para medir toda a mesa. Qual é o comprimento aproximado dessa mesa?",
+      "svg": "<svg viewBox=\"0 0 250 105\" width=\"240\" height=\"100\"><rect x=\"20\" y=\"45\" width=\"210\" height=\"14\" fill=\"#d97706\" rx=\"2\"/><rect x=\"30\" y=\"59\" width=\"10\" height=\"35\" fill=\"#92400e\"/><rect x=\"210\" y=\"59\" width=\"10\" height=\"35\" fill=\"#92400e\"/><g fill=\"#fef08a\" stroke=\"#ca8a04\" stroke-width=\"1.5\"><rect x=\"22\" y=\"24\" width=\"33\" height=\"18\" rx=\"4\"/><rect x=\"57\" y=\"24\" width=\"33\" height=\"18\" rx=\"4\"/><rect x=\"92\" y=\"24\" width=\"33\" height=\"18\" rx=\"4\"/><rect x=\"127\" y=\"24\" width=\"33\" height=\"18\" rx=\"4\"/><rect x=\"162\" y=\"24\" width=\"33\" height=\"18\" rx=\"4\"/><rect x=\"197\" y=\"24\" width=\"33\" height=\"18\" rx=\"4\"/></g><text x=\"125\" y=\"16\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#78350f\">6 palmos × 22 cm cada</text></svg>",
+      "alternativas": [
+        "44 cm",
+        "88 cm",
+        "110 cm",
+        "132 cm"
+      ],
+      "correta": 3,
+      "explicacaoAcerto": "Multiplicando 6 palmos por 22 cm: 6 × 22 = 132 cm.",
+      "dicaErro": "Faça a multiplicação 22 × 6 (ou some 22 seis vezes) para encontrar o comprimento total.",
+      "dicaEstudo": "Pratique resolver problemas com medidas não padronizadas (palmos, passos) convertidas em centímetros."
+    },
+    {
+      "id": "Q21",
+      "tema": "Unidades de Medida",
+      "enunciado": "Um avestruz adulto mede 2,7 metros de altura. Quantos centímetros tem esse avestruz?",
+      "svg": "<svg viewBox=\"0 0 210 100\" width=\"200\" height=\"95\"><line x1=\"40\" y1=\"15\" x2=\"40\" y2=\"85\" stroke=\"#2563eb\" stroke-width=\"3\"/><line x1=\"32\" y1=\"15\" x2=\"48\" y2=\"15\" stroke=\"#2563eb\" stroke-width=\"2\"/><line x1=\"32\" y1=\"85\" x2=\"48\" y2=\"85\" stroke=\"#2563eb\" stroke-width=\"2\"/><text x=\"125\" y=\"45\" font-size=\"14\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e3a8a\">2,7 m = ? cm</text><text x=\"125\" y=\"68\" font-size=\"11\" text-anchor=\"middle\" fill=\"#475569\">Lembrete: 1 m = 100 cm</text></svg>",
+      "alternativas": [
+        "0,27 cm",
+        "2,7 cm",
+        "27 cm",
+        "270 cm"
+      ],
+      "correta": 3,
+      "explicacaoAcerto": "Como 1 metro equivale a 100 centímetros, multiplicamos 2,7 × 100 = 270 cm.",
+      "dicaErro": "Para transformar metros em centímetros, multiplique por 100 (ande com a vírgula duas casas para a direita).",
+      "dicaEstudo": "Treine a conversão entre metros (m), centímetros (cm) e milímetros (mm)."
+    },
+    {
+      "id": "Q22",
+      "tema": "Unidades de Medida",
+      "enunciado": "Gilda comprou copos descartáveis de 200 mililitros (mL) para servir refrigerante em sua festa. Quantos copos ela conseguirá encher com 1 litro de refrigerante?",
+      "svg": "<svg viewBox=\"0 0 220 105\" width=\"210\" height=\"100\"><rect x=\"35\" y=\"25\" width=\"36\" height=\"62\" rx=\"5\" fill=\"#bfdbfe\" stroke=\"#1d4ed8\" stroke-width=\"2\"/><text x=\"53\" y=\"60\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e3a8a\">1 L</text><text x=\"102\" y=\"60\" font-size=\"16\" font-weight=\"bold\" fill=\"#1d4ed8\">➔</text><polygon points=\"140,42 172,42 167,85 145,85\" fill=\"#fef08a\" stroke=\"#ca8a04\" stroke-width=\"2\"/><text x=\"156\" y=\"68\" font-size=\"10\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#854d0e\">200 mL</text></svg>",
+      "alternativas": [
+        "3 copos",
+        "5 copos",
+        "7 copos",
+        "9 copos"
+      ],
+      "correta": 1,
+      "explicacaoAcerto": "1 litro corresponde a 1000 mL. Dividindo 1000 mL por 200 mL, obtemos 5 copos cheios.",
+      "dicaErro": "Transforme 1 litro em 1000 mililitros primeiro e depois veja quantos copos de 200 mL cabem em 1000 mL.",
+      "dicaEstudo": "Memorize que 1 litro = 1000 mL e 1 quilograma = 1000 g."
+    },
+    {
+      "id": "Q23",
+      "tema": "Unidades de Medida",
+      "enunciado": "Para fazer um bolo gigante, a cozinheira usará 1,5 kg de fubá, 750 g de açúcar e 0,5 kg de farinha de trigo. Qual será o peso total desses três ingredientes juntos, em quilogramas?",
+      "svg": "<svg viewBox=\"0 0 240 100\" width=\"230\" height=\"95\"><rect x=\"15\" y=\"25\" width=\"62\" height=\"48\" rx=\"6\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"1.5\"/><text x=\"46\" y=\"47\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#92400e\">1,5 kg</text><text x=\"46\" y=\"62\" font-size=\"9\" text-anchor=\"middle\" fill=\"#92400e\">Fubá</text><rect x=\"89\" y=\"25\" width=\"62\" height=\"48\" rx=\"6\" fill=\"#e0f2fe\" stroke=\"#0284c7\" stroke-width=\"1.5\"/><text x=\"120\" y=\"47\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#0369a1\">750 g</text><text x=\"120\" y=\"62\" font-size=\"9\" text-anchor=\"middle\" fill=\"#0369a1\">Açúcar</text><rect x=\"163\" y=\"25\" width=\"62\" height=\"48\" rx=\"6\" fill=\"#dcfce7\" stroke=\"#16a34a\" stroke-width=\"1.5\"/><text x=\"194\" y=\"47\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#166534\">0,5 kg</text><text x=\"194\" y=\"62\" font-size=\"9\" text-anchor=\"middle\" fill=\"#166534\">Farinha</text></svg>",
+      "alternativas": [
+        "2,75 kg",
+        "9,5 kg",
+        "752 kg",
+        "2750 kg"
+      ],
+      "correta": 0,
+      "explicacaoAcerto": "750 g equivalem a 0,75 kg. Somando tudo em quilogramas: 1,5 + 0,75 + 0,5 = 2,75 kg.",
+      "dicaErro": "Não some 750 diretamente com 1,5! Primeiro passe 750 g para quilogramas (0,75 kg) e depois alinhe as vírgulas para somar.",
+      "dicaEstudo": "Pratique converter gramas em quilogramas dividindo por 1000 antes de somar."
+    },
+    {
+      "id": "Q24",
+      "tema": "Unidades de Tempo",
+      "enunciado": "O circo Fantasia abrirá suas portas ao público às 9 horas e ficará aberto durante 9 horas e meia. A que horas o circo fechará?",
+      "svg": "<svg viewBox=\"0 0 180 115\" width=\"170\" height=\"110\"><circle cx=\"90\" cy=\"58\" r=\"42\" fill=\"#f8fafc\" stroke=\"#334155\" stroke-width=\"3\"/><line x1=\"90\" y1=\"58\" x2=\"90\" y2=\"28\" stroke=\"#1e293b\" stroke-width=\"2.5\" stroke-linecap=\"round\"/><line x1=\"90\" y1=\"58\" x2=\"66\" y2=\"58\" stroke=\"#dc2626\" stroke-width=\"3\" stroke-linecap=\"round\"/><circle cx=\"90\" cy=\"58\" r=\"3.5\" fill=\"#1e293b\"/><text x=\"90\" y=\"112\" font-size=\"10\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#334155\">Início: 09h00</text></svg>",
+      "alternativas": [
+        "16h30",
+        "17h30",
+        "17h45",
+        "18h30"
+      ],
+      "correta": 3,
+      "explicacaoAcerto": "Somando 9 horas ao horário inicial (9h + 9h = 18h) e acrescentando meia hora (30 min), chegamos às 18h30.",
+      "dicaErro": "Some primeiro as horas inteiras (9 + 9 = 18) e depois acrescente os 30 minutos de 'meia hora'.",
+      "dicaEstudo": "Treine cálculos de duração e horários de término em horas e minutos."
+    },
+    {
+      "id": "Q25",
+      "tema": "Unidades de Tempo",
+      "enunciado": "Mauro fez um curso de informática que começou no dia 8 de maio e terminou no dia 22 de maio. Quantas semanas inteiras durou o curso de Mauro?",
+      "svg": "<svg viewBox=\"0 0 210 100\" width=\"200\" height=\"95\"><rect x=\"25\" y=\"18\" width=\"160\" height=\"66\" rx=\"6\" fill=\"#fff\" stroke=\"#2563eb\" stroke-width=\"2\"/><rect x=\"25\" y=\"18\" width=\"160\" height=\"20\" rx=\"4\" fill=\"#2563eb\"/><text x=\"105\" y=\"32\" font-size=\"11\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#fff\">MAIO</text><text x=\"105\" y=\"62\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e293b\">Dia 8 ➔ Dia 22</text></svg>",
+      "alternativas": [
+        "2 semanas",
+        "7 semanas",
+        "14 semanas",
+        "22 semanas"
+      ],
+      "correta": 0,
+      "explicacaoAcerto": "De 8 a 22 de maio passaram-se 22 - 8 = 14 dias. Como cada semana tem 7 dias, 14 ÷ 7 = 2 semanas.",
+      "dicaErro": "14 é o número de dias! Como a pergunta pede em semanas e 1 semana tem 7 dias, divida 14 por 7.",
+      "dicaEstudo": "Revise a relação entre dias, semanas (7 dias), meses e anos."
+    },
+    {
+      "id": "Q26",
+      "tema": "Matemática Financeira",
+      "enunciado": "Lucas comprou um lanche de R$ 12,50 e um suco de R$ 4,75. Se ele pagou com uma cédula de R$ 20,00, quanto recebeu de troco?",
+      "svg": "<svg viewBox=\"0 0 230 100\" width=\"220\" height=\"95\"><rect x=\"20\" y=\"25\" width=\"85\" height=\"46\" rx=\"5\" fill=\"#dcfce7\" stroke=\"#15803d\" stroke-width=\"2\"/><text x=\"62\" y=\"53\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#166534\">R$ 20,00</text><text x=\"122\" y=\"53\" font-size=\"16\" font-weight=\"bold\" fill=\"#334155\">−</text><rect x=\"138\" y=\"25\" width=\"75\" height=\"46\" rx=\"5\" fill=\"#fef3c7\" stroke=\"#d97706\" stroke-width=\"1.5\"/><text x=\"175\" y=\"45\" font-size=\"10\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#92400e\">12,50 + 4,75</text><text x=\"175\" y=\"60\" font-size=\"10\" text-anchor=\"middle\" fill=\"#92400e\">Gasto total</text></svg>",
+      "alternativas": [
+        "R$ 2,75",
+        "R$ 3,25",
+        "R$ 3,75",
+        "R$ 17,25"
+      ],
+      "correta": 0,
+      "explicacaoAcerto": "O gasto total foi 12,50 + 4,75 = R$ 17,25. Subtraindo de R$ 20,00 (20,00 - 17,25), o troco é R$ 2,75.",
+      "dicaErro": "R$ 17,25 é o total gasto na lanchonete. Falta subtrair esse valor dos R$ 20,00 para achar o troco!",
+      "dicaEstudo": "Pratique operações de adição e subtração com valores em reais e centavos."
+    },
+    {
+      "id": "Q27",
+      "tema": "Números Naturais",
+      "enunciado": "No número 47.825, qual é o valor posicional do algarismo 7?",
+      "svg": "<svg viewBox=\"0 0 230 95\" width=\"220\" height=\"90\"><g stroke=\"#3b82f6\" stroke-width=\"1.5\" fill=\"#eff6ff\"><rect x=\"25\" y=\"25\" width=\"34\" height=\"40\"/><rect x=\"61\" y=\"25\" width=\"34\" height=\"40\" fill=\"#fef08a\"/><rect x=\"97\" y=\"25\" width=\"34\" height=\"40\"/><rect x=\"133\" y=\"25\" width=\"34\" height=\"40\"/><rect x=\"169\" y=\"25\" width=\"34\" height=\"40\"/></g><g font-size=\"16\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#1e3a8a\"><text x=\"42\" y=\"51\">4</text><text x=\"78\" y=\"51\">7</text><text x=\"114\" y=\"51\">8</text><text x=\"150\" y=\"51\">2</text><text x=\"186\" y=\"51\">5</text></g></svg>",
+      "alternativas": [
+        "7",
+        "70",
+        "700",
+        "7.000"
+      ],
+      "correta": 3,
+      "explicacaoAcerto": "O algarismo 7 ocupa a ordem das unidades de milhar (quarta ordem da direita para a esquerda), valendo 7.000.",
+      "dicaErro": "Leia o número em voz alta: 'quarenta e SETE MIL, oitocentos e vinte e cinco'. O 7 está na casa do milhar!",
+      "dicaEstudo": "Revise o Quadro Valor de Lugar (QVL) e a decomposição de números naturais."
+    },
+    {
+      "id": "Q28",
+      "tema": "Números Decimais",
+      "enunciado": "Na reta numérica abaixo, o ponto P está localizado exatamente na metade entre 2 e 3. Qual número decimal corresponde ao ponto P?",
+      "svg": "<svg viewBox=\"0 0 250 90\" width=\"240\" height=\"85\"><line x1=\"20\" y1=\"45\" x2=\"230\" y2=\"45\" stroke=\"#334155\" stroke-width=\"2.5\"/><line x1=\"55\" y1=\"36\" x2=\"55\" y2=\"54\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"55\" y=\"70\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\">2</text><line x1=\"195\" y1=\"36\" x2=\"195\" y2=\"54\" stroke=\"#334155\" stroke-width=\"2\"/><text x=\"195\" y=\"70\" font-size=\"12\" font-weight=\"bold\" text-anchor=\"middle\">3</text><circle cx=\"125\" cy=\"45\" r=\"5.5\" fill=\"#dc2626\"/><text x=\"125\" y=\"28\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#dc2626\">P</text></svg>",
+      "alternativas": [
+        "2,1",
+        "2,3",
+        "2,5",
+        "3,5"
+      ],
+      "correta": 2,
+      "explicacaoAcerto": "A metade entre 2 e 3 corresponde a dois inteiros e meio, escrito como 2,5.",
+      "dicaErro": "Pense em dinheiro: o que fica bem no meio entre R$ 2,00 e R$ 3,00? É R$ 2,50 (2,5)!",
+      "dicaEstudo": "Pratique localizar números decimais na reta numérica."
+    },
+    {
+      "id": "Q29",
+      "tema": "Frações",
+      "enunciado": "Uma barra de chocolate foi dividida em 8 pedaços iguais e Pedro comeu 3 desses pedaços. Qual fração representa a parte da barra que Pedro comeu?",
+      "svg": "<svg viewBox=\"0 0 230 95\" width=\"220\" height=\"90\"><g stroke=\"#78350f\" stroke-width=\"2\"><rect x=\"35\" y=\"22\" width=\"40\" height=\"24\" fill=\"#f59e0b\"/><rect x=\"75\" y=\"22\" width=\"40\" height=\"24\" fill=\"#f59e0b\"/><rect x=\"115\" y=\"22\" width=\"40\" height=\"24\" fill=\"#f59e0b\"/><rect x=\"155\" y=\"22\" width=\"40\" height=\"24\" fill=\"#fef3c7\"/><rect x=\"35\" y=\"46\" width=\"40\" height=\"24\" fill=\"#fef3c7\"/><rect x=\"75\" y=\"46\" width=\"40\" height=\"24\" fill=\"#fef3c7\"/><rect x=\"115\" y=\"46\" width=\"40\" height=\"24\" fill=\"#fef3c7\"/><rect x=\"155\" y=\"46\" width=\"40\" height=\"24\" fill=\"#fef3c7\"/></g><text x=\"115\" y=\"85\" font-size=\"10\" text-anchor=\"middle\" fill=\"#78350f\">3 pedaços pintados de 8 no total</text></svg>",
+      "alternativas": [
+        "3/8",
+        "5/8",
+        "8/3",
+        "3/5"
+      ],
+      "correta": 0,
+      "explicacaoAcerto": "O numerador (3) indica as partes comidas e o denominador (8) indica o total de partes iguais em que a barra foi dividida: 3/8.",
+      "dicaErro": "Em uma fração, o número de baixo (denominador) é sempre o total de pedaços da barra inteira (8), e o de cima é a parte escolhida (3).",
+      "dicaEstudo": "Revise a representação de frações como parte de um inteiro."
+    },
+    {
+      "id": "Q30",
+      "tema": "Proporcionalidade",
+      "enunciado": "Para fazer 1 jarra de limonada, Ana usa 4 limões. Quantos limões ela precisará para fazer 3 jarras iguais dessa mesma limonada?",
+      "svg": "<svg viewBox=\"0 0 230 95\" width=\"220\" height=\"90\"><text x=\"115\" y=\"42\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#15803d\">1 jarra ➔ 4 limões</text><text x=\"115\" y=\"68\" font-size=\"13\" font-weight=\"bold\" text-anchor=\"middle\" fill=\"#166534\">3 jarras ➔ ? limões</text></svg>",
+      "alternativas": [
+        "7 limões",
+        "8 limões",
+        "12 limões",
+        "16 limões"
+      ],
+      "correta": 2,
+      "explicacaoAcerto": "Como a quantidade de jarras triplicou (1 × 3), a quantidade de limões também triplica: 4 × 3 = 12 limões.",
+      "dicaErro": "Se 1 jarra leva 4 limões, 3 jarras levam 4 + 4 + 4 (ou 3 × 4) limões.",
+      "dicaEstudo": "Treine problemas de proporcionalidade direta em receitas e compras."
+    },
+    {
+      "id": "Q31",
+      "tema": "Gráficos e Tabelas",
+      "enunciado": "O gráfico mostra a quantidade de livros lidos pelos alunos do 5º ano durante o trimestre: Turma A (25), Turma B (40), Turma C (30) e Turma D (35). Quantos livros a Turma B leu a mais que a Turma A?",
+      "svg": "<svg viewBox=\"0 0 240 125\" width=\"230\" height=\"120\"><line x1=\"35\" y1=\"95\" x2=\"215\" y2=\"95\" stroke=\"#475569\" stroke-width=\"2\"/><rect x=\"48\" y=\"55\" width=\"26\" height=\"40\" fill=\"#60a5fa\"/><text x=\"61\" y=\"50\" font-size=\"10\" font-weight=\"bold\" text-anchor=\"middle\">25</text><text x=\"61\" y=\"110\" font-size=\"10\" font-weight=\"bold\" text-anchor=\"middle\">5º A</text><rect x=\"92\" y=\"31\" width=\"26\" height=\"64\" fill=\"#2563eb\"/><text x=\"105\" y=\"26\" font-size=\"10\" font-weight=\"bold\" text-anchor=\"middle\">40</text><text x=\"105\" y=\"110\" font-size=\"10\" font-weight=\"bold\" text-anchor=\"middle\">5º B</text><rect x=\"136\" y=\"47\" width=\"26\" height=\"48\" fill=\"#60a5fa\"/><text x=\"149\" y=\"42\" font-size=\"10\" font-weight=\"bold\" text-anchor=\"middle\">30</text><text x=\"149\" y=\"110\" font-size=\"10\" font-weight=\"bold\" text-anchor=\"middle\">5º C</text><rect x=\"180\" y=\"39\" width=\"26\" height=\"56\" fill=\"#60a5fa\"/><text x=\"193\" y=\"34\" font-size=\"10\" font-weight=\"bold\" text-anchor=\"middle\">35</text><text x=\"193\" y=\"110\" font-size=\"10\" font-weight=\"bold\" text-anchor=\"middle\">5º D</text></svg>",
+      "alternativas": [
+        "10 livros",
+        "15 livros",
+        "25 livros",
+        "65 livros"
+      ],
+      "correta": 1,
+      "explicacaoAcerto": "A Turma B leu 40 livros e a Turma A leu 25. A diferença é 40 - 25 = 15 livros.",
+      "dicaErro": "Quando a pergunta diz 'a mais que', devemos encontrar a diferença subtraindo os dois valores (40 - 25).",
+      "dicaEstudo": "Pratique interpretar gráficos de colunas e calcular diferenças entre categorias."
+    },
+    {
+      "id": "Q32",
+      "tema": "Gráficos e Tabelas",
+      "enunciado": "A tabela mostra as vendas de picolés na cantina: Morango (18), Chocolate (24) e Limão (13). Quantos picolés foram vendidos ao todo?",
+      "svg": "<svg viewBox=\"0 0 220 105\" width=\"210\" height=\"100\"><rect x=\"25\" y=\"12\" width=\"170\" height=\"82\" rx=\"4\" fill=\"#f8fafc\" stroke=\"#64748b\" stroke-width=\"1.5\"/><line x1=\"25\" y1=\"34\" x2=\"195\" y2=\"34\" stroke=\"#64748b\"/><line x1=\"25\" y1=\"54\" x2=\"195\" y2=\"54\" stroke=\"#cbd5e1\"/><line x1=\"25\" y1=\"74\" x2=\"195\" y2=\"74\" stroke=\"#cbd5e1\"/><line x1=\"125\" y1=\"12\" x2=\"125\" y2=\"94\" stroke=\"#64748b\"/><text x=\"75\" y=\"27\" font-size=\"10\" font-weight=\"bold\" text-anchor=\"middle\">Sabor</text><text x=\"160\" y=\"27\" font-size=\"10\" font-weight=\"bold\" text-anchor=\"middle\">Vendas</text><text x=\"75\" y=\"48\" font-size=\"10\" text-anchor=\"middle\">Morango</text><text x=\"160\" y=\"48\" font-size=\"10\" font-weight=\"bold\" text-anchor=\"middle\">18</text><text x=\"75\" y=\"68\" font-size=\"10\" text-anchor=\"middle\">Chocolate</text><text x=\"160\" y=\"68\" font-size=\"10\" font-weight=\"bold\" text-anchor=\"middle\">24</text><text x=\"75\" y=\"88\" font-size=\"10\" text-anchor=\"middle\">Limão</text><text x=\"160\" y=\"88\" font-size=\"10\" font-weight=\"bold\" text-anchor=\"middle\">13</text></svg>",
+      "alternativas": [
+        "42 picolés",
+        "45 picolés",
+        "55 picolés",
+        "65 picolés"
+      ],
+      "correta": 2,
+      "explicacaoAcerto": "Somando todos os sabores vendidos: 18 + 24 + 13 = 55 picolés.",
+      "dicaErro": "Some os três valores da coluna de vendas com atenção às reservas: 8 + 4 + 3 = 15 (vai 1).",
+      "dicaEstudo": "Treine a leitura de dados em tabelas simples e de dupla entrada."
+    }
+  ]
+}

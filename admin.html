@@ -1,1435 +1,812 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
-    <title>Painel do Professor • Simulado SAEB 5º Ano • Versão 2.1</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        html, body {
-            max-width: 100%;
-            overflow-x: hidden;
-            font-family: 'Inter', sans-serif;
-            background-color: #f1f5f9;
-            color: #1e293b;
-            -webkit-tap-highlight-color: transparent;
-        }
-        h1, h2, h3, .font-display {
-            font-family: 'Fredoka', sans-serif;
-        }
-        .fade-in {
-            animation: fadeIn 0.25s ease-out forwards;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(6px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .tab-btn {
-            transition: all 0.18s ease;
-            touch-action: manipulation;
-        }
-        /* Barra de rolagem sutil para tabelas no celular */
-        .table-scroll::-webkit-scrollbar {
-            height: 6px;
-        }
-        .table-scroll::-webkit-scrollbar-thumb {
-            background: #cbd5e1;
-            border-radius: 999px;
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin SAEB • Matemática 5º Ano (v2.2)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <style>
+    :root {
+      --primary: #1e3a8a;
+      --primary-light: #dbeafe;
+      --accent: #0d9488;
+      --success: #16a34a;
+      --danger: #dc2626;
+      --warning: #d97706;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Nunito', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 14px 14px 40px;
+      min-height: 100vh;
+    }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      background: linear-gradient(135deg, #0f172a, #1e3a8a);
+      color: white;
+      border-radius: var(--radius);
+      padding: 16px 20px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      box-shadow: var(--shadow);
+    }
+
+    .topbar h1 { font-size: 1.2rem; font-weight: 900; }
+    .topbar p { font-size: 0.8rem; color: #cbd5e1; font-weight: 600; }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .version-badge {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1.5px solid #93c5fd;
+      color: #fff;
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .btn {
+      border: none;
+      border-radius: 11px;
+      padding: 9px 15px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.86rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.15s;
+    }
+
+    .btn-primary { background: #2563eb; color: white; }
+    .btn-success { background: #16a34a; color: white; }
+    .btn-warning { background: #f59e0b; color: #0f172a; }
+    .btn-danger { background: #fee2e2; color: #991b1b; }
+    .btn-ghost { background: rgba(255,255,255,0.14); color: white; border: 1px solid rgba(255,255,255,0.25); }
+    .btn-outline { background: white; color: var(--text); border: 1.5px solid var(--border); }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .tab-btn {
+      background: white;
+      border: 2px solid var(--border);
+      padding: 10px 18px;
+      border-radius: 12px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 0.9rem;
+      color: var(--muted);
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 20px;
+      box-shadow: var(--shadow);
+      margin-bottom: 18px;
+    }
+
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+
+    .kpi-card {
+      background: white;
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+      border-left: 5px solid #2563eb;
+    }
+
+    .kpi-card span { font-size: 0.78rem; color: var(--muted); font-weight: 800; text-transform: uppercase; }
+    .kpi-card strong { display: block; font-size: 1.65rem; font-weight: 900; margin-top: 4px; color: #0f172a; }
+
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 16px;
+      margin-bottom: 18px;
+    }
+
+    .chart-box {
+      background: white;
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow);
+    }
+
+    .chart-box h3 { font-size: 0.96rem; font-weight: 900; margin-bottom: 10px; }
+
+    .table-wrap { overflow-x: auto; }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.88rem;
+    }
+
+    th, td {
+      padding: 10px 12px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    th {
+      background: #f8fafc;
+      font-weight: 900;
+      color: #334155;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; font-weight: 800; font-size: 0.84rem; margin-bottom: 4px; color: #334155; }
+    .field input, .field select, .field textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: 1.5px solid #cbd5e1;
+      font-family: inherit;
+      font-size: 0.9rem;
+    }
+
+    .banner-sync {
+      background: #eff6ff;
+      border: 1.5px solid #93c5fd;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .banner-sync p { font-size: 0.86rem; color: #1e3a8a; font-weight: 700; }
+
+    /* PIN Overlay */
+    .pin-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.85);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 999;
+      padding: 16px;
+    }
+
+    .pin-modal {
+      background: white;
+      border-radius: 20px;
+      padding: 26px;
+      max-width: 360px;
+      width: 100%;
+      text-align: center;
+    }
+
+    .pin-modal input {
+      width: 100%;
+      padding: 12px;
+      font-size: 1.3rem;
+      letter-spacing: 6px;
+      text-align: center;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      margin: 14px 0;
+      font-weight: 900;
+    }
+
+    .hidden { display: none !important; }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col">
-
-    <!-- MODAL DE BLOQUEIO POR PIN OPCIONAL -->
-    <div id="modal-pin" class="hidden fixed inset-0 z-50 bg-slate-900/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-sm w-full p-6 sm:p-7 text-center fade-in">
-            <div class="w-14 h-14 rounded-2xl bg-indigo-100 text-indigo-700 flex items-center justify-center mx-auto mb-3 text-2xl">
-                🔒
-            </div>
-            <h2 class="text-xl font-bold text-slate-800">Acesso Restrito ao Professor</h2>
-            <p class="text-xs sm:text-sm text-slate-500 mt-1 mb-5">Digite seu PIN de acesso para visualizar estatísticas e gerenciar questões.</p>
-            <input
-                type="password"
-                id="input-verificar-pin"
-                inputmode="numeric"
-                maxlength="8"
-                placeholder="••••"
-                onkeydown="if(event.key==='Enter') verificarPinAcesso()"
-                class="w-full text-center tracking-[0.4em] text-xl font-bold px-4 py-3 rounded-xl border-2 border-slate-300 focus:outline-none focus:border-indigo-600 mb-2"
-            >
-            <p id="erro-pin" class="hidden text-xs font-semibold text-rose-600 mb-3">PIN incorreto. Tente novamente.</p>
-            <button type="button" onclick="verificarPinAcesso()" class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-bold py-3.5 rounded-xl shadow-md transition">
-                Desbloquear Painel
-            </button>
-        </div>
+<body>
+  <!-- BLOQUEIO POR PIN (OPCIONAL) -->
+  <div id="pin-overlay" class="pin-overlay hidden">
+    <div class="pin-modal">
+      <div style="font-size: 2.2rem;">🔐</div>
+      <h2 style="font-weight: 900; margin-top: 6px;">Acesso do Professor</h2>
+      <p style="font-size: 0.86rem; color: var(--muted); margin-top: 4px;">Digite seu PIN numérico para abrir o painel administrativo.</p>
+      <input type="password" id="pin-input" maxlength="8" inputmode="numeric" placeholder="••••" />
+      <button class="btn btn-primary" style="width: 100%; justify-content: center;" onclick="verificarPin()">Desbloquear Painel</button>
+      <p id="pin-error" style="color: var(--danger); font-size: 0.82rem; font-weight: 800; margin-top: 8px;"></p>
     </div>
+  </div>
 
-    <!-- MODAL DE CONFIRMAÇÃO GENÉRICO -->
-    <div id="modal-confirmacao" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl shadow-xl border border-slate-200 max-w-sm w-full p-6 text-center fade-in">
-            <div class="text-3xl mb-2">⚠️</div>
-            <h3 id="titulo-confirmacao" class="text-lg font-bold text-slate-800">Confirmar ação</h3>
-            <p id="texto-confirmacao" class="text-sm text-slate-600 mt-1.5 mb-5">Deseja realmente continuar?</p>
-            <div class="grid grid-cols-2 gap-3">
-                <button type="button" onclick="fecharModalConfirmacao()" class="py-2.5 px-4 rounded-xl font-semibold text-slate-700 bg-slate-100 hover:bg-slate-200 transition">
-                    Cancelar
-                </button>
-                <button type="button" id="btn-confirmar-acao" class="py-2.5 px-4 rounded-xl font-bold text-white bg-rose-600 hover:bg-rose-700 transition">
-                    Confirmar
-                </button>
-            </div>
-        </div>
-    </div>
-
-    <!-- TOAST DE NOTIFICAÇÃO -->
-    <div id="toast-notificacao" class="hidden fixed bottom-5 right-4 left-4 sm:left-auto sm:w-96 z-50 bg-slate-900 text-white px-4 py-3.5 rounded-2xl shadow-xl border border-slate-700 flex items-center gap-3 fade-in">
-        <span id="toast-icone" class="text-xl shrink-0">✅</span>
-        <p id="toast-texto" class="text-xs sm:text-sm font-medium leading-snug"></p>
-    </div>
-
-    <!-- CABEÇALHO DO PAINEL DO PROFESSOR -->
-    <header class="bg-gradient-to-r from-indigo-900 via-blue-900 to-slate-900 text-white shadow-lg">
-        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-3 min-w-0">
-                <div class="bg-white/15 p-2.5 rounded-2xl backdrop-blur-xs shrink-0 border border-white/15">
-                    <svg class="w-6 h-6 sm:w-7 sm:h-7 text-amber-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                    </svg>
-                </div>
-                <div class="min-w-0">
-                    <div class="flex items-center gap-2">
-                        <h1 class="text-lg sm:text-2xl font-bold tracking-wide leading-tight truncate">Painel do Professor • SAEB 5º Ano</h1>
-                    </div>
-                    <p class="text-xs text-blue-200 truncate">Gestão Pedagógica, Estatísticas e Banco de Questões</p>
-                </div>
-            </div>
-
-            <div class="flex items-center gap-2 sm:gap-3 shrink-0">
-                <span id="badge-status-conexao" class="hidden sm:inline-flex items-center gap-1.5 text-xs bg-white/10 text-blue-100 px-3 py-1.5 rounded-full border border-white/15">
-                    <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-                    <span id="texto-status-conexao">Sincronizando...</span>
-                </span>
-                <button type="button" onclick="abrirConfiguracaoPin()" title="Configurar PIN de proteção" class="bg-white/15 hover:bg-white/25 text-white text-xs font-semibold px-3 py-1.5 rounded-full border border-white/20 transition flex items-center gap-1">
-                    <span>🔐</span>
-                    <span class="hidden sm:inline" id="label-btn-pin">PIN</span>
-                </button>
-                <!-- Selo de Versão Bem Visível -->
-                <span class="inline-flex items-center gap-1.5 bg-amber-400 text-slate-950 font-display font-bold text-xs sm:text-sm px-3 py-1.5 rounded-full shadow-sm border border-amber-300">
-                    <span class="w-2 h-2 rounded-full bg-emerald-600 animate-pulse"></span>
-                    Versão 2.1
-                </span>
-            </div>
-        </div>
-
-        <!-- NAVEGAÇÃO POR ABAS (Mobile-first) -->
-        <div class="max-w-6xl mx-auto px-4 pt-1 pb-3">
-            <nav class="grid grid-cols-3 gap-2 bg-slate-950/40 p-1.5 rounded-2xl border border-white/10">
-                <button type="button" id="tab-estatisticas" onclick="mudarAba('estatisticas')" class="tab-btn py-2.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-bold bg-white text-indigo-950 shadow-sm flex items-center justify-center gap-1.5">
-                    <span>📊</span>
-                    <span class="truncate">Estatísticas e Indicadores</span>
-                </button>
-                <button type="button" id="tab-banco" onclick="mudarAba('banco')" class="tab-btn py-2.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-semibold text-blue-100 hover:bg-white/10 flex items-center justify-center gap-1.5">
-                    <span>📚</span>
-                    <span class="truncate">Banco de Questões</span>
-                </button>
-                <button type="button" id="tab-importar" onclick="mudarAba('importar')" class="tab-btn py-2.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-semibold text-blue-100 hover:bg-white/10 flex items-center justify-center gap-1.5">
-                    <span>📥</span>
-                    <span class="truncate">Importar & GitHub</span>
-                </button>
-            </nav>
-        </div>
+  <div class="container">
+    <header class="topbar">
+      <div>
+        <h1>🛠️ Painel Administrativo SAEB • 5º Ano</h1>
+        <p>Gestão do Banco (questoes.json) e Indicadores de Desempenho</p>
+      </div>
+      <div class="topbar-actions">
+        <span class="version-badge">Versão 2.2</span>
+        <button class="btn btn-warning" onclick="exportarQuestoesJSON()">📥 Baixar questoes.json</button>
+        <button class="btn btn-ghost" onclick="configurarPin()">🔐 PIN</button>
+      </div>
     </header>
 
-    <!-- MODAL CONFIGURAR PIN -->
-    <div id="modal-config-pin" class="hidden fixed inset-0 z-50 bg-slate-900/65 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl shadow-2xl border border-slate-200 max-w-sm w-full p-6 fade-in">
-            <h3 class="text-lg font-bold text-slate-800 mb-1">🔐 Proteção por PIN (Opcional)</h3>
-            <p class="text-xs text-slate-500 mb-4">Defina uma senha numérica neste navegador para proteger o acesso ao Painel do Professor. Deixe em branco para desativar.</p>
-            <input type="text" id="input-novo-pin" inputmode="numeric" maxlength="8" placeholder="Ex: 1234" class="w-full px-4 py-3 rounded-xl border border-slate-300 text-center text-lg font-bold tracking-widest mb-4">
-            <div class="grid grid-cols-2 gap-2.5">
-                <button type="button" onclick="fecharConfiguracaoPin()" class="py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-sm">Cancelar</button>
-                <button type="button" onclick="salvarConfiguracaoPin()" class="py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-sm">Salvar PIN</button>
-            </div>
-        </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="trocarAba('stats', this)">📊 Indicadores & Estatísticas</button>
+      <button class="tab-btn" onclick="trocarAba('bank', this)">📚 Banco de Questões (<span id="count-q-tab">0</span>)</button>
+      <button class="tab-btn" onclick="trocarAba('add', this)">➕ Adicionar / Importar</button>
+      <button class="tab-btn" onclick="trocarAba('architecture', this)">☁️ Arquitetura & Migração</button>
     </div>
 
-    <!-- CONTEÚDO PRINCIPAL -->
-    <main class="flex-grow max-w-6xl w-full mx-auto px-3.5 sm:px-6 py-5 sm:py-7 space-y-6">
+    <!-- ABA 1: ESTATÍSTICAS -->
+    <section id="tab-stats">
+      <div class="kpi-grid">
+        <div class="kpi-card">
+          <span>Simulados Realizados</span>
+          <strong id="kpi-total">0</strong>
+        </div>
+        <div class="kpi-card" style="border-left-color: #16a34a;">
+          <span>Média Geral de Acertos</span>
+          <strong id="kpi-avg">0%</strong>
+        </div>
+        <div class="kpi-card" style="border-left-color: #d97706;">
+          <span>Tema com Maior Dificuldade</span>
+          <strong id="kpi-hardest" style="font-size: 1.1rem; margin-top: 10px;">—</strong>
+        </div>
+        <div class="kpi-card" style="border-left-color: #0d9488;">
+          <span>Questões no Banco</span>
+          <strong id="kpi-bank">0</strong>
+        </div>
+      </div>
 
-        <!-- =================================================================== -->
-        <!-- ABA 1: ESTATÍSTICAS E INDICADORES                                   -->
-        <!-- =================================================================== -->
-        <section id="secao-estatisticas" class="fade-in space-y-6">
-            <!-- Barra de ações rápidas -->
-            <div class="bg-white rounded-2xl shadow-xs border border-slate-200 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                <div>
-                    <h2 class="text-lg sm:text-xl font-bold text-slate-800">Indicadores de Desempenho da Turma</h2>
-                    <p class="text-xs text-slate-500">Leitura sincronizada das avaliações concluídas pelos estudantes.</p>
-                </div>
-                <div class="flex flex-wrap items-center gap-2">
-                    <button type="button" onclick="carregarDadosExemploDemo()" class="text-xs font-semibold bg-slate-100 hover:bg-slate-200 text-slate-700 px-3.5 py-2.5 rounded-xl transition">
-                        🧪 Simular Dados de Teste
-                    </button>
-                    <button type="button" onclick="exportarResultadosCSV()" class="text-xs sm:text-sm font-bold bg-emerald-600 hover:bg-emerald-700 text-white px-4 py-2.5 rounded-xl shadow-xs transition flex items-center gap-1.5">
-                        <span>⬇️ Exportar CSV (Excel)</span>
-                    </button>
-                </div>
-            </div>
+      <div class="charts-grid">
+        <div class="chart-box">
+          <h3>📈 Desempenho Médio por Tema (%)</h3>
+          <canvas id="chart-temas" height="210"></canvas>
+        </div>
+        <div class="chart-box">
+          <h3>🎯 Distribuição de Notas dos Alunos</h3>
+          <canvas id="chart-notas" height="210"></canvas>
+        </div>
+      </div>
 
-            <!-- 4 KPIs Principais -->
-            <div class="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs">
-                    <div class="flex items-center justify-between mb-1">
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-blue-600">Avaliações</span>
-                        <span class="text-lg">📝</span>
-                    </div>
-                    <p id="kpi-total-avaliacoes" class="text-2xl sm:text-3xl font-display font-bold text-slate-800">0</p>
-                    <p class="text-xs text-slate-500 mt-1">Simulados concluídos</p>
-                </div>
+      <div class="card">
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; flex-wrap: wrap; gap: 8px;">
+          <h3 style="font-weight: 900;">📋 Taxa de Acerto por Questão</h3>
+          <div style="display: flex; gap: 8px;">
+            <button class="btn btn-outline" onclick="exportarResultadosCSV()">📄 Exportar CSV</button>
+            <button class="btn btn-danger" onclick="limparResultados()">🗑️ Zerar Histórico</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Tema</th>
+                <th>Aplicações</th>
+                <th>Acertos</th>
+                <th>Taxa de Acerto</th>
+              </tr>
+            </thead>
+            <tbody id="table-questoes-stats"></tbody>
+          </table>
+        </div>
+      </div>
 
-                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs">
-                    <div class="flex items-center justify-between mb-1">
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600">Média Geral</span>
-                        <span class="text-lg">🎯</span>
-                    </div>
-                    <p id="kpi-media-geral" class="text-2xl sm:text-3xl font-display font-bold text-emerald-600">0%</p>
-                    <p id="kpi-sub-media" class="text-xs text-slate-500 mt-1">Aproveitamento médio</p>
-                </div>
+      <div class="card">
+        <h3 style="font-weight: 900; margin-bottom: 12px;">🧑‍🎓 Últimos Simulados Concluídos</h3>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Data/Hora</th>
+                <th>Aluno</th>
+                <th>Nota</th>
+                <th>Aproveitamento</th>
+              </tr>
+            </thead>
+            <tbody id="table-alunos"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
 
-                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs">
-                    <div class="flex items-center justify-between mb-1">
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-rose-600">Mais Difícil</span>
-                        <span class="text-lg">⚠️</span>
-                    </div>
-                    <p id="kpi-questao-dificil" class="text-base sm:text-lg font-display font-bold text-rose-700 truncate">—</p>
-                    <p id="kpi-sub-dificil" class="text-xs text-slate-500 mt-1 truncate">Menor taxa de acerto</p>
-                </div>
+    <!-- ABA 2: BANCO DE QUESTÕES -->
+    <section id="tab-bank" class="hidden">
+      <div class="banner-sync">
+        <p>💡 Sempre que adicionar ou editar questões aqui, clique em <strong>"Baixar questoes.json"</strong> e substitua o arquivo no seu repositório GitHub para atualizar o app dos alunos.</p>
+        <button class="btn btn-primary" onclick="exportarQuestoesJSON()">📥 Baixar questoes.json atualizado</button>
+      </div>
 
-                <div class="bg-white rounded-2xl p-4 sm:p-5 border border-slate-200 shadow-xs">
-                    <div class="flex items-center justify-between mb-1">
-                        <span class="text-[11px] font-bold uppercase tracking-wider text-amber-600">Mais Fácil</span>
-                        <span class="text-lg">🏆</span>
-                    </div>
-                    <p id="kpi-questao-facil" class="text-base sm:text-lg font-display font-bold text-amber-700 truncate">—</p>
-                    <p id="kpi-sub-facil" class="text-xs text-slate-500 mt-1 truncate">Maior taxa de acerto</p>
-                </div>
-            </div>
+      <div class="card">
+        <div class="field">
+          <input type="text" id="search-q" placeholder="🔍 Filtrar questões por tema ou enunciado..." oninput="renderizarListaQuestoes()" />
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Tema</th>
+                <th>Enunciado</th>
+                <th>Gabarito</th>
+                <th>Ações</th>
+              </tr>
+            </thead>
+            <tbody id="table-bank"></tbody>
+          </table>
+        </div>
+      </div>
+    </section>
 
-            <!-- Gráficos Interativos (Chart.js) -->
-            <div class="grid grid-cols-1 lg:grid-cols-2 gap-5">
-                <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xs">
-                    <h3 class="font-bold text-slate-800 text-base sm:text-lg">Distribuição de Notas dos Alunos</h3>
-                    <p class="text-xs text-slate-500 mb-4">Quantidade de simulados por faixa de aproveitamento (%)</p>
-                    <div class="relative h-60 sm:h-64">
-                        <canvas id="canvas-distribuicao"></canvas>
-                    </div>
-                </div>
+    <!-- ABA 3: ADICIONAR / IMPORTAR -->
+    <section id="tab-add" class="hidden">
+      <div class="card">
+        <h3 style="font-weight: 900; margin-bottom: 12px;">➕ Cadastrar Nova Questão Individual</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label>Código ID (ex: Q33)</label>
+            <input type="text" id="new-id" placeholder="Q33" />
+          </div>
+          <div class="field">
+            <label>Tema / Descritor SAEB</label>
+            <select id="new-tema">
+              <option>Mapas e Localização</option>
+              <option>Poliedros</option>
+              <option>Planificações</option>
+              <option>Polígonos</option>
+              <option>Perímetro</option>
+              <option>Área</option>
+              <option>Medidas de Grandeza</option>
+              <option>Unidades de Medida</option>
+              <option>Unidades de Tempo</option>
+              <option>Matemática Financeira</option>
+              <option>Números Naturais</option>
+              <option>Números Decimais</option>
+              <option>Frações</option>
+              <option>Proporcionalidade</option>
+              <option>Gráficos e Tabelas</option>
+            </select>
+          </div>
+        </div>
 
-                <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xs">
-                    <h3 class="font-bold text-slate-800 text-base sm:text-lg">Desempenho por Tema / Descritor SAEB</h3>
-                    <p class="text-xs text-slate-500 mb-4">Percentual médio de acertos em cada eixo de conteúdo</p>
-                    <div class="relative h-60 sm:h-64">
-                        <canvas id="canvas-temas"></canvas>
-                    </div>
-                </div>
-            </div>
+        <div class="field">
+          <label>Enunciado da Questão</label>
+          <textarea id="new-enunciado" rows="3" placeholder="Escreva a pergunta..."></textarea>
+        </div>
 
-            <!-- Tabela de Taxa de Acerto por Questão Específica -->
-            <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xs">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-4">
-                    <div>
-                        <h3 class="font-bold text-slate-800 text-base sm:text-lg">Taxa de Acerto por Questão Específica</h3>
-                        <p class="text-xs text-slate-500">Ordenada das questões com menor índice de acerto (prioridade de revisão) para as mais acertadas.</p>
-                    </div>
-                    <span id="badge-qtd-respondidas" class="text-xs font-semibold bg-indigo-50 text-indigo-700 px-3 py-1 rounded-full self-start sm:self-auto">
-                        0 questões avaliadas
-                    </span>
-                </div>
+        <div class="form-grid">
+          <div class="field"><label>Alternativa A</label><input type="text" id="new-alt0" /></div>
+          <div class="field"><label>Alternativa B</label><input type="text" id="new-alt1" /></div>
+          <div class="field"><label>Alternativa C</label><input type="text" id="new-alt2" /></div>
+          <div class="field"><label>Alternativa D</label><input type="text" id="new-alt3" /></div>
+        </div>
 
-                <div class="overflow-x-auto table-scroll border border-slate-200 rounded-2xl">
-                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                        <thead>
-                            <tr class="bg-slate-50 text-slate-600 uppercase text-[11px] border-b border-slate-200">
-                                <th class="py-3 px-3.5 font-bold">ID</th>
-                                <th class="py-3 px-3.5 font-bold">Tema / Descritor</th>
-                                <th class="py-3 px-3.5 font-bold">Enunciado</th>
-                                <th class="py-3 px-3.5 font-bold text-center">Aplicações</th>
-                                <th class="py-3 px-3.5 font-bold text-center">Acertos</th>
-                                <th class="py-3 px-3.5 font-bold text-center">Taxa</th>
-                            </tr>
-                        </thead>
-                        <tbody id="tbody-questoes-stats" class="divide-y divide-slate-100">
-                        </tbody>
-                    </table>
-                </div>
-            </div>
+        <div class="form-grid">
+          <div class="field">
+            <label>Alternativa Correta</label>
+            <select id="new-correta">
+              <option value="0">Alternativa A</option>
+              <option value="1">Alternativa B</option>
+              <option value="2">Alternativa C</option>
+              <option value="3">Alternativa D</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>SVG Ilustrativo (opcional)</label>
+            <input type="text" id="new-svg" placeholder="<svg ...>...</svg>" />
+          </div>
+        </div>
 
-            <!-- Histórico de Alunos / Resultados com Filtro por Nome -->
-            <div class="bg-white rounded-3xl p-5 sm:p-6 border border-slate-200 shadow-xs">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
-                    <div>
-                        <h3 class="font-bold text-slate-800 text-base sm:text-lg">Histórico Individual dos Estudantes</h3>
-                        <p class="text-xs text-slate-500">Filtre pelo nome do aluno para acompanhar a evolução e os temas recomendados.</p>
-                    </div>
-                    <div class="relative w-full sm:w-72">
-                        <input
-                            type="text"
-                            id="filtro-nome-aluno"
-                            oninput="renderizarTabelaAlunos()"
-                            placeholder="🔍 Buscar aluno por nome..."
-                            class="w-full pl-3.5 pr-8 py-2.5 rounded-xl border border-slate-300 text-xs sm:text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                        >
-                    </div>
-                </div>
+        <div class="field">
+          <label>Explicação quando o aluno acerta</label>
+          <input type="text" id="new-acerto" placeholder="Ex: Para achar o perímetro somamos todos os lados..." />
+        </div>
 
-                <div class="overflow-x-auto table-scroll border border-slate-200 rounded-2xl">
-                    <table class="w-full text-left border-collapse text-xs sm:text-sm">
-                        <thead>
-                            <tr class="bg-slate-50 text-slate-600 uppercase text-[11px] border-b border-slate-200">
-                                <th class="py-3 px-3.5 font-bold">Data / Hora</th>
-                                <th class="py-3 px-3.5 font-bold">Estudante</th>
-                                <th class="py-3 px-3.5 font-bold text-center">Questões</th>
-                                <th class="py-3 px-3.5 font-bold text-center">Acertos</th>
-                                <th class="py-3 px-3.5 font-bold text-center">Nota</th>
-                                <th class="py-3 px-3.5 font-bold">Temas para Revisar</th>
-                            </tr>
-                        </thead>
-                        <tbody id="tbody-historico-alunos" class="divide-y divide-slate-100">
-                        </tbody>
-                    </table>
-                </div>
-            </div>
-        </section>
+        <div class="field">
+          <label>Dica gentil quando o aluno erra</label>
+          <input type="text" id="new-erro" placeholder="Ex: Lembre-se de somar os 4 lados do retângulo!" />
+        </div>
 
-        <!-- =================================================================== -->
-        <!-- ABA 2: GERENCIADOR DO BANCO DE QUESTÕES                             -->
-        <!-- =================================================================== -->
-        <section id="secao-banco" class="hidden fade-in space-y-6">
-            <!-- Formulário para Adicionar Nova Questão Manualmente -->
-            <div class="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200 shadow-xs">
-                <div class="flex items-center gap-2.5 mb-4">
-                    <span class="bg-indigo-100 text-indigo-700 p-2 rounded-xl text-lg">➕</span>
-                    <div>
-                        <h2 class="text-lg sm:text-xl font-bold text-slate-800">Cadastrar Nova Questão</h2>
-                        <p class="text-xs text-slate-500">As questões adicionadas aqui ficam disponíveis imediatamente para o sorteio no aplicativo do aluno.</p>
-                    </div>
-                </div>
+        <div class="field">
+          <label>Orientação de estudo (plano final)</label>
+          <input type="text" id="new-estudo" placeholder="Ex: Pratique exercícios de soma de lados na malha quadriculada." />
+        </div>
 
-                <form onsubmit="adicionarQuestaoManual(event)" class="space-y-4 text-sm">
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                        <div>
-                            <label class="block font-semibold text-slate-700 mb-1">Tema / Descritor SAEB:</label>
-                            <select id="form-tema" class="w-full p-3 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                                <option value="Espaço e Forma • Mapas e Localização">Espaço e Forma • Mapas e Localização</option>
-                                <option value="Espaço e Forma • Poliedros">Espaço e Forma • Poliedros</option>
-                                <option value="Espaço e Forma • Planificações">Espaço e Forma • Planificações</option>
-                                <option value="Espaço e Forma • Polígonos">Espaço e Forma • Polígonos</option>
-                                <option value="Grandezas e Medidas • Perímetro">Grandezas e Medidas • Perímetro</option>
-                                <option value="Grandezas e Medidas • Área">Grandezas e Medidas • Área</option>
-                                <option value="Grandezas e Medidas • Medidas">Grandezas e Medidas • Medidas</option>
-                                <option value="Grandezas e Medidas • Tempo">Grandezas e Medidas • Tempo</option>
-                                <option value="Grandezas e Medidas • Sistema Monetário">Grandezas e Medidas • Sistema Monetário</option>
-                                <option value="Números e Operações • Números Naturais">Números e Operações • Números Naturais</option>
-                                <option value="Números e Operações • Decimais">Números e Operações • Decimais</option>
-                                <option value="Números e Operações • Frações">Números e Operações • Frações</option>
-                                <option value="Números e Operações • Proporcionalidade">Números e Operações • Proporcionalidade</option>
-                                <option value="Tratamento da Informação • Gráficos e Tabelas">Tratamento da Informação • Gráficos e Tabelas</option>
-                            </select>
-                        </div>
+        <button class="btn btn-success" onclick="adicionarQuestao()">💾 Salvar Questão no Banco</button>
+      </div>
 
-                        <div>
-                            <label class="block font-semibold text-slate-700 mb-1">Alternativa Correta:</label>
-                            <select id="form-correta" class="w-full p-3 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500">
-                                <option value="0">Alternativa A</option>
-                                <option value="1">Alternativa B</option>
-                                <option value="2">Alternativa C</option>
-                                <option value="3">Alternativa D</option>
-                            </select>
-                        </div>
-                    </div>
+      <div class="card">
+        <h3 style="font-weight: 900; margin-bottom: 8px;">📤 Importar Arquivo questoes.json</h3>
+        <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 12px;">Carregue um arquivo <code>questoes.json</code> existente para editar ou mesclar questões.</p>
+        <input type="file" id="import-json-file" accept=".json" onchange="importarArquivoJSON(event)" />
+      </div>
+    </section>
 
-                    <div>
-                        <label class="block font-semibold text-slate-700 mb-1">Enunciado da Questão:</label>
-                        <textarea id="form-enunciado" required rows="2" placeholder="Digite o problema matemático para o aluno..." class="w-full p-3 rounded-xl border border-slate-300 bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
-                    </div>
+    <!-- ABA 4: ARQUITETURA E MIGRAÇÃO -->
+    <section id="tab-architecture" class="hidden">
+      <div class="card">
+        <h3 style="font-weight: 900; margin-bottom: 10px;">🗂️ Estrutura Harmonizada dos 3 Arquivos</h3>
+        <p style="font-size: 0.9rem; line-height: 1.55; color: #334155; margin-bottom: 14px;">
+          Os três arquivos foram projetados com uma camada única chamada <strong>DataService</strong> e um contrato de dados padronizado:
+        </p>
+        <ul style="margin-left: 20px; font-size: 0.9rem; line-height: 1.7; color: #334155; margin-bottom: 16px;">
+          <li><strong><code>index.html</code> (Público / Alunos):</strong> Lê <code>./questoes.json</code> ao abrir e grava cada tentativa através de <code>DataService.saveAttempt(registro)</code>.</li>
+          <li><strong><code>admin.html</code> (Restrito / Professor):</strong> Lê <code>./questoes.json</code>, permite editar/cadastrar questões, baixa o novo <code>questoes.json</code> para o GitHub e lê os resultados via <code>DataService.loadResults()</code>.</li>
+          <li><strong><code>questoes.json</code> (Fonte Única de Verdade):</strong> Esquema JSON limpo (<code>id</code>, <code>tema</code>, <code>enunciado</code>, <code>svg</code>, <code>alternativas</code>, <code>correta</code>, <code>explicacaoAcerto</code>, <code>dicaErro</code>, <code>dicaEstudo</code>) pronto para ser importado diretamente como coleção no <strong>Firebase Firestore</strong> ou tabela no <strong>Supabase</strong>.</li>
+        </ul>
+      </div>
+    </section>
+  </div>
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                        <input type="text" id="form-op0" required placeholder="Alternativa A" class="p-3 rounded-xl border border-slate-300 bg-white">
-                        <input type="text" id="form-op1" required placeholder="Alternativa B" class="p-3 rounded-xl border border-slate-300 bg-white">
-                        <input type="text" id="form-op2" required placeholder="Alternativa C" class="p-3 rounded-xl border border-slate-300 bg-white">
-                        <input type="text" id="form-op3" required placeholder="Alternativa D" class="p-3 rounded-xl border border-slate-300 bg-white">
-                    </div>
+  <script>
+    const DataService = {
+      STORAGE_RESULTS_KEY: 'saeb_5ano_resultados_v2',
+      STORAGE_BANK_CACHE_KEY: 'saeb_5ano_questoes_cache_v2',
+      STORAGE_PIN_KEY: 'saeb_5ano_admin_pin',
 
-                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                        <div>
-                            <label class="block font-semibold text-slate-700 mb-1">Explicação do Acerto (feedback positivo):</label>
-                            <input type="text" id="form-exp-acerto" required placeholder="Ex: Muito bem! Você somou corretamente..." class="w-full p-3 rounded-xl border border-slate-300 bg-white">
-                        </div>
-                        <div>
-                            <label class="block font-semibold text-slate-700 mb-1">Dica em caso de Erro (orientação gentil):</label>
-                            <input type="text" id="form-dica-erro" required placeholder="Ex: Lembre-se de alinhar as unidades..." class="w-full p-3 rounded-xl border border-slate-300 bg-white">
-                        </div>
-                    </div>
+      async loadQuestions() {
+        // Prioriza cache editado no navegador; se vazio, busca ./questoes.json
+        try {
+          const cached = JSON.parse(localStorage.getItem(this.STORAGE_BANK_CACHE_KEY) || 'null');
+          if (Array.isArray(cached) && cached.length > 0) {
+            return cached;
+          }
+        } catch (e) {}
 
-                    <div class="flex justify-end">
-                        <button type="submit" class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3.5 rounded-xl shadow-md transition">
-                            💾 Salvar Questão no Banco
-                        </button>
-                    </div>
-                </form>
-            </div>
-
-            <!-- Listagem, Busca, Filtro e Exclusão do Banco -->
-            <div class="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200 shadow-xs">
-                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 mb-5 pb-4 border-b border-slate-100">
-                    <div>
-                        <h3 class="text-lg sm:text-xl font-bold text-slate-800">
-                            Questões Cadastradas (<span id="contador-total-banco">32</span>)
-                        </h3>
-                        <p class="text-xs text-slate-500">Visualize, pesquise por palavra-chave, filtre por tema ou exclua questões.</p>
-                    </div>
-                    <button type="button" onclick="exportarBancoJSON()" class="self-start md:self-auto text-xs font-bold bg-slate-100 hover:bg-slate-200 text-slate-700 px-4 py-2.5 rounded-xl transition">
-                        ⬇️ Baixar Banco Completo (JSON)
-                    </button>
-                </div>
-
-                <!-- Filtros -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
-                    <input
-                        type="text"
-                        id="busca-texto-banco"
-                        oninput="renderizarListaBanco()"
-                        placeholder="🔍 Pesquisar no enunciado..."
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                    >
-                    <select
-                        id="filtro-tema-banco"
-                        onchange="renderizarListaBanco()"
-                        class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                    >
-                        <option value="TODOS">Todos os temas / descritores</option>
-                    </select>
-                </div>
-
-                <div id="container-lista-questoes" class="space-y-3.5">
-                </div>
-            </div>
-        </section>
-
-        <!-- =================================================================== -->
-        <!-- ABA 3: IMPORTAÇÃO EM LOTE & INTEGRAÇÃO GITHUB PAGES                 -->
-        <!-- =================================================================== -->
-        <section id="secao-importar" class="hidden fade-in space-y-6">
-            <!-- Importação em Lote (JSON / CSV) -->
-            <div class="bg-white rounded-3xl p-5 sm:p-7 border border-slate-200 shadow-xs space-y-4">
-                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                        <h2 class="text-lg sm:text-xl font-bold text-slate-800">📥 Importação em Lote (JSON ou CSV)</h2>
-                        <p class="text-xs sm:text-sm text-slate-500 mt-0.5">Adicione dezenas de questões de uma só vez colando o texto ou enviando um arquivo.</p>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <button type="button" onclick="baixarModeloJSON()" class="text-xs font-bold bg-indigo-50 hover:bg-indigo-100 text-indigo-700 border border-indigo-200 px-3 py-2 rounded-xl transition">
-                            📄 Modelo JSON
-                        </button>
-                        <button type="button" onclick="baixarModeloCSV()" class="text-xs font-bold bg-emerald-50 hover:bg-emerald-100 text-emerald-700 border border-emerald-200 px-3 py-2 rounded-xl transition">
-                            📊 Modelo CSV
-                        </button>
-                    </div>
-                </div>
-
-                <div class="bg-slate-50 border border-slate-200 rounded-2xl p-3.5 text-xs text-slate-600 space-y-1.5">
-                    <p><strong>Formato CSV (separado por ponto e vírgula <code class="bg-white px-1.5 py-0.5 rounded border">;</code>):</strong></p>
-                    <p class="font-mono text-[11px] bg-white p-2 rounded-lg border border-slate-200 overflow-x-auto">
-                        Tema;Enunciado;OpcaoA;OpcaoB;OpcaoC;OpcaoD;IndiceCorreta(0a3);ExplicacaoAcerto;DicaErro
-                    </p>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-bold text-slate-700 mb-1.5">Carregar arquivo (.json ou .csv):</label>
-                    <input
-                        type="file"
-                        id="input-arquivo-lote"
-                        accept=".json,.csv,.txt"
-                        onchange="carregarArquivoLote(event)"
-                        class="block w-full text-xs text-slate-600 file:mr-3 file:py-2.5 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-indigo-600 file:text-white hover:file:bg-indigo-700 cursor-pointer"
-                    >
-                </div>
-
-                <div>
-                    <label for="textarea-importacao" class="block text-xs font-bold text-slate-700 mb-1.5">Ou cole o conteúdo JSON / CSV abaixo:</label>
-                    <textarea
-                        id="textarea-importacao"
-                        rows="6"
-                        placeholder='[{"tema":"Números e Operações • Frações","enunciado":"Quanto é 1/2 + 1/2?","opcoes":["1","2","1/4","0"],"correta":0,"explicacaoAcerto":"Duas metades formam 1 inteiro!","dicaErro":"Some os numeradores e mantenha o denominador 2."}]'
-                        class="w-full p-3.5 rounded-2xl border border-slate-300 font-mono text-xs bg-white focus:outline-none focus:ring-2 focus:ring-indigo-500"
-                    ></textarea>
-                </div>
-
-                <div id="caixa-validacao-lote" class="hidden p-3.5 rounded-2xl text-xs font-semibold"></div>
-
-                <div class="flex flex-col sm:flex-row items-center justify-end gap-3">
-                    <button type="button" onclick="validarEImportarLote()" class="w-full sm:w-auto bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-6 py-3.5 rounded-xl shadow-md transition">
-                        ✅ Validar e Importar Questões
-                    </button>
-                </div>
-            </div>
-
-            <!-- Guia Rápido de Integração com GitHub Pages -->
-            <div class="bg-gradient-to-br from-blue-50 to-indigo-50 rounded-3xl p-5 sm:p-7 border border-blue-200 space-y-4">
-                <div class="flex items-center gap-3">
-                    <span class="bg-blue-600 text-white p-2.5 rounded-2xl text-xl">🌐</span>
-                    <div>
-                        <h3 class="text-lg sm:text-xl font-bold text-blue-950">Como usar os 2 arquivos juntos no GitHub Pages</h3>
-                        <p class="text-xs sm:text-sm text-blue-800">Publique o aplicativo do aluno e mantenha este painel restrito para você.</p>
-                    </div>
-                </div>
-
-                <ol class="space-y-3 text-xs sm:text-sm text-slate-700 list-decimal pl-5 leading-relaxed">
-                    <li>
-                        <strong>Crie um repositório público no GitHub</strong> (ex.: <code class="bg-white px-1.5 py-0.5 rounded border">simulado-saeb-5ano</code>).
-                    </li>
-                    <li>
-                        <strong>Envie o arquivo público do aluno</strong> renomeado para <code class="bg-white px-1.5 py-0.5 rounded border">index.html</code> (ou <code class="bg-white px-1.5 py-0.5 rounded border">simulado_saeb_aluno.html</code>). Esse será o link principal compartilhado com os estudantes.
-                    </li>
-                    <li>
-                        <strong>Sobre este Painel do Professor (<code class="bg-white px-1.5 py-0.5 rounded border">painel_saeb_professor.html</code>):</strong>
-                        <ul class="list-disc pl-5 mt-1 space-y-1 text-slate-600">
-                            <li><strong>Uso local no computador/celular:</strong> Você pode simplesmente abrir este arquivo <code class="bg-white px-1 py-0.5 rounded">painel_saeb_professor.html</code> diretamente no seu navegador sem precisar publicá-lo publicamente.</li>
-                            <li><strong>Uso online no GitHub Pages:</strong> Se subir este arquivo com um nome personalizado (ex.: <code class="bg-white px-1 py-0.5 rounded">gestao-prof-saeb.html</code>) e ativar o <strong>PIN de Proteção</strong> no topo desta tela, ninguém consegue visualizar os dados sem sua senha.</li>
-                        </ul>
-                    </li>
-                    <li>
-                        <strong>Ative o GitHub Pages:</strong> Vá em <em>Settings → Pages → Branch: main → Save</em>. Em 1 minuto, seu aplicativo estará no ar com link HTTPS gratuito!
-                    </li>
-                </ol>
-            </div>
-        </section>
-
-    </main>
-
-    <!-- RODAPÉ -->
-    <footer class="text-center text-xs text-slate-400 py-5 px-4 border-t border-slate-200/70 bg-white/50">
-        Painel do Professor • Simulado SAEB Matemática 5º Ano • <strong>Versão 2.1</strong>
-    </footer>
-
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, addDoc, deleteDoc, doc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-        // =========================================================================
-        // CONSTANTES DE STORAGE E PIN
-        // =========================================================================
-        const STORAGE_KEY_RESULTADOS = "saeb_5ano_resultados_local";
-        const STORAGE_KEY_QUESTOES = "saeb_5ano_questoes_local";
-        const STORAGE_KEY_EXCLUIDAS = "saeb_5ano_questoes_excluidas";
-        const STORAGE_KEY_PIN = "saeb_5ano_professor_pin";
-
-        // =========================================================================
-        // BANCO BASE DE 32 QUESTÕES (Espelhado com o App do Aluno v2.1)
-        // =========================================================================
-        const BANCO_BASE = [
-            { id: 1, tema: "Espaço e Forma • Mapas e Localização", enunciado: "Observe o mapa da sala de aula abaixo. Cada carteira é identificada por uma letra (coluna) e um número (linha). Em qual posição está a carteira de Lucas (marcada com a estrela)?", opcoes: ["Coluna B, Linha 2 (B2)", "Coluna C, Linha 2 (C2)", "Coluna C, Linha 3 (C3)", "Coluna B, Linha 3 (B3)"], correta: 1, explicacaoAcerto: "Isso mesmo! Seguindo a coluna C de cima para baixo e cruzando com a linha 2 da esquerda para a direita, encontramos a carteira C2.", dicaErro: "Suba o dedo da estrela até a letra no topo (Coluna C) e depois leve o dedo para a esquerda até o número da fila (Linha 2)." },
-            { id: 2, tema: "Espaço e Forma • Mapas e Localização", enunciado: "Mariana está na Casa (ponto azul) e quer chegar até a Escola (ponto verde) caminhando pelas linhas da malha. Cada quadradinho vale 1 quarteirão. Qual trajeto a leva até a Escola?", opcoes: ["4 quarteirões para a direita e 2 quarteirões para cima", "2 quarteirões para a direita e 4 quarteirões para cima", "3 quarteirões para a direita e 3 quarteirões para cima", "4 quarteirões para a esquerda e 2 quarteirões para baixo"], correta: 0, explicacaoAcerto: "Perfeito! Da Casa até a coluna da Escola são 4 espaços para a direita, e depois 2 espaços para cima.", dicaErro: "Conte os trechos entre os cruzamentos: da Casa para a direita há 4 pedaços de rua (4 quarteirões) e, subindo até a Escola, há 2 pedaços." },
-            { id: 3, tema: "Espaço e Forma • Mapas e Localização", enunciado: "Pedro está caminhando pela Rua das Flores no sentido indicado pela seta e vai virar à sua DIREITA na próxima esquina. Em qual rua ele vai entrar?", opcoes: ["Rua do Sol", "Rua da Lua", "Continuará na Rua das Flores", "Voltará para trás"], correta: 1, explicacaoAcerto: "Excelente! Como Pedro está olhando para a direita da tela, o braço direito dele aponta para baixo, na direção da Rua da Lua.", dicaErro: "Coloque-se no lugar da seta! Se você estiver andando da esquerda para a direita da folha, sua mão direita fica para baixo (Rua da Lua)." },
-            { id: 4, tema: "Espaço e Forma • Poliedros", enunciado: "Observe o cubo desenhado abaixo. Quantos VÉRTICES (pontas) e quantas FACES (lados planos) um cubo possui?", opcoes: ["8 vértices e 6 faces", "6 vértices e 8 faces", "12 vértices e 6 faces", "8 vértices e 12 faces"], correta: 0, explicacaoAcerto: "Muito bem! Um dado (cubo) tem 6 faces numeradas de 1 a 6 e 8 pontinhas (4 em cima e 4 embaixo).", dicaErro: "Pense em um dado de jogo: ele tem 6 lados (faces) e 8 cantos pontudos (4 no topo e 4 na base)." },
-            { id: 5, tema: "Espaço e Forma • Poliedros", enunciado: "Na aula de Geometria, a professora mostrou quatro sólidos geométricos. Qual deles NÃO é um poliedro (ou seja, é um corpo redondo)?", opcoes: ["Cubo", "Pirâmide", "Cilindro", "Prisma"], correta: 2, explicacaoAcerto: "Acertou! O cilindro tem superfície arredondada e rola se for deitado, por isso é um corpo redondo.", dicaErro: "Poliedros têm apenas superfícies planas (como caixas e pirâmides). O cilindro tem partes curvas que rolam." },
-            { id: 6, tema: "Espaço e Forma • Planificações", enunciado: "Se desmontarmos uma pirâmide de base quadrada (como a das pirâmides do Egito), qual planificação (molde) vamos obter?", opcoes: ["Molde 1 (1 quadrado no centro e 4 triângulos)", "Molde 2 (6 quadrados)", "Molde 3 (1 retângulo e 2 círculos)", "Nenhum dos moldes acima"], correta: 0, explicacaoAcerto: "Parabéns! Uma pirâmide de base quadrada tem 1 quadrado embaixo e 4 paredes triangulares que se encontram no topo.", dicaErro: "Observe o nome da figura: pirâmide de BASE QUADRADA. Então o molde precisa ter 1 quadrado no meio e 4 triângulos nos lados." },
-            { id: 7, tema: "Espaço e Forma • Planificações", enunciado: "Uma lata de leite em pó tem o formato de um cilindro. Qual conjunto de peças planas forma a planificação de um cilindro?", opcoes: ["Dois círculos e um retângulo", "Dois quadrados e quatro retângulos", "Um círculo e um triângulo", "Quatro triângulos e um quadrado"], correta: 0, explicacaoAcerto: "Isso mesmo! A tampa e o fundo são dois círculos, e o rótulo em volta, quando aberto, vira um retângulo.", dicaErro: "Pense no rótulo de uma lata: quando você tira o rótulo e estica na mesa, ele é um retângulo, e as tampas são dois círculos." },
-            { id: 8, tema: "Espaço e Forma • Polígonos", enunciado: "Observe os quadriláteros desenhados abaixo. Qual deles possui TODOS os 4 lados com a mesma medida, mas NÃO tem ângulos retos (cantos quadrados)?", opcoes: ["Quadrado", "Retângulo", "Losango", "Trapézio"], correta: 2, explicacaoAcerto: "Excelente! O losango tem os 4 lados iguais, mas seus cantos são inclinados.", dicaErro: "O quadrado e o retângulo têm cantos retos (90°). Já o losango tem os 4 lados iguais e cantos inclinados!" },
-            { id: 9, tema: "Espaço e Forma • Polígonos", enunciado: "Um triângulo foi ampliado na malha quadriculada dobrando a medida de todos os seus lados. O que acontece com os ÂNGULOS internos desse triângulo após a ampliação?", opcoes: ["Os ângulos permanecem exatamente iguais", "Os ângulos também dobram de tamanho", "Os ângulos diminuem pela metade", "O triângulo vira um quadrado"], correta: 0, explicacaoAcerto: "Muito bem! Quando ampliamos uma figura proporcionalmente, os lados mudam de tamanho, mas os ângulos não mudam!", dicaErro: "Imagine dar zoom na foto de um triângulo no celular: a figura fica maior, mas o formato dos cantos continua o mesmo!" },
-            { id: 10, tema: "Grandezas e Medidas • Perímetro", enunciado: "Na malha quadriculada abaixo, o lado de cada quadradinho mede 1 cm. Qual é o PERÍMETRO da figura cinza?", opcoes: ["8 cm", "15 cm", "16 cm", "30 cm"], correta: 2, explicacaoAcerto: "Perfeito! Você somou os 4 lados do contorno: 5 + 3 + 5 + 3 = 16 cm.", dicaErro: "Cuidado para não somar apenas dois lados (5 + 3 = 8)! O perímetro é a volta completa: 5 + 3 + 5 + 3 = 16 cm." },
-            { id: 11, tema: "Grandezas e Medidas • Perímetro", enunciado: "Um jardim quadrado tem lados medindo 4 metros. Se o jardineiro construir outro jardim quadrado com o DOBRO da medida do lado (8 metros), o que acontecerá com o perímetro?", opcoes: ["O perímetro também vai dobrar (passará de 16 m para 32 m)", "O perímetro continuará sendo 16 m", "O perímetro aumentará apenas 4 m", "O perímetro ficará 4 vezes maior"], correta: 0, explicacaoAcerto: "Isso mesmo! Antes o perímetro era 4 × 4 = 16 m. Dobrando o lado para 8 m, o novo perímetro é 4 × 8 = 32 m (o dobro!).", dicaErro: "Calcule os dois contornos: no primeiro quadrado, 4 + 4 + 4 + 4 = 16 m. No segundo, 8 + 8 + 8 + 8 = 32 m." },
-            { id: 12, tema: "Grandezas e Medidas • Área", enunciado: "Considerando que cada quadradinho inteiro da malha vale 1 unidade de área, qual é a ÁREA total da figura azul (4 quadradinhos inteiros e 2 metades)?", opcoes: ["4 unidades", "5 unidades", "6 unidades", "8 unidades"], correta: 1, explicacaoAcerto: "Mandou bem! Os 4 quadradinhos inteiros mais as 2 metades (1 inteiro) dão 4 + 1 = 5 unidades de área.", dicaErro: "Junte as duas pontas triangulares (metade + metade = 1 quadradinho inteiro) e some com os 4 quadradinhos inteiros: 1 + 4 = 5." },
-            { id: 13, tema: "Grandezas e Medidas • Área", enunciado: "Uma placa retangular tem 3 metros de largura por 4 metros de comprimento (área de 12 m²). Se dobrarmos a largura E dobrarmos o comprimento (6 m por 8 m), qual será a nova área?", opcoes: ["24 m² (o dobro)", "48 m² (quatro vezes maior)", "14 m²", "36 m²"], correta: 1, explicacaoAcerto: "Excelente raciocínio! 6 × 8 = 48 m². Quando dobramos os dois lados de um retângulo, a área fica 4 vezes maior!", dicaErro: "Multiplique as novas medidas: largura 6 m × comprimento 8 m = 48 m²." },
-            { id: 14, tema: "Grandezas e Medidas • Medidas", enunciado: "Para encher um balde de limpeza cheio de água, qual das medidas abaixo representa a capacidade mais provável desse balde?", opcoes: ["10 mililitros (10 mL)", "10 litros (10 L)", "10 quilogramas (10 kg)", "10 metros (10 m)"], correta: 1, explicacaoAcerto: "Perfeito! Líquidos são medidos em litros ou mililitros, e um balde comum comporta cerca de 10 litros.", dicaErro: "10 mL equivale a apenas uma colher de sopa! Para líquidos em maior quantidade, usamos litros (10 L)." },
-            { id: 15, tema: "Grandezas e Medidas • Medidas", enunciado: "Júlia mediu o comprimento da sua mesa usando seu livro de Matemática como medida e percebeu que cabem exatamente 5 livros enfileirados. Se cada livro mede 25 cm, qual é o comprimento da mesa?", opcoes: ["100 cm", "125 cm", "75 cm", "150 cm"], correta: 1, explicacaoAcerto: "Muito bem! 5 livros × 25 cm = 125 cm (ou 1 metro e 25 centímetros).", dicaErro: "Some 25 cm cinco vezes (25 + 25 + 25 + 25 + 25) ou faça 5 × 25 = 125 cm." },
-            { id: 16, tema: "Grandezas e Medidas • Medidas", enunciado: "Rafael tem 1 metro e 45 centímetros de altura. Qual é a altura de Rafael escrita apenas em CENTÍMETROS?", opcoes: ["145 cm", "1.450 cm", "14,5 cm", "104,5 cm"], correta: 0, explicacaoAcerto: "Isso mesmo! Como 1 metro tem 100 centímetros, somamos 100 + 45 = 145 cm.", dicaErro: "Lembre-se de que 1 metro = 100 centímetros. Então 1 metro e 45 cm é igual a 100 + 45 = 145 cm." },
-            { id: 17, tema: "Grandezas e Medidas • Medidas", enunciado: "Uma garrafa de suco contém 2 litros (2 L). Quantos copos de 250 mililitros (250 mL) podem ser enchidos completamente com essa garrafa?", opcoes: ["4 copos", "6 copos", "8 copos", "10 copos"], correta: 2, explicacaoAcerto: "Perfeito! 2 litros são 2.000 mL. Dividindo 2.000 por 250, encontramos 8 copos!", dicaErro: "Transforme litros em mililitros primeiro: 2 litros = 2.000 mL. Dividindo 2.000 por 250, encontramos 8 copos." },
-            { id: 18, tema: "Grandezas e Medidas • Tempo", enunciado: "Uma sessão de cinema começou às 14h20min e terminou às 16h05min. Quanto tempo durou esse filme?", opcoes: ["1 hora e 45 minutos", "1 hora e 25 minutos", "2 horas e 15 minutos", "1 hora e 15 minutos"], correta: 0, explicacaoAcerto: "Excelente! De 14h20 até 15h20 passa 1 hora; de 15h20 até 16h05 passam mais 45 minutos = 1 hora e 45 minutos.", dicaErro: "Conte por partes: de 14h20 até 15h20 dá 1 hora. Para chegar às 16h00 faltam 40 minutos, mais 5 minutos = 1 hora e 45 minutos." },
-            { id: 19, tema: "Grandezas e Medidas • Tempo", enunciado: "As férias escolares de inverno vão durar exatamente 28 dias. Quantas semanas completas correspondem a 28 dias?", opcoes: ["3 semanas", "4 semanas", "5 semanas", "2 semanas"], correta: 1, explicacaoAcerto: "Isso mesmo! Como cada semana tem 7 dias, 28 ÷ 7 = 4 semanas.", dicaErro: "Lembre-se de que 1 semana tem 7 dias. Divida 28 por 7 para encontrar 4 semanas." },
-            { id: 20, tema: "Grandezas e Medidas • Sistema Monetário", enunciado: "Carlos comprou um caderno por R$ 18,50 e um estojo por R$ 14,00. Ele pagou com uma cédula de R$ 50,00. Quanto Carlos recebeu de troco?", opcoes: ["R$ 32,50", "R$ 17,50", "R$ 18,50", "R$ 22,50"], correta: 1, explicacaoAcerto: "Muito bem! A compra deu R$ 32,50. Subtraindo de R$ 50,00, o troco foi de R$ 17,50.", dicaErro: "Primeiro some o gasto (18,50 + 14,00 = 32,50). Depois tire esse valor de R$ 50,00 (50,00 - 32,50 = 17,50)." },
-            { id: 21, tema: "Grandezas e Medidas • Sistema Monetário", enunciado: "Sofia juntou no seu cofrinho: 3 notas de R$ 10,00, 4 notas de R$ 5,00 e 6 moedas de R$ 0,50. Qual é o valor total que Sofia tem?", opcoes: ["R$ 53,00", "R$ 56,00", "R$ 48,00", "R$ 50,50"], correta: 0, explicacaoAcerto: "Parabéns! 30 reais + 20 reais + 3 reais = R$ 53,00.", dicaErro: "Calcule cada grupo: 3 × 10 = 30; 4 × 5 = 20; 6 moedas de 50 centavos = 3 reais. Total: R$ 53,00." },
-            { id: 22, tema: "Números e Operações • Números Naturais", enunciado: "Na biblioteca da escola há 1.480 livros de literatura e 935 livros didáticos. Quantos livros há ao todo nessa biblioteca?", opcoes: ["2.315 livros", "2.415 livros", "2.325 livros", "1.415 livros"], correta: 1, explicacaoAcerto: "Acertou! Somando 1.480 + 935 com atenção às reservas, chegamos a 2.415 livros.", dicaErro: "Arme a conta colocando unidade embaixo de unidade: 1.480 + 935 = 2.415." },
-            { id: 23, tema: "Números e Operações • Números Naturais", enunciado: "Uma fábrica produziu 3.600 brinquedos e vai distribuí-los igualmente entre 12 lojas. Quantos brinquedos cada loja vai receber?", opcoes: ["30 brinquedos", "300 brinquedos", "360 brinquedos", "250 brinquedos"], correta: 1, explicacaoAcerto: "Excelente! Como 36 ÷ 12 = 3, acrescentando os dois zeros de 3.600 temos 300 brinquedos por loja.", dicaErro: "Divida 36 por 12 (que dá 3) e depois repita os dois zeros do 3.600 no resultado, formando 300." },
-            { id: 24, tema: "Números e Operações • Decimais", enunciado: "Na competição de salto em distância, Pedro saltou 3,45 metros e Tiago saltou 3,8 metros. Qual foi a diferença entre os saltos dos dois amigos?", opcoes: ["0,35 metro", "0,37 metro", "3,07 metros", "0,45 metro"], correta: 0, explicacaoAcerto: "Isso mesmo! Igualando as casas decimais, fazemos 3,80 - 3,45 = 0,35 metro.", dicaErro: "3,8 é o mesmo que 3,80. Colocando vírgula embaixo de vírgula: 3,80 - 3,45 = 0,35." },
-            { id: 25, tema: "Números e Operações • Frações", enunciado: "Observe a barra de chocolate dividida em 8 pedaços iguais. Qual fração representa a parte PINTADA (escura) de 3 pedaços da barra?", opcoes: ["3/5", "3/8", "5/8", "8/3"], correta: 1, explicacaoAcerto: "Perfeito! São 3 pedaços pintados de um total de 8 pedaços iguais, ou seja, 3/8.", dicaErro: "Conte o total de quadradinhos (8) para colocar embaixo na fração, e os pintados (3) em cima: 3/8." },
-            { id: 26, tema: "Números e Operações • Frações", enunciado: "Uma turma tem 24 alunos. Sabemos que 1/4 (um quarto) desses alunos usa óculos. Quantos alunos usam óculos?", opcoes: ["4 alunos", "6 alunos", "8 alunos", "12 alunos"], correta: 1, explicacaoAcerto: "Muito bem! Calcular 1/4 de 24 é dividir 24 em 4 grupos iguais: 24 ÷ 4 = 6 alunos.", dicaErro: "Para achar 1/4 (um quarto) de uma quantidade, basta dividir o total por 4: 24 ÷ 4 = 6." },
-            { id: 27, tema: "Números e Operações • Proporcionalidade", enunciado: "Para fazer 2 bolos de cenoura, Dona Marta usa 6 ovos. Se ela quiser fazer 6 bolos iguais a esses para uma festa, de quantos ovos ela vai precisar?", opcoes: ["12 ovos", "18 ovos", "24 ovos", "10 ovos"], correta: 1, explicacaoAcerto: "Excelente! Como 6 bolos é o triplo de 2 bolos, ela precisará do triplo de ovos: 6 × 3 = 18 ovos.", dicaErro: "6 ovos para 2 bolos dá 3 ovos por bolo. Para 6 bolos, fazemos 6 × 3 = 18 ovos!" },
-            { id: 28, tema: "Tratamento da Informação • Gráficos e Tabelas", enunciado: "O gráfico mostra a fruta preferida dos alunos do 5º ano (Banana: 15, Maçã: 22, Uva: 14). Quantos alunos preferem MAÇÃ a mais do que UVA?", opcoes: ["6 alunos", "8 alunos", "14 alunos", "36 alunos"], correta: 1, explicacaoAcerto: "Perfeito! Maçã teve 22 votos e Uva teve 14 votos. A diferença é 22 - 14 = 8 alunos.", dicaErro: "Para saber 'quanto a mais', subtraia: Maçã (22) menos Uva (14): 22 - 14 = 8." },
-            { id: 29, tema: "Números e Operações • Decimais", enunciado: "Mariana comprou uma maçã por R$ 2,35 e uma banana por R$ 1,45. Quanto ela gastou no total?", opcoes: ["R$ 3,70", "R$ 3,80", "R$ 4,80", "R$ 3,90"], correta: 1, explicacaoAcerto: "Muito bem! Somando 2,35 + 1,45 com vírgula embaixo de vírgula, obtemos R$ 3,80.", dicaErro: "Alinhe as vírgulas: 2,35 + 1,45 = 3,80." },
-            { id: 30, tema: "Números e Operações • Proporcionalidade", enunciado: "Uma impressora imprime 15 páginas em 1 minuto. Mantendo esse mesmo ritmo, quantas páginas ela imprimirá em 4 minutos?", opcoes: ["45 páginas", "60 páginas", "75 páginas", "30 páginas"], correta: 1, explicacaoAcerto: "Excelente! Como o tempo quadruplicou (4 minutos), multiplicamos 15 × 4 = 60 páginas.", dicaErro: "Em 4 minutos teremos 15 + 15 + 15 + 15 = 60 páginas." },
-            { id: 31, tema: "Tratamento da Informação • Gráficos e Tabelas", enunciado: "A tabela mostra os pontos de dois times: Time Azul (18 pontos no 1º turno e 24 no 2º turno) e Time Verde (21 no 1º turno e 19 no 2º turno). Qual time fez mais pontos e quantos fez?", opcoes: ["Time Azul, com 42 pontos", "Time Verde, com 40 pontos", "Time Azul, com 40 pontos", "Empataram com 42 pontos"], correta: 0, explicacaoAcerto: "Perfeito! Time Azul fez 18 + 24 = 42 pontos, enquanto o Time Verde fez 21 + 19 = 40 pontos.", dicaErro: "Some os dois turnos de cada time separadamente: Azul (18 + 24 = 42) e Verde (21 + 19 = 40)." },
-            { id: 32, tema: "Grandezas e Medidas • Tempo", enunciado: "Um jogo de futebol tem dois tempos de 45 minutos cada, mais 15 minutos de intervalo. Qual é a duração total desse evento em horas e minutos?", opcoes: ["1 hora e 30 minutos", "1 hora e 45 minutos", "2 horas e 05 minutos", "1 hora e 15 minutos"], correta: 1, explicacaoAcerto: "Mandou bem! 45 + 45 + 15 = 105 minutos, que correspondem a 1 hora e 45 minutos.", dicaErro: "Some os minutos: 45 + 45 + 15 = 105 minutos. Tirando 60 minutos (1 hora), sobram 45 minutos." }
-        ];
-
-        // =========================================================================
-        // ESTADO DA APLICAÇÃO
-        // =========================================================================
-        let todasQuestoes = [];
-        let resultadosAvaliacoes = [];
-        let chartDistribuicao = null;
-        let chartTemas = null;
-        let acaoConfirmadaCallback = null;
-
-        let db = null;
-        let auth = null;
-        let currentUser = null;
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'saeb-matematica-5ano';
-
-        // =========================================================================
-        // SEGURANÇA POR PIN OPCIONAL
-        // =========================================================================
-        function verificarPinInicial() {
-            const pinSalvo = localStorage.getItem(STORAGE_KEY_PIN);
-            const labelBtn = document.getElementById('label-btn-pin');
-            if (pinSalvo && pinSalvo.trim() !== "") {
-                labelBtn.innerText = "PIN Ativo";
-                document.getElementById('modal-pin').classList.remove('hidden');
-                setTimeout(() => document.getElementById('input-verificar-pin').focus(), 100);
-            } else {
-                labelBtn.innerText = "Definir PIN";
+        try {
+          const resp = await fetch('./questoes.json?v=' + Date.now());
+          if (resp.ok) {
+            const data = await resp.json();
+            const lista = Array.isArray(data) ? data : (data.questoes || []);
+            if (lista.length > 0) {
+              localStorage.setItem(this.STORAGE_BANK_CACHE_KEY, JSON.stringify(lista));
+              return lista;
             }
-        }
+          }
+        } catch (e) {}
 
-        function verificarPinAcesso() {
-            const pinSalvo = localStorage.getItem(STORAGE_KEY_PIN);
-            const digitado = document.getElementById('input-verificar-pin').value.trim();
-            if (digitado === pinSalvo) {
-                document.getElementById('modal-pin').classList.add('hidden');
-                document.getElementById('erro-pin').classList.add('hidden');
-            } else {
-                document.getElementById('erro-pin').classList.remove('hidden');
-            }
-        }
+        return [];
+      },
 
-        function abrirConfiguracaoPin() {
-            const pinAtual = localStorage.getItem(STORAGE_KEY_PIN) || "";
-            document.getElementById('input-novo-pin').value = pinAtual;
-            document.getElementById('modal-config-pin').classList.remove('hidden');
-        }
+      saveQuestionsLocal(lista) {
+        localStorage.setItem(this.STORAGE_BANK_CACHE_KEY, JSON.stringify(lista));
+      },
 
-        function fecharConfiguracaoPin() {
-            document.getElementById('modal-config-pin').classList.add('hidden');
+      loadResults() {
+        try {
+          return JSON.parse(localStorage.getItem(this.STORAGE_RESULTS_KEY) || '[]');
+        } catch (e) {
+          return [];
         }
+      },
 
-        function salvarConfiguracaoPin() {
-            const novoPin = document.getElementById('input-novo-pin').value.trim();
-            const labelBtn = document.getElementById('label-btn-pin');
-            if (novoPin === "") {
-                localStorage.removeItem(STORAGE_KEY_PIN);
-                labelBtn.innerText = "Definir PIN";
-                mostrarToast("🔓", "Proteção por PIN desativada neste dispositivo.");
-            } else {
-                localStorage.setItem(STORAGE_KEY_PIN, novoPin);
-                labelBtn.innerText = "PIN Ativo";
-                mostrarToast("🔐", "PIN de proteção salvo com sucesso!");
-            }
-            fecharConfiguracaoPin();
+      clearResults() {
+        localStorage.removeItem(this.STORAGE_RESULTS_KEY);
+      }
+    };
+
+    let bancoQuestoes = [];
+    let resultados = [];
+    let chartTemas = null;
+    let chartNotas = null;
+
+    function checarBloqueioPin() {
+      const pinSalvo = localStorage.getItem(DataService.STORAGE_PIN_KEY);
+      if (pinSalvo) {
+        document.getElementById('pin-overlay').classList.remove('hidden');
+      }
+    }
+
+    function verificarPin() {
+      const pinSalvo = localStorage.getItem(DataService.STORAGE_PIN_KEY);
+      const digitado = document.getElementById('pin-input').value.trim();
+      if (digitado === pinSalvo) {
+        document.getElementById('pin-overlay').classList.add('hidden');
+      } else {
+        document.getElementById('pin-error').textContent = 'PIN incorreto. Tente novamente.';
+      }
+    }
+
+    function configurarPin() {
+      const atual = localStorage.getItem(DataService.STORAGE_PIN_KEY);
+      const msg = atual
+        ? 'Digite um novo PIN numérico (ou deixe em branco para remover o bloqueio):'
+        : 'Crie um PIN numérico de 4 a 6 dígitos para proteger este painel:';
+      const novo = prompt(msg);
+      if (novo === null) return;
+      if (novo.trim() === '') {
+        localStorage.removeItem(DataService.STORAGE_PIN_KEY);
+        alert('Bloqueio por PIN removido.');
+      } else {
+        localStorage.setItem(DataService.STORAGE_PIN_KEY, novo.trim());
+        alert('PIN configurado com sucesso!');
+      }
+    }
+
+    function trocarAba(tabId, btn) {
+      ['stats', 'bank', 'add', 'architecture'].forEach(id => {
+        document.getElementById('tab-' + id).classList.add('hidden');
+      });
+      document.getElementById('tab-' + tabId).classList.remove('hidden');
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+    }
+
+    async function inicializarAdmin() {
+      checarBloqueioPin();
+      bancoQuestoes = await DataService.loadQuestions();
+      resultados = DataService.loadResults();
+      atualizarTudo();
+    }
+
+    function atualizarTudo() {
+      document.getElementById('count-q-tab').textContent = bancoQuestoes.length;
+      document.getElementById('kpi-bank').textContent = bancoQuestoes.length;
+      document.getElementById('new-id').value = 'Q' + String(bancoQuestoes.length + 1).padStart(2, '0');
+      renderizarListaQuestoes();
+      renderizarEstatisticas();
+    }
+
+    function renderizarListaQuestoes() {
+      const filtro = (document.getElementById('search-q').value || '').toLowerCase();
+      const letras = ['A', 'B', 'C', 'D'];
+      const filtradas = bancoQuestoes.filter(q =>
+        q.id.toLowerCase().includes(filtro) ||
+        q.tema.toLowerCase().includes(filtro) ||
+        q.enunciado.toLowerCase().includes(filtro)
+      );
+
+      document.getElementById('table-bank').innerHTML = filtradas.map((q, idx) => `
+        <tr>
+          <td><strong>${q.id}</strong></td>
+          <td>${q.tema}</td>
+          <td>${q.enunciado.slice(0, 95)}${q.enunciado.length > 95 ? '...' : ''}</td>
+          <td><strong>${letras[q.correta]}</strong></td>
+          <td><button class="btn btn-danger" onclick="removerQuestao('${q.id}')">Excluir</button></td>
+        </tr>
+      `).join('');
+    }
+
+    function removerQuestao(id) {
+      if (!confirm(`Remover a questão ${id} do banco?`)) return;
+      bancoQuestoes = bancoQuestoes.filter(q => q.id !== id);
+      DataService.saveQuestionsLocal(bancoQuestoes);
+      atualizarTudo();
+    }
+
+    function adicionarQuestao() {
+      const id = document.getElementById('new-id').value.trim() || ('Q' + (bancoQuestoes.length + 1));
+      const tema = document.getElementById('new-tema').value;
+      const enunciado = document.getElementById('new-enunciado').value.trim();
+      const alternativas = [
+        document.getElementById('new-alt0').value.trim(),
+        document.getElementById('new-alt1').value.trim(),
+        document.getElementById('new-alt2').value.trim(),
+        document.getElementById('new-alt3').value.trim()
+      ];
+      const correta = parseInt(document.getElementById('new-correta').value, 10);
+      const svg = document.getElementById('new-svg').value.trim();
+      const explicacaoAcerto = document.getElementById('new-acerto').value.trim() || 'Excelente raciocínio!';
+      const dicaErro = document.getElementById('new-erro').value.trim() || 'Releia o enunciado com calma e tente novamente.';
+      const dicaEstudo = document.getElementById('new-estudo').value.trim() || `Revise os exercícios sobre ${tema}.`;
+
+      if (!enunciado || alternativas.some(a => !a)) {
+        alert('Preencha o enunciado e as 4 alternativas antes de salvar.');
+        return;
+      }
+
+      bancoQuestoes.push({
+        id, tema, enunciado, svg, alternativas, correta, explicacaoAcerto, dicaErro, dicaEstudo
+      });
+
+      DataService.saveQuestionsLocal(bancoQuestoes);
+      ['new-enunciado', 'new-alt0', 'new-alt1', 'new-alt2', 'new-alt3', 'new-svg', 'new-acerto', 'new-erro', 'new-estudo'].forEach(f => {
+        document.getElementById(f).value = '';
+      });
+      atualizarTudo();
+      alert('Questão adicionada! Lembre-se de clicar em "Baixar questoes.json" para atualizar o GitHub.');
+    }
+
+    function exportarQuestoesJSON() {
+      const payload = {
+        versaoBanco: '2.2',
+        atualizadoEm: new Date().toISOString().slice(0, 10),
+        totalQuestoes: bancoQuestoes.length,
+        questoes: bancoQuestoes
+      };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'questoes.json';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function importarArquivoJSON(event) {
+      const file = event.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = function(e) {
+        try {
+          const parsed = JSON.parse(e.target.result);
+          const lista = Array.isArray(parsed) ? parsed : (parsed.questoes || []);
+          if (!lista.length) throw new Error('Lista vazia');
+          bancoQuestoes = lista;
+          DataService.saveQuestionsLocal(bancoQuestoes);
+          atualizarTudo();
+          alert(`${lista.length} questões importadas com sucesso!`);
+        } catch (err) {
+          alert('Arquivo JSON inválido. Verifique o formato.');
         }
+      };
+      reader.readAsText(file);
+    }
 
-        // =========================================================================
-        // UI HELPERS (ABAS, TOAST E CONFIRMAÇÃO)
-        // =========================================================================
-        function mostrarToast(icone, texto) {
-            const toast = document.getElementById('toast-notificacao');
-            document.getElementById('toast-icone').innerText = icone;
-            document.getElementById('toast-texto').innerText = texto;
-            toast.classList.remove('hidden');
-            clearTimeout(window._toastTimer);
-            window._toastTimer = setTimeout(() => {
-                toast.classList.add('hidden');
-            }, 3500);
-        }
+    function renderizarEstatisticas() {
+      const total = resultados.length;
+      document.getElementById('kpi-total').textContent = total;
 
-        function abrirModalConfirmacao(titulo, texto, callback) {
-            document.getElementById('titulo-confirmacao').innerText = titulo;
-            document.getElementById('texto-confirmacao').innerText = texto;
-            acaoConfirmadaCallback = callback;
-            document.getElementById('modal-confirmacao').classList.remove('hidden');
-        }
+      const media = total > 0
+        ? Math.round(resultados.reduce((acc, r) => acc + r.percentual, 0) / total)
+        : 0;
+      document.getElementById('kpi-avg').textContent = media + '%';
 
-        function fecharModalConfirmacao() {
-            document.getElementById('modal-confirmacao').classList.add('hidden');
-            acaoConfirmadaCallback = null;
-        }
+      const temaStats = {};
+      const questaoStats = {};
+      const faixasNotas = [0, 0, 0, 0]; // <50%, 50-69%, 70-89%, 90-100%
 
-        document.getElementById('btn-confirmar-acao').addEventListener('click', () => {
-            if (typeof acaoConfirmadaCallback === 'function') {
-                acaoConfirmadaCallback();
-            }
-            fecharModalConfirmacao();
+      resultados.forEach(r => {
+        if (r.percentual < 50) faixasNotas[0]++;
+        else if (r.percentual < 70) faixasNotas[1]++;
+        else if (r.percentual < 90) faixasNotas[2]++;
+        else faixasNotas[3]++;
+
+        (r.detalhes || []).forEach(d => {
+          if (!temaStats[d.tema]) temaStats[d.tema] = { total: 0, acertos: 0 };
+          temaStats[d.tema].total++;
+          if (d.acertou) temaStats[d.tema].acertos++;
+
+          if (!questaoStats[d.id]) questaoStats[d.id] = { id: d.id, tema: d.tema, total: 0, acertos: 0 };
+          questaoStats[d.id].total++;
+          if (d.acertou) questaoStats[d.id].acertos++;
         });
+      });
 
-        function mudarAba(aba) {
-            const abas = ['estatisticas', 'banco', 'importar'];
-            abas.forEach(nome => {
-                const sec = document.getElementById(`secao-${nome}`);
-                const btn = document.getElementById(`tab-${nome}`);
-                if (nome === aba) {
-                    sec.classList.remove('hidden');
-                    btn.className = "tab-btn py-2.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-bold bg-white text-indigo-950 shadow-sm flex items-center justify-center gap-1.5";
-                } else {
-                    sec.classList.add('hidden');
-                    btn.className = "tab-btn py-2.5 px-2 sm:px-4 rounded-xl text-xs sm:text-sm font-semibold text-blue-100 hover:bg-white/10 flex items-center justify-center gap-1.5";
-                }
-            });
-
-            if (aba === 'estatisticas') atualizarDashboard();
-            if (aba === 'banco') atualizarSecaoBanco();
+      let piorTema = '—';
+      let menorTaxa = 101;
+      Object.entries(temaStats).forEach(([tema, st]) => {
+        const taxa = Math.round((st.acertos / st.total) * 100);
+        if (taxa < menorTaxa) {
+          menorTaxa = taxa;
+          piorTema = `${tema} (${taxa}%)`;
         }
+      });
+      document.getElementById('kpi-hardest').textContent = piorTema;
 
-        // =========================================================================
-        // SINCRONIZAÇÃO DE DADOS (FIREBASE + LOCALSTORAGE)
-        // =========================================================================
-        function carregarDadosLocais() {
-            // 1. Resultados locais
-            try {
-                const resLocais = JSON.parse(localStorage.getItem(STORAGE_KEY_RESULTADOS) || "[]");
-                if (Array.isArray(resLocais)) {
-                    resultadosAvaliacoes = resLocais;
-                }
-            } catch (e) {
-                resultadosAvaliacoes = [];
-            }
+      // Tabela por questão
+      const linhasQ = Object.values(questaoStats).sort((a, b) => (a.acertos / a.total) - (b.acertos / b.total));
+      document.getElementById('table-questoes-stats').innerHTML = linhasQ.length
+        ? linhasQ.map(q => {
+            const pct = Math.round((q.acertos / q.total) * 100);
+            return `<tr><td><strong>${q.id}</strong></td><td>${q.tema}</td><td>${q.total}</td><td>${q.acertos}</td><td><strong>${pct}%</strong></td></tr>`;
+          }).join('')
+        : '<tr><td colspan="5" style="text-align:center;color:var(--muted);">Nenhum simulado registrado neste navegador ainda.</td></tr>';
 
-            // 2. Questões (Base + Extras Locais - Excluídas)
-            reconstruirListaQuestoes([]);
+      // Tabela alunos
+      document.getElementById('table-alunos').innerHTML = resultados.length
+        ? resultados.slice(0, 30).map(r => `
+            <tr>
+              <td>${new Date(r.dataISO).toLocaleString('pt-BR')}</td>
+              <td><strong>${r.aluno}</strong></td>
+              <td>${r.acertos}/${r.total}</td>
+              <td><strong>${r.percentual}%</strong></td>
+            </tr>
+          `).join('')
+        : '<tr><td colspan="4" style="text-align:center;color:var(--muted);">Aguardando respostas dos estudantes.</td></tr>';
+
+      // Gráficos
+      const labelsTemas = Object.keys(temaStats);
+      const dadosTemas = labelsTemas.map(t => Math.round((temaStats[t].acertos / temaStats[t].total) * 100));
+
+      if (chartTemas) chartTemas.destroy();
+      chartTemas = new Chart(document.getElementById('chart-temas'), {
+        type: 'bar',
+        data: {
+          labels: labelsTemas.length ? labelsTemas : ['Sem dados'],
+          datasets: [{
+            label: '% de Acerto',
+            data: dadosTemas.length ? dadosTemas : [0],
+            backgroundColor: '#2563eb',
+            borderRadius: 6
+          }]
+        },
+        options: { scales: { y: { beginAtZero: true, max: 100 } }, plugins: { legend: { display: false } } }
+      });
+
+      if (chartNotas) chartNotas.destroy();
+      chartNotas = new Chart(document.getElementById('chart-notas'), {
+        type: 'doughnut',
+        data: {
+          labels: ['Abaixo de 50%', '50% a 69%', '70% a 89%', '90% a 100%'],
+          datasets: [{
+            data: faixasNotas,
+            backgroundColor: ['#ef4444', '#f59e0b', '#3b82f6', '#16a34a']
+          }]
         }
-
-        function reconstruirListaQuestoes(questoesNuvem) {
-            let excluidas = [];
-            let extrasLocais = [];
-            try {
-                excluidas = JSON.parse(localStorage.getItem(STORAGE_KEY_EXCLUIDAS) || "[]");
-                extrasLocais = JSON.parse(localStorage.getItem(STORAGE_KEY_QUESTOES) || "[]");
-            } catch (e) {}
-
-            const mapa = new Map();
-
-            // Base embutida
-            BANCO_BASE.forEach(q => {
-                if (!excluidas.includes(q.id)) {
-                    mapa.set(q.id, { ...q, origem: 'base' });
-                }
-            });
-
-            // Extras locais
-            if (Array.isArray(extrasLocais)) {
-                extrasLocais.forEach(q => {
-                    if (q && q.enunciado && !excluidas.includes(q.id)) {
-                        mapa.set(q.id, { ...q, origem: 'custom' });
-                    }
-                });
-            }
-
-            // Extras da nuvem
-            if (Array.isArray(questoesNuvem)) {
-                questoesNuvem.forEach(q => {
-                    if (q && q.enunciado && !excluidas.includes(q.id)) {
-                        mapa.set(q.id, { ...q, origem: 'nuvem' });
-                    }
-                });
-            }
-
-            todasQuestoes = Array.from(mapa.values()).sort((a, b) => a.id - b.id);
-        }
-
-        async function inicializarFirebase() {
-            carregarDadosLocais();
-            atualizarDashboard();
-            atualizarSecaoBanco();
-
-            const statusBadge = document.getElementById('badge-status-conexao');
-            const statusText = document.getElementById('texto-status-conexao');
-
-            try {
-                if (typeof __firebase_config === 'undefined') {
-                    if (statusText) statusText.innerText = "Armazenamento Local";
-                    return;
-                }
-                const firebaseConfig = JSON.parse(__firebase_config);
-                const app = initializeApp(firebaseConfig);
-                auth = getAuth(app);
-                db = getFirestore(app);
-
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
-
-                onAuthStateChanged(auth, (user) => {
-                    currentUser = user;
-                    if (user) {
-                        if (statusBadge) {
-                            statusBadge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span><span>Nuvem Conectada</span>`;
-                        }
-                        escutarColecoesFirebase();
-                    }
-                });
-            } catch (err) {
-                console.warn("Firebase indisponível, usando localStorage:", err);
-                if (statusText) statusText.innerText = "Modo Local";
-            }
-        }
-
-        function escutarColecoesFirebase() {
-            if (!db || !currentUser) return;
-
-            // 1. Escuta resultados dos alunos (saeb_resultados)
-            const refResultados = collection(db, 'artifacts', appId, 'public', 'data', 'saeb_resultados');
-            onSnapshot(refResultados, (snapshot) => {
-                const daNuvem = [];
-                snapshot.forEach(docSnap => {
-                    daNuvem.push({ docId: docSnap.id, ...docSnap.data() });
-                });
-
-                // Mescla resultados da nuvem com backup local sem duplicar
-                const locais = JSON.parse(localStorage.getItem(STORAGE_KEY_RESULTADOS) || "[]");
-                const mapaRes = new Map();
-                locais.forEach(r => mapaRes.set(`${r.nome}_${r.timestamp}`, r));
-                daNuvem.forEach(r => mapaRes.set(`${r.nome}_${r.timestamp}`, r));
-
-                resultadosAvaliacoes = Array.from(mapaRes.values())
-                    .sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-
-                atualizarDashboard();
-            }, (err) => {
-                console.error("Erro ao escutar saeb_resultados:", err);
-            });
-
-            // 2. Escuta questões cadastradas (saeb_questoes)
-            const refQuestoes = collection(db, 'artifacts', appId, 'public', 'data', 'saeb_questoes');
-            onSnapshot(refQuestoes, (snapshot) => {
-                const questoesNuvem = [];
-                snapshot.forEach(docSnap => {
-                    questoesNuvem.push({ docId: docSnap.id, ...docSnap.data() });
-                });
-                reconstruirListaQuestoes(questoesNuvem);
-                atualizarSecaoBanco();
-                atualizarDashboard();
-            }, (err) => {
-                console.error("Erro ao escutar saeb_questoes:", err);
-            });
-        }
-
-        // =========================================================================
-        // DASHBOARD ESTATÍSTICO (KPIs, GRÁFICOS E TABELAS)
-        // =========================================================================
-        function atualizarDashboard() {
-            const totalAv = resultadosAvaliacoes.length;
-            document.getElementById('kpi-total-avaliacoes').innerText = totalAv;
-
-            const mediaGeral = totalAv > 0
-                ? Math.round(resultadosAvaliacoes.reduce((acc, r) => acc + (Number(r.percentual) || 0), 0) / totalAv)
-                : 0;
-            document.getElementById('kpi-media-geral').innerText = `${mediaGeral}%`;
-            document.getElementById('kpi-sub-media').innerText = totalAv > 0
-                ? `Baseado em ${totalAv} ${totalAv === 1 ? 'avaliação' : 'avaliações'}`
-                : "Aguardando avaliações";
-
-            // Consolida métricas por questão e por tema
-            const mapaQuestoes = {};
-            todasQuestoes.forEach(q => {
-                mapaQuestoes[q.id] = {
-                    id: q.id,
-                    tema: q.tema,
-                    enunciado: q.enunciado,
-                    aplicacoes: 0,
-                    acertos: 0
-                };
-            });
-
-            const mapaTemas = {};
-            resultadosAvaliacoes.forEach(av => {
-                (av.respostasDetalhadas || []).forEach(resp => {
-                    if (mapaQuestoes[resp.questaoId]) {
-                        mapaQuestoes[resp.questaoId].aplicacoes++;
-                        if (resp.acertou) mapaQuestoes[resp.questaoId].acertos++;
-                    }
-                    const nomeTema = resp.tema || "Outros";
-                    if (!mapaTemas[nomeTema]) mapaTemas[nomeTema] = { total: 0, acertos: 0 };
-                    mapaTemas[nomeTema].total++;
-                    if (resp.acertou) mapaTemas[nomeTema].acertos++;
-                });
-            });
-
-            const listaStats = Object.values(mapaQuestoes).map(item => ({
-                ...item,
-                taxa: item.aplicacoes > 0 ? Math.round((item.acertos / item.aplicacoes) * 100) : null
-            }));
-
-            const avaliadas = listaStats.filter(s => s.aplicacoes > 0);
-            document.getElementById('badge-qtd-respondidas').innerText = `${avaliadas.length} de ${todasQuestoes.length} questões avaliadas`;
-
-            if (avaliadas.length > 0) {
-                const ordenadas = [...avaliadas].sort((a, b) => a.taxa - b.taxa);
-                const dificil = ordenadas[0];
-                const facil = ordenadas[ordenadas.length - 1];
-
-                document.getElementById('kpi-questao-dificil').innerText = `Questão #${dificil.id}`;
-                document.getElementById('kpi-sub-dificil').innerText = `${dificil.taxa}% de acerto (${dificil.acertos}/${dificil.aplicacoes})`;
-
-                document.getElementById('kpi-questao-facil').innerText = `Questão #${facil.id}`;
-                document.getElementById('kpi-sub-facil').innerText = `${facil.taxa}% de acerto (${facil.acertos}/${facil.aplicacoes})`;
-            } else {
-                document.getElementById('kpi-questao-dificil').innerText = "—";
-                document.getElementById('kpi-sub-dificil').innerText = "Sem respostas ainda";
-                document.getElementById('kpi-questao-facil').innerText = "—";
-                document.getElementById('kpi-sub-facil').innerText = "Sem respostas ainda";
-            }
-
-            // Tabela de questões específicas
-            const tbodyQ = document.getElementById('tbody-questoes-stats');
-            tbodyQ.innerHTML = '';
-            const ordenadasTabela = [...listaStats].sort((a, b) => {
-                if (a.taxa === null && b.taxa === null) return a.id - b.id;
-                if (a.taxa === null) return 1;
-                if (b.taxa === null) return -1;
-                return a.taxa - b.taxa;
-            });
-
-            ordenadasTabela.forEach(item => {
-                const tr = document.createElement('tr');
-                tr.className = "hover:bg-slate-50 transition";
-
-                let badgeTaxa = `<span class="text-xs text-slate-400">Não sorteada</span>`;
-                if (item.taxa !== null) {
-                    const estilo = item.taxa < 50
-                        ? "bg-rose-100 text-rose-800"
-                        : item.taxa < 80
-                            ? "bg-amber-100 text-amber-800"
-                            : "bg-emerald-100 text-emerald-800";
-                    badgeTaxa = `<span class="text-xs font-bold px-2.5 py-1 rounded-full ${estilo}">${item.taxa}%</span>`;
-                }
-
-                const temaCurto = item.tema.includes('•') ? item.tema.split('•')[1].trim() : item.tema;
-
-                tr.innerHTML = `
-                    <td class="py-3 px-3.5 font-bold text-slate-700 whitespace-nowrap">#${item.id}</td>
-                    <td class="py-3 px-3.5 font-medium text-indigo-700 whitespace-nowrap">${temaCurto}</td>
-                    <td class="py-3 px-3.5 text-slate-600 max-w-xs sm:max-w-md truncate" title="${item.enunciado}">${item.enunciado}</td>
-                    <td class="py-3 px-3.5 text-center font-semibold text-slate-700">${item.aplicacoes}</td>
-                    <td class="py-3 px-3.5 text-center font-semibold text-emerald-700">${item.acertos}</td>
-                    <td class="py-3 px-3.5 text-center whitespace-nowrap">${badgeTaxa}</td>
-                `;
-                tbodyQ.appendChild(tr);
-            });
-
-            renderizarTabelaAlunos();
-            renderizarGraficos(mapaTemas);
-        }
-
-        function renderizarTabelaAlunos() {
-            const termo = (document.getElementById('filtro-nome-aluno').value || "").trim().toLowerCase();
-            const tbody = document.getElementById('tbody-historico-alunos');
-            tbody.innerHTML = '';
-
-            const filtrados = termo
-                ? resultadosAvaliacoes.filter(r => (r.nome || "").toLowerCase().includes(termo))
-                : resultadosAvaliacoes;
-
-            if (filtrados.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="6" class="py-7 px-4 text-center text-slate-400 text-xs sm:text-sm">Nenhum registro encontrado. Quando os alunos concluírem o simulado, os resultados aparecerão aqui!</td></tr>`;
-                return;
-            }
-
-            filtrados.slice(0, 60).forEach(av => {
-                const tr = document.createElement('tr');
-                tr.className = "hover:bg-slate-50 transition";
-                const temasStr = (av.temasRevisar && av.temasRevisar.length > 0)
-                    ? av.temasRevisar.map(t => t.includes('•') ? t.split('•')[1].trim() : t).join(", ")
-                    : "Nenhum (100% de acerto!)";
-
-                const corNota = av.percentual >= 80
-                    ? "text-emerald-700 bg-emerald-50"
-                    : av.percentual >= 50
-                        ? "text-blue-700 bg-blue-50"
-                        : "text-rose-700 bg-rose-50";
-
-                tr.innerHTML = `
-                    <td class="py-3 px-3.5 text-xs text-slate-500 whitespace-nowrap">${av.dataFormatada || '—'}</td>
-                    <td class="py-3 px-3.5 font-bold text-slate-800 whitespace-nowrap">${av.nome || 'Estudante'}</td>
-                    <td class="py-3 px-3.5 text-center text-slate-600">${av.totalQuestoes}</td>
-                    <td class="py-3 px-3.5 text-center font-bold text-slate-800">${av.acertos}</td>
-                    <td class="py-3 px-3.5 text-center"><span class="px-2.5 py-1 rounded-full text-xs font-bold ${corNota}">${av.percentual}%</span></td>
-                    <td class="py-3 px-3.5 text-xs text-slate-600">${temasStr}</td>
-                `;
-                tbody.appendChild(tr);
-            });
-        }
-
-        function renderizarGraficos(mapaTemas) {
-            if (typeof Chart === 'undefined') return;
-
-            // 1. Distribuição de notas
-            const faixas = [0, 0, 0, 0];
-            resultadosAvaliacoes.forEach(av => {
-                const p = Number(av.percentual) || 0;
-                if (p < 50) faixas[0]++;
-                else if (p < 70) faixas[1]++;
-                else if (p < 90) faixas[2]++;
-                else faixas[3]++;
-            });
-
-            const ctx1 = document.getElementById('canvas-distribuicao').getContext('2d');
-            if (chartDistribuicao) chartDistribuicao.destroy();
-            chartDistribuicao = new Chart(ctx1, {
-                type: 'bar',
-                data: {
-                    labels: ['0% a 49%', '50% a 69%', '70% a 89%', '90% a 100%'],
-                    datasets: [{
-                        label: 'Avaliações',
-                        data: faixas,
-                        backgroundColor: ['#f43f5e', '#f59e0b', '#3b82f6', '#10b981'],
-                        borderRadius: 8
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { display: false } },
-                    scales: { y: { beginAtZero: true, ticks: { precision: 0 } } }
-                }
-            });
-
-            // 2. Desempenho por tema
-            const entradas = Object.entries(mapaTemas).map(([tema, val]) => ({
-                label: tema.includes('•') ? tema.split('•')[1].trim() : tema,
-                pct: Math.round((val.acertos / val.total) * 100)
-            })).sort((a, b) => a.pct - b.pct);
-
-            const ctx2 = document.getElementById('canvas-temas').getContext('2d');
-            if (chartTemas) chartTemas.destroy();
-            chartTemas = new Chart(ctx2, {
-                type: 'bar',
-                data: {
-                    labels: entradas.length > 0 ? entradas.map(e => e.label) : ['Sem dados ainda'],
-                    datasets: [{
-                        label: '% de Acerto',
-                        data: entradas.length > 0 ? entradas.map(e => e.pct) : [0],
-                        backgroundColor: '#4f46e5',
-                        borderRadius: 6
-                    }]
-                },
-                options: {
-                    indexAxis: 'y',
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { display: false } },
-                    scales: { x: { beginAtZero: true, max: 100 } }
-                }
-            });
-        }
-
-        function exportarResultadosCSV() {
-            if (resultadosAvaliacoes.length === 0) {
-                mostrarToast("ℹ️", "Ainda não há avaliações registradas para exportar.");
-                return;
-            }
-            const cabecalho = ["Data_Hora", "Estudante", "Total_Questoes", "Acertos", "Aproveitamento_Percentual", "Temas_Para_Revisar"].join(";");
-            const linhas = resultadosAvaliacoes.map(av => {
-                const temas = (av.temasRevisar && av.temasRevisar.length > 0) ? av.temasRevisar.join(", ") : "Nenhum";
-                return [
-                    `"${(av.dataFormatada || '').replace(/"/g, '""')}"`,
-                    `"${(av.nome || 'Estudante').replace(/"/g, '""')}"`,
-                    av.totalQuestoes || 0,
-                    av.acertos || 0,
-                    av.percentual || 0,
-                    `"${temas.replace(/"/g, '""')}"`
-                ].join(";");
-            });
-
-            const csvFinal = "\uFEFF" + [cabecalho, ...linhas].join("\r\n");
-            baixarArquivo(csvFinal, `estatisticas_saeb_5ano_${new Date().toISOString().slice(0, 10)}.csv`, "text/csv;charset=utf-8;");
-            mostrarToast("📊", "Relatório CSV exportado com sucesso!");
-        }
-
-        function carregarDadosExemploDemo() {
-            const exemplos = [
-                {
-                    nome: "Ana Clara Silva (Exemplo)",
-                    versaoApp: "2.1",
-                    dataFormatada: new Date().toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }),
-                    timestamp: Date.now() - 3600000,
-                    totalQuestoes: 10,
-                    acertos: 8,
-                    percentual: 80,
-                    temasRevisar: ["Números e Operações • Frações", "Grandezas e Medidas • Área"],
-                    respostasDetalhadas: [
-                        { questaoId: 1, tema: "Espaço e Forma • Mapas e Localização", acertou: true },
-                        { questaoId: 4, tema: "Espaço e Forma • Poliedros", acertou: true },
-                        { questaoId: 10, tema: "Grandezas e Medidas • Perímetro", acertou: true },
-                        { questaoId: 12, tema: "Grandezas e Medidas • Área", acertou: false },
-                        { questaoId: 16, tema: "Grandezas e Medidas • Medidas", acertou: true },
-                        { questaoId: 18, tema: "Grandezas e Medidas • Tempo", acertou: true },
-                        { questaoId: 20, tema: "Grandezas e Medidas • Sistema Monetário", acertou: true },
-                        { questaoId: 22, tema: "Números e Operações • Números Naturais", acertou: true },
-                        { questaoId: 25, tema: "Números e Operações • Frações", acertou: false },
-                        { questaoId: 28, tema: "Tratamento da Informação • Gráficos e Tabelas", acertou: true }
-                    ]
-                },
-                {
-                    nome: "Lucas Oliveira (Exemplo)",
-                    versaoApp: "2.1",
-                    dataFormatada: new Date().toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }),
-                    timestamp: Date.now() - 1800000,
-                    totalQuestoes: 10,
-                    acertos: 6,
-                    percentual: 60,
-                    temasRevisar: ["Números e Operações • Frações", "Números e Operações • Decimais", "Grandezas e Medidas • Perímetro", "Grandezas e Medidas • Área"],
-                    respostasDetalhadas: [
-                        { questaoId: 2, tema: "Espaço e Forma • Mapas e Localização", acertou: true },
-                        { questaoId: 6, tema: "Espaço e Forma • Planificações", acertou: true },
-                        { questaoId: 10, tema: "Grandezas e Medidas • Perímetro", acertou: false },
-                        { questaoId: 13, tema: "Grandezas e Medidas • Área", acertou: false },
-                        { questaoId: 17, tema: "Grandezas e Medidas • Medidas", acertou: true },
-                        { questaoId: 21, tema: "Grandezas e Medidas • Sistema Monetário", acertou: true },
-                        { questaoId: 24, tema: "Números e Operações • Decimais", acertou: false },
-                        { questaoId: 25, tema: "Números e Operações • Frações", acertou: false },
-                        { questaoId: 27, tema: "Números e Operações • Proporcionalidade", acertou: true },
-                        { questaoId: 31, tema: "Tratamento da Informação • Gráficos e Tabelas", acertou: true }
-                    ]
-                }
-            ];
-
-            const atuais = JSON.parse(localStorage.getItem(STORAGE_KEY_RESULTADOS) || "[]");
-            const atualizados = [...exemplos, ...atuais];
-            localStorage.setItem(STORAGE_KEY_RESULTADOS, JSON.stringify(atualizados));
-            resultadosAvaliacoes = atualizados;
-            atualizarDashboard();
-            mostrarToast("🧪", "2 avaliações de demonstração adicionadas ao painel!");
-        }
-
-        // =========================================================================
-        // GERENCIADOR DO BANCO DE QUESTÕES
-        // =========================================================================
-        function atualizarSecaoBanco() {
-            document.getElementById('contador-total-banco').innerText = todasQuestoes.length;
-
-            // Atualiza opções do filtro de temas
-            const select = document.getElementById('filtro-tema-banco');
-            const selecionado = select.value;
-            const temasUnicos = [...new Set(todasQuestoes.map(q => q.tema))].sort();
-            select.innerHTML = `<option value="TODOS">Todos os temas (${todasQuestoes.length})</option>`;
-            temasUnicos.forEach(t => {
-                const qtd = todasQuestoes.filter(q => q.tema === t).length;
-                const opt = document.createElement('option');
-                opt.value = t;
-                opt.innerText = `${t} (${qtd})`;
-                select.appendChild(opt);
-            });
-            if ([...select.options].some(o => o.value === selecionado)) {
-                select.value = selecionado;
-            }
-
-            renderizarListaBanco();
-        }
-
-        function renderizarListaBanco() {
-            const termo = (document.getElementById('busca-texto-banco').value || "").trim().toLowerCase();
-            const temaFiltro = document.getElementById('filtro-tema-banco').value;
-            const container = document.getElementById('container-lista-questoes');
-            container.innerHTML = '';
-
-            const filtradas = todasQuestoes.filter(q => {
-                const bateTema = temaFiltro === "TODOS" || q.tema === temaFiltro;
-                const bateTexto = !termo || q.enunciado.toLowerCase().includes(termo) || q.tema.toLowerCase().includes(termo);
-                return bateTema && bateTexto;
-            });
-
-            if (filtradas.length === 0) {
-                container.innerHTML = `<p class="text-center text-sm text-slate-400 py-8">Nenhuma questão encontrada com os filtros selecionados.</p>`;
-                return;
-            }
-
-            const letras = ['A', 'B', 'C', 'D'];
-            filtradas.forEach(q => {
-                const card = document.createElement('div');
-                card.className = "border border-slate-200 rounded-2xl p-4 sm:p-5 bg-slate-50/60 hover:bg-white transition";
-
-                const opcoesHtml = (q.opcoes || []).map((op, i) => `
-                    <li class="text-xs sm:text-sm ${i === q.correta ? 'font-bold text-emerald-700' : 'text-slate-600'}">
-                        ${letras[i] || i}) ${op} ${i === q.correta ? '✅' : ''}
-                    </li>
-                `).join('');
-
-                card.innerHTML = `
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
-                        <div class="flex flex-wrap items-center gap-1.5">
-                            <span class="text-xs font-bold bg-indigo-100 text-indigo-800 px-2.5 py-1 rounded-full">#${q.id}</span>
-                            <span class="text-xs font-semibold bg-blue-50 text-blue-700 border border-blue-200 px-2.5 py-1 rounded-full">${q.tema}</span>
-                        </div>
-                        <button type="button" onclick="confirmarExclusaoQuestao(${q.id}, '${q.docId || ''}')" class="text-xs font-semibold text-rose-600 hover:bg-rose-50 px-2.5 py-1.5 rounded-lg transition">
-                            🗑️ Excluir
-                        </button>
-                    </div>
-                    <p class="font-semibold text-slate-800 text-sm sm:text-base mb-2.5">${q.enunciado}</p>
-                    <ul class="space-y-1 mb-3 pl-2">${opcoesHtml}</ul>
-                    <div class="text-xs text-slate-600 bg-white p-3 rounded-xl border border-slate-200 space-y-1">
-                        <p><strong class="text-emerald-700">Acerto:</strong> ${q.explicacaoAcerto || '—'}</p>
-                        <p><strong class="text-amber-700">Dica no erro:</strong> ${q.dicaErro || '—'}</p>
-                    </div>
-                `;
-                container.appendChild(card);
-            });
-        }
-
-        async function adicionarQuestaoManual(event) {
-            event.preventDefault();
-            const novoId = todasQuestoes.reduce((max, q) => Math.max(max, Number(q.id) || 0), 0) + 1;
-
-            const novaQuestao = {
-                id: novoId,
-                tema: document.getElementById('form-tema').value,
-                enunciado: document.getElementById('form-enunciado').value.trim(),
-                svg: null,
-                opcoes: [
-                    document.getElementById('form-op0').value.trim(),
-                    document.getElementById('form-op1').value.trim(),
-                    document.getElementById('form-op2').value.trim(),
-                    document.getElementById('form-op3').value.trim()
-                ],
-                correta: parseInt(document.getElementById('form-correta').value, 10),
-                explicacaoAcerto: document.getElementById('form-exp-acerto').value.trim(),
-                dicaErro: document.getElementById('form-dica-erro').value.trim()
-            };
-
-            await salvarQuestoesPersistentes([novaQuestao]);
-            event.target.reset();
-            mostrarToast("✅", `Questão #${novoId} salva e sincronizada com sucesso!`);
-        }
-
-        function confirmarExclusaoQuestao(idQuestao, docId) {
-            abrirModalConfirmacao(
-                `Excluir Questão #${idQuestao}?`,
-                "Ela deixará de aparecer no banco e nos próximos sorteios dos alunos.",
-                async () => {
-                    // Marca ID como excluído no localStorage
-                    const excluidas = JSON.parse(localStorage.getItem(STORAGE_KEY_EXCLUIDAS) || "[]");
-                    if (!excluidas.includes(idQuestao)) {
-                        excluidas.push(idQuestao);
-                        localStorage.setItem(STORAGE_KEY_EXCLUIDAS, JSON.stringify(excluidas));
-                    }
-
-                    // Remove das extras locais se existir
-                    const extras = JSON.parse(localStorage.getItem(STORAGE_KEY_QUESTOES) || "[]");
-                    localStorage.setItem(STORAGE_KEY_QUESTOES, JSON.stringify(extras.filter(q => q.id !== idQuestao)));
-
-                    // Remove do Firestore se tiver docId
-                    if (db && currentUser && docId) {
-                        try {
-                            await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'saeb_questoes', docId));
-                        } catch (e) {
-                            console.warn("Aviso ao excluir do Firestore:", e);
-                        }
-                    }
-
-                    todasQuestoes = todasQuestoes.filter(q => q.id !== idQuestao);
-                    atualizarSecaoBanco();
-                    atualizarDashboard();
-                    mostrarToast("🗑️", `Questão #${idQuestao} removida do banco.`);
-                }
-            );
-        }
-
-        async function salvarQuestoesPersistentes(novasLista) {
-            // 1. LocalStorage
-            const extrasLocais = JSON.parse(localStorage.getItem(STORAGE_KEY_QUESTOES) || "[]");
-            novasLista.forEach(q => extrasLocais.push(q));
-            localStorage.setItem(STORAGE_KEY_QUESTOES, JSON.stringify(extrasLocais));
-
-            // 2. Atualiza memória imediata
-            novasLista.forEach(q => {
-                if (!todasQuestoes.some(e => e.id === q.id)) {
-                    todasQuestoes.push(q);
-                }
-            });
-            atualizarSecaoBanco();
-            atualizarDashboard();
-
-            // 3. Envia para Firestore (saeb_questoes)
-            if (db && currentUser) {
-                const refQuestoes = collection(db, 'artifacts', appId, 'public', 'data', 'saeb_questoes');
-                for (const q of novasLista) {
-                    try {
-                        await addDoc(refQuestoes, q);
-                    } catch (err) {
-                        console.warn("Erro ao sincronizar questão na nuvem:", err);
-                    }
-                }
-            }
-        }
-
-        function exportarBancoJSON() {
-            const conteudo = JSON.stringify(todasQuestoes, null, 2);
-            baixarArquivo(conteudo, "banco_questoes_saeb_5ano_v2.1.json", "application/json;charset=utf-8;");
-            mostrarToast("⬇️", "Arquivo JSON do banco de questões baixado!");
-        }
-
-        // =========================================================================
-        // IMPORTAÇÃO EM LOTE (JSON / CSV)
-        // =========================================================================
-        function carregarArquivoLote(event) {
-            const file = event.target.files[0];
-            if (!file) return;
-            const reader = new FileReader();
-            reader.onload = (e) => {
-                document.getElementById('textarea-importacao').value = e.target.result;
-                mostrarToast("📄", `Arquivo "${file.name}" carregado. Clique em Validar e Importar.`);
-            };
-            reader.readAsText(file, "UTF-8");
-        }
-
-        function baixarModeloJSON() {
-            const modelo = [
-                {
-                    tema: "Números e Operações • Frações",
-                    enunciado: "Mariana dividiu uma pizza em 8 fatias iguais e comeu 3 fatias. Que fração da pizza ela comeu?",
-                    opcoes: ["3/8", "5/8", "3/5", "8/3"],
-                    correta: 0,
-                    explicacaoAcerto: "Excelente! 3 fatias de um total de 8 formam a fração 3/8.",
-                    dicaErro: "Coloque o total de fatias (8) embaixo e as fatias comidas (3) em cima: 3/8."
-                },
-                {
-                    tema: "Grandezas e Medidas • Sistema Monetário",
-                    enunciado: "Lucas comprou um lanche de R$ 12,50 e pagou com uma nota de R$ 20,00. Quanto recebeu de troco?",
-                    opcoes: ["R$ 7,50", "R$ 8,50", "R$ 6,50", "R$ 7,00"],
-                    correta: 0,
-                    explicacaoAcerto: "Muito bem! 20,00 - 12,50 = R$ 7,50 de troco.",
-                    dicaErro: "Subtraia 12,50 de 20,00 com vírgula embaixo de vírgula."
-                }
-            ];
-            baixarArquivo(JSON.stringify(modelo, null, 2), "modelo_importacao_saeb.json", "application/json;charset=utf-8;");
-        }
-
-        function baixarModeloCSV() {
-            const linhas = [
-                "Tema;Enunciado;OpcaoA;OpcaoB;OpcaoC;OpcaoD;IndiceCorreta;ExplicacaoAcerto;DicaErro",
-                "Números e Operações • Números Naturais;Quanto é 350 + 475?;825;725;815;925;0;Isso mesmo! 350 + 475 = 825.;Some centena com centena, dezena com dezena e unidade com unidade.",
-                "Grandezas e Medidas • Tempo;Quantos minutos há em 2 horas e meia?;150 minutos;120 minutos;130 minutos;180 minutos;0;Perfeito! 60 + 60 + 30 = 150 minutos.;Cada hora tem 60 minutos, então 2 horas são 120 minutos mais 30 minutos = 150."
-            ];
-            baixarArquivo("\uFEFF" + linhas.join("\r\n"), "modelo_importacao_saeb.csv", "text/csv;charset=utf-8;");
-        }
-
-        async function validarEImportarLote() {
-            const bruto = document.getElementById('textarea-importacao').value.trim();
-            const box = document.getElementById('caixa-validacao-lote');
-
-            if (!bruto) {
-                box.className = "p-3.5 rounded-2xl text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200";
-                box.innerText = "⚠️ Cole o conteúdo JSON ou CSV (ou selecione um arquivo) antes de importar.";
-                box.classList.remove('hidden');
-                return;
-            }
-
-            let validadas = [];
-            try {
-                if (bruto.startsWith('[') || bruto.startsWith('{')) {
-                    const parsed = JSON.parse(bruto);
-                    const arr = Array.isArray(parsed) ? parsed : [parsed];
-                    arr.forEach((item, index) => {
-                        if (!item.enunciado || !Array.isArray(item.opcoes) || item.opcoes.length < 4) {
-                            throw new Error(`Item ${index + 1} do JSON precisa ter 'enunciado' e 4 'opcoes'.`);
-                        }
-                        const idxCorreta = parseInt(item.correta, 10);
-                        if (isNaN(idxCorreta) || idxCorreta < 0 || idxCorreta > 3) {
-                            throw new Error(`Item ${index + 1} do JSON tem 'correta' inválida (use 0, 1, 2 ou 3).`);
-                        }
-                        validadas.push({
-                            tema: String(item.tema || "Números e Operações • Números Naturais").trim(),
-                            enunciado: String(item.enunciado).trim(),
-                            svg: item.svg || null,
-                            opcoes: item.opcoes.slice(0, 4).map(o => String(o).trim()),
-                            correta: idxCorreta,
-                            explicacaoAcerto: String(item.explicacaoAcerto || "Excelente! Resposta correta.").trim(),
-                            dicaErro: String(item.dicaErro || "Releia o enunciado com calma e tente novamente.").trim()
-                        });
-                    });
-                } else {
-                    const linhas = bruto.split(/\r?\n/).filter(l => l.trim() !== "");
-                    linhas.forEach((linha, idx) => {
-                        const cols = linha.split(';').map(c => c.trim());
-                        if (idx === 0 && cols[1] && cols[1].toLowerCase() === "enunciado") return;
-                        if (cols.length < 7) {
-                            throw new Error(`Linha ${idx + 1} do CSV possui menos de 7 colunas separadas por ';'.`);
-                        }
-                        const idxCorreta = parseInt(cols[6], 10);
-                        if (isNaN(idxCorreta) || idxCorreta < 0 || idxCorreta > 3) {
-                            throw new Error(`Linha ${idx + 1} do CSV tem índice de resposta inválida (use 0 a 3).`);
-                        }
-                        validadas.push({
-                            tema: cols[0] || "Números e Operações • Números Naturais",
-                            enunciado: cols[1],
-                            svg: null,
-                            opcoes: [cols[2], cols[3], cols[4], cols[5]],
-                            correta: idxCorreta,
-                            explicacaoAcerto: cols[7] || "Muito bem! Você acertou.",
-                            dicaErro: cols[8] || "Revise os cálculos passo a passo."
-                        });
-                    });
-                }
-
-                if (validadas.length === 0) {
-                    throw new Error("Nenhuma questão válida encontrada para importar.");
-                }
-
-                let proximoId = todasQuestoes.reduce((max, q) => Math.max(max, Number(q.id) || 0), 0) + 1;
-                validadas.forEach(q => {
-                    q.id = proximoId++;
-                });
-
-                await salvarQuestoesPersistentes(validadas);
-
-                box.className = "p-3.5 rounded-2xl text-xs font-semibold bg-emerald-50 text-emerald-800 border border-emerald-200";
-                box.innerText = `✅ Sucesso! ${validadas.length} ${validadas.length === 1 ? 'questão validada e importada' : 'questões validadas e importadas'} ao banco.`;
-                box.classList.remove('hidden');
-                document.getElementById('textarea-importacao').value = "";
-                mostrarToast("📥", `${validadas.length} questões adicionadas ao banco!`);
-            } catch (erro) {
-                box.className = "p-3.5 rounded-2xl text-xs font-semibold bg-rose-50 text-rose-700 border border-rose-200";
-                box.innerText = `❌ Erro na validação: ${erro.message}`;
-                box.classList.remove('hidden');
-            }
-        }
-
-        function baixarArquivo(conteudo, nomeArquivo, tipoMime) {
-            const blob = new Blob([conteudo], { type: tipoMime });
-            const url = URL.createObjectURL(blob);
-            const a = document.createElement('a');
-            a.href = url;
-            a.download = nomeArquivo;
-            a.click();
-            URL.revokeObjectURL(url);
-        }
-
-        // Expõe funções no escopo global
-        window.verificarPinAcesso = verificarPinAcesso;
-        window.abrirConfiguracaoPin = abrirConfiguracaoPin;
-        window.fecharConfiguracaoPin = fecharConfiguracaoPin;
-        window.salvarConfiguracaoPin = salvarConfiguracaoPin;
-        window.fecharModalConfirmacao = fecharModalConfirmacao;
-        window.mudarAba = mudarAba;
-        window.renderizarTabelaAlunos = renderizarTabelaAlunos;
-        window.exportarResultadosCSV = exportarResultadosCSV;
-        window.carregarDadosExemploDemo = carregarDadosExemploDemo;
-        window.adicionarQuestaoManual = adicionarQuestaoManual;
-        window.renderizarListaBanco = renderizarListaBanco;
-        window.confirmarExclusaoQuestao = confirmarExclusaoQuestao;
-        window.exportarBancoJSON = exportarBancoJSON;
-        window.carregarArquivoLote = carregarArquivoLote;
-        window.baixarModeloJSON = baixarModeloJSON;
-        window.baixarModeloCSV = baixarModeloCSV;
-        window.validarEImportarLote = validarEImportarLote;
-
-        // Inicialização
-        verificarPinInicial();
-        inicializarFirebase();
-    </script>
+      });
+    }
+
+    function exportarResultadosCSV() {
+      if (!resultados.length) return alert('Não há resultados para exportar.');
+      const linhas = ['Data;Aluno;Acertos;Total;Percentual'];
+      resultados.forEach(r => {
+        linhas.push(`${new Date(r.dataISO).toLocaleString('pt-BR')};"${r.aluno}";${r.acertos};${r.total};${r.percentual}%`);
+      });
+      const blob = new Blob([linhas.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'resultados_saeb_5ano.csv';
+      a.click();
+      URL.revokeObjectURL(url);
+    }
+
+    function limparResultados() {
+      if (!confirm('Deseja apagar todo o histórico de resultados salvos neste navegador?')) return;
+      DataService.clearResults();
+      resultados = [];
+      renderizarEstatisticas();
+    }
+
+    inicializarAdmin();
+  </script>
 </body>
 </html>

@@ -1,2142 +1,1042 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Simulado SAEB - Matemática 5º Ano</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #f0f7ff;
-            color: #1e293b;
-        }
-        h1, h2, h3, .font-display {
-            font-family: 'Fredoka', sans-serif;
-        }
-        .fade-in {
-            animation: fadeIn 0.35s ease-out forwards;
-        }
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(8px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-        .option-btn {
-            transition: all 0.18s ease;
-        }
-        .option-btn:hover:not(:disabled) {
-            transform: translateY(-2px);
-            box-shadow: 0 6px 14px rgba(37, 99, 235, 0.12);
-        }
-        @media print {
-            .no-print {
-                display: none !important;
-            }
-            body {
-                background-color: #ffffff;
-            }
-            .print-shadow-none {
-                box-shadow: none !important;
-                border: 1px solid #cbd5e1 !important;
-            }
-        }
-    </style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Simulado SAEB - Matemática 5º Ano (v2.2)</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;600;700;800;900&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: #eff6ff;
+      --secondary: #0d9488;
+      --accent: #f59e0b;
+      --success: #16a34a;
+      --success-bg: #dcfce7;
+      --danger: #dc2626;
+      --danger-bg: #fee2e2;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --radius: 18px;
+      --shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 8px 10px -6px rgba(15, 23, 42, 0.04);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+
+    body {
+      font-family: 'Nunito', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(160deg, #e0e7ff 0%, #f1f5f9 45%, #ccfbf1 100%);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 12px 12px 32px;
+    }
+
+    .app-container {
+      width: 100%;
+      max-width: 720px;
+    }
+
+    .topbar {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 14px 18px;
+      margin-bottom: 16px;
+      box-shadow: var(--shadow);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 4px solid var(--primary);
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 42px;
+      height: 42px;
+      border-radius: 12px;
+      background: linear-gradient(135deg, var(--primary), #3b82f6);
+      color: white;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      flex-shrink: 0;
+    }
+
+    .brand-title h1 {
+      font-size: 1.12rem;
+      font-weight: 900;
+      color: #0f172a;
+      line-height: 1.15;
+    }
+
+    .brand-title p {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .version-badge {
+      background: linear-gradient(135deg, #1e293b, #334155);
+      color: #f8fafc;
+      font-size: 0.78rem;
+      font-weight: 900;
+      padding: 6px 12px;
+      border-radius: 999px;
+      letter-spacing: 0.4px;
+      border: 2px solid #93c5fd;
+      white-space: nowrap;
+      box-shadow: 0 2px 6px rgba(30, 41, 59, 0.18);
+    }
+
+    .card {
+      background: var(--card);
+      border-radius: var(--radius);
+      padding: 22px 20px;
+      box-shadow: var(--shadow);
+      animation: fadeIn 0.25s ease-out;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero {
+      text-align: center;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--primary-light);
+      color: var(--primary-dark);
+      font-weight: 800;
+      font-size: 0.8rem;
+      padding: 5px 14px;
+      border-radius: 999px;
+      margin-bottom: 10px;
+    }
+
+    .hero h2 {
+      font-size: 1.55rem;
+      font-weight: 900;
+      color: #0f172a;
+      margin-bottom: 8px;
+      line-height: 1.25;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.96rem;
+      max-width: 520px;
+      margin: 0 auto 20px;
+      line-height: 1.45;
+    }
+
+    .form-box {
+      max-width: 460px;
+      margin: 0 auto;
+    }
+
+    .input-group {
+      margin-bottom: 18px;
+      text-align: center;
+    }
+
+    .input-group label {
+      display: block;
+      font-weight: 800;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+      color: #334155;
+      text-align: center;
+    }
+
+    .input-group input[type="text"] {
+      width: 100%;
+      padding: 13px 16px;
+      border-radius: 14px;
+      border: 2px solid var(--border);
+      font-family: inherit;
+      font-size: 1.05rem;
+      font-weight: 800;
+      text-align: center;
+      color: #0f172a;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .input-group input[type="text"]:focus {
+      outline: none;
+      border-color: var(--primary);
+      box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
+    }
+
+    .qty-selector-box {
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 16px 14px;
+      margin-bottom: 20px;
+    }
+
+    .qty-header {
+      font-size: 0.9rem;
+      font-weight: 800;
+      color: #334155;
+      margin-bottom: 10px;
+    }
+
+    .qty-stepper {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      margin-bottom: 12px;
+    }
+
+    .step-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      border: 2px solid #cbd5e1;
+      background: white;
+      color: var(--primary-dark);
+      font-size: 1.4rem;
+      font-weight: 900;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.15s;
+    }
+
+    .step-btn:active { transform: scale(0.94); background: var(--primary-light); }
+
+    .qty-display {
+      background: var(--primary);
+      color: white;
+      font-weight: 900;
+      font-size: 1.35rem;
+      padding: 6px 22px;
+      border-radius: 14px;
+      min-width: 120px;
+      text-align: center;
+    }
+
+    .qty-display span {
+      display: block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      opacity: 0.9;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--primary);
+      height: 8px;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .preset-pills {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .preset-pill {
+      padding: 6px 14px;
+      border-radius: 999px;
+      border: 1.5px solid #cbd5e1;
+      background: white;
+      font-family: inherit;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #475569;
+      cursor: pointer;
+    }
+
+    .preset-pill.active {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 14px;
+      padding: 14px 22px;
+      font-family: inherit;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      transition: all 0.18s;
+      width: 100%;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+      color: white;
+      box-shadow: 0 4px 14px rgba(37, 99, 235, 0.35);
+    }
+
+    .btn-primary:hover { transform: translateY(-1px); }
+    .btn-primary:active { transform: scale(0.98); }
+
+    .btn-success {
+      background: linear-gradient(135deg, #16a34a, #15803d);
+      color: white;
+      box-shadow: 0 4px 14px rgba(22, 163, 74, 0.3);
+    }
+
+    .btn-outline {
+      background: white;
+      color: var(--text);
+      border: 2px solid var(--border);
+    }
+
+    .btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .sync-status {
+      margin-top: 14px;
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    /* Quiz screen */
+    .quiz-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .topic-tag {
+      background: #ccfbf1;
+      color: #0f766e;
+      font-weight: 800;
+      font-size: 0.78rem;
+      padding: 5px 12px;
+      border-radius: 999px;
+    }
+
+    .q-counter {
+      font-weight: 800;
+      color: var(--muted);
+      font-size: 0.88rem;
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 10px;
+      background: #e2e8f0;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 18px;
+    }
+
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--primary), var(--secondary));
+      transition: width 0.3s ease;
+    }
+
+    .question-text {
+      font-size: 1.08rem;
+      font-weight: 700;
+      line-height: 1.5;
+      color: #0f172a;
+      margin-bottom: 16px;
+    }
+
+    .question-visual {
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 12px;
+      margin-bottom: 18px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .question-visual svg {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    .options-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .option-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      text-align: left;
+      background: #f8fafc;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 13px 14px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--text);
+      cursor: pointer;
+      transition: all 0.15s;
+      min-height: 52px;
+    }
+
+    .option-btn:active { transform: scale(0.99); }
+
+    .option-btn.selected {
+      background: var(--primary-light);
+      border-color: var(--primary);
+      color: var(--primary-dark);
+    }
+
+    .option-letter {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: white;
+      border: 2px solid #cbd5e1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 900;
+      font-size: 0.9rem;
+      flex-shrink: 0;
+    }
+
+    .option-btn.selected .option-letter {
+      background: var(--primary);
+      color: white;
+      border-color: var(--primary);
+    }
+
+    .quiz-nav {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 10px;
+    }
+
+    /* Results */
+    .result-hero {
+      text-align: center;
+      padding-bottom: 18px;
+      border-bottom: 2px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .stars-row { font-size: 2rem; margin-bottom: 6px; }
+
+    .score-circle {
+      width: 120px;
+      height: 120px;
+      border-radius: 50%;
+      margin: 12px auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      background: linear-gradient(135deg, var(--primary-light), #ccfbf1);
+      border: 5px solid var(--primary);
+    }
+
+    .score-circle .big-num {
+      font-size: 2rem;
+      font-weight: 900;
+      color: var(--primary-dark);
+      line-height: 1;
+    }
+
+    .score-circle .sub-num {
+      font-size: 0.78rem;
+      font-weight: 800;
+      color: var(--muted);
+      margin-top: 3px;
+    }
+
+    .result-map {
+      display: flex;
+      justify-content: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-top: 12px;
+    }
+
+    .map-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 800;
+    }
+
+    .map-pill.ok { background: var(--success-bg); color: #166534; }
+    .map-pill.err { background: var(--danger-bg); color: #991b1b; }
+
+    .study-box {
+      background: linear-gradient(135deg, #fffbeb, #fef3c7);
+      border: 2px solid #f59e0b;
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 20px;
+    }
+
+    .study-box h3 {
+      color: #92400e;
+      font-size: 1.08rem;
+      font-weight: 900;
+      margin-bottom: 6px;
+    }
+
+    .study-box p {
+      color: #78350f;
+      font-size: 0.9rem;
+      margin-bottom: 12px;
+      line-height: 1.45;
+    }
+
+    .study-topic-card {
+      background: white;
+      border-radius: 12px;
+      padding: 12px 14px;
+      margin-bottom: 8px;
+      border-left: 5px solid #f59e0b;
+    }
+
+    .study-topic-card strong {
+      display: block;
+      color: #92400e;
+      font-size: 0.92rem;
+      margin-bottom: 3px;
+    }
+
+    .study-topic-card span {
+      font-size: 0.85rem;
+      color: #475569;
+    }
+
+    .review-item {
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+
+    .review-item.correct { border-left: 6px solid var(--success); }
+    .review-item.wrong { border-left: 6px solid var(--danger); }
+
+    .review-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .status-badge {
+      font-size: 0.76rem;
+      font-weight: 900;
+      padding: 3px 10px;
+      border-radius: 999px;
+    }
+
+    .status-badge.ok { background: var(--success-bg); color: #166534; }
+    .status-badge.err { background: var(--danger-bg); color: #991b1b; }
+
+    .feedback-msg {
+      margin-top: 8px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.88rem;
+      line-height: 1.45;
+    }
+
+    .feedback-msg.ok { background: #f0fdf4; color: #14532d; }
+    .feedback-msg.err { background: #fef2f2; color: #7f1d1d; }
+
+    .footer-note {
+      margin-top: 18px;
+      text-align: center;
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+
+    .hidden { display: none !important; }
+
+    @media (max-width: 480px) {
+      body { padding: 8px 8px 24px; }
+      .topbar { padding: 12px 14px; }
+      .brand-title h1 { font-size: 1rem; }
+      .card { padding: 18px 14px; }
+      .hero h2 { font-size: 1.32rem; }
+      .quiz-nav { grid-template-columns: 1fr 1.3fr; }
+    }
+  </style>
 </head>
-<body class="min-h-screen flex flex-col">
-
-    <!-- Cabeçalho Principal -->
-    <header class="bg-gradient-to-r from-blue-600 via-blue-700 to-indigo-700 text-white shadow-md no-print">
-        <div class="max-w-4xl mx-auto px-4 py-4 flex flex-wrap items-center justify-between gap-3">
-            <div class="flex items-center gap-3 cursor-pointer" onclick="voltarInicio()">
-                <div class="bg-white/20 p-2.5 rounded-2xl backdrop-blur-sm">
-                    <svg class="w-7 h-7 text-yellow-300" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 7h6m0 10v-3m-3 3h.01M9 17h.01M9 14h.01M12 14h.01M15 11h.01M12 11h.01M9 11h.01M7 21h10a2 2 0 002-2V5a2 2 0 00-2-2H7a2 2 0 00-2 2v14a2 2 0 002 2z" />
-                    </svg>
-                </div>
-                <div>
-                    <h1 class="text-xl sm:text-2xl font-bold tracking-wide leading-tight">Simulado SAEB • 5º Ano</h1>
-                    <p class="text-xs sm:text-sm text-blue-100">Jornada de Matemática • Aprendendo passo a passo</p>
-                </div>
-            </div>
-
-            <div class="flex items-center gap-2">
-                <button id="btn-modo-professor" onclick="alternarModoProfessor()" class="text-xs sm:text-sm bg-white/15 hover:bg-white/25 text-white font-medium px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 border border-white/20">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
-                    </svg>
-                    <span id="texto-btn-professor">Banco de Questões (Professor)</span>
-                </button>
-                <button id="btn-dashboard" onclick="abrirDashboard()" class="text-xs sm:text-sm bg-emerald-500/90 hover:bg-emerald-500 text-white font-semibold px-3.5 py-2 rounded-xl transition flex items-center gap-1.5 shadow-sm">
-                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z" />
-                    </svg>
-                    <span>Estatísticas</span>
-                </button>
-            </div>
+<body>
+  <div class="app-container">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-icon">📐</div>
+        <div class="brand-title">
+          <h1>Simulado SAEB • 5º Ano</h1>
+          <p>Matemática • Jornada 90 Dias</p>
         </div>
+      </div>
+      <span class="version-badge">Versão 2.2</span>
     </header>
 
-    <!-- Conteúdo Principal -->
-    <main class="flex-grow max-w-4xl w-full mx-auto px-4 py-6 sm:py-8">
+    <!-- TELA INICIAL -->
+    <main id="screen-home" class="card hero">
+      <span class="hero-badge">Treino Interativo de Matemática</span>
+      <h2>Pronto para testar seus conhecimentos?</h2>
+      <p>Digite seu nome, escolha quantas questões deseja responder (de 5 a 15) e receba dicas personalizadas ao final!</p>
 
-        <!-- TELA 1: INÍCIO -->
-        <section id="tela-inicio" class="fade-in">
-            <div class="bg-white rounded-3xl shadow-lg border border-blue-100 p-6 sm:p-10 text-center relative overflow-hidden">
-                <div class="inline-flex items-center gap-2 bg-amber-100 text-amber-800 text-xs sm:text-sm font-semibold px-4 py-1.5 rounded-full mb-4">
-                    <span>⭐</span> Desafio Interativo de Matemática
-                </div>
-                <h2 class="text-2xl sm:text-4xl font-bold text-slate-800 mb-3">
-                    Olá, estudante! Pronto para treinar para o SAEB?
-                </h2>
-                <p class="text-slate-600 max-w-2xl mx-auto text-base sm:text-lg mb-8 leading-relaxed">
-                    Escolha a quantidade de questões (de <strong>5 a 30</strong>) sobre mapas, formas geométricas, medidas, frações, gráficos e números. No final, você verá sua pontuação, dicas gentis para cada questão e o que vale a pena revisar!
-                </p>
+      <div class="form-box">
+        <div class="input-group">
+          <label for="student-name">Seu Nome Completo</label>
+          <input type="text" id="student-name" placeholder="Digite seu nome aqui" autocomplete="name" />
+        </div>
 
-                <!-- Cartões de destaque -->
-                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-2xl mx-auto mb-8 text-left">
-                    <div class="bg-blue-50/80 border border-blue-100 p-4 rounded-2xl flex items-start gap-3">
-                        <span class="text-2xl">🎲</span>
-                        <div>
-                            <h3 class="font-bold text-blue-900 text-sm">5 a 30 Questões</h3>
-                            <p class="text-xs text-blue-700 mt-0.5">Você escolhe o tamanho do desafio em cada rodada.</p>
-                        </div>
-                    </div>
-                    <div class="bg-emerald-50/80 border border-emerald-100 p-4 rounded-2xl flex items-start gap-3">
-                        <span class="text-2xl">💡</span>
-                        <div>
-                            <h3 class="font-bold text-emerald-900 text-sm">Explicação Amiga</h3>
-                            <p class="text-xs text-emerald-700 mt-0.5">Descubra o porquê de cada acerto e receba dicas.</p>
-                        </div>
-                    </div>
-                    <div class="bg-purple-50/80 border border-purple-100 p-4 rounded-2xl flex items-start gap-3">
-                        <span class="text-2xl">🎯</span>
-                        <div>
-                            <h3 class="font-bold text-purple-900 text-sm">Roteiro de Estudos</h3>
-                            <p class="text-xs text-purple-700 mt-0.5">Saiba exatamente quais temas praticar mais.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Formulário de entrada -->
-                <div class="max-w-md mx-auto bg-slate-50 p-5 rounded-2xl border border-slate-200 mb-6 space-y-4">
-                    <div>
-                        <label for="input-nome-aluno" class="block text-center text-sm font-semibold text-slate-700 mb-2">
-                            Como você se chama? <span class="text-slate-400 font-normal">(opcional)</span>
-                        </label>
-                        <input type="text" id="input-nome-aluno" placeholder="Digite seu nome aqui..." style="text-align: center;" class="w-full px-4 py-3 rounded-xl border border-slate-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-blue-500 text-slate-800 bg-white text-base text-center font-medium">
-                    </div>
-
-                    <div class="pt-2 border-t border-slate-200/80">
-                        <div class="flex items-center justify-between mb-2">
-                            <label for="input-qtd-questoes" class="text-sm font-semibold text-slate-700">Quantidade de questões:</label>
-                            <span id="badge-qtd-escolhida" class="bg-blue-600 text-white font-display font-bold text-sm px-3 py-0.5 rounded-full">10 questões</span>
-                        </div>
-                        <input type="range" id="input-qtd-questoes" min="5" max="30" value="10" step="1" oninput="atualizarQtdEscolhida(this.value)" class="w-full accent-blue-600 cursor-pointer h-2 bg-slate-200 rounded-lg">
-                        <div class="flex justify-between text-[11px] font-semibold text-slate-400 mt-1">
-                            <span>5 (Rápido)</span>
-                            <span>10 (Padrão)</span>
-                            <span>20 (Médio)</span>
-                            <span>30 (Completo)</span>
-                        </div>
-                    </div>
-                </div>
-
-                <button onclick="iniciarSimulado()" class="bg-blue-600 hover:bg-blue-700 active:scale-[0.99] text-white font-display font-bold text-lg sm:text-xl px-8 py-4 rounded-2xl shadow-lg shadow-blue-600/25 transition inline-flex items-center gap-3">
-                    <span id="texto-btn-iniciar">Iniciar Teste de 10 Questões</span>
-                    <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
-                    </svg>
-                </button>
-
-                <p class="text-xs text-slate-400 mt-5">
-                    Banco atual com <span id="contador-banco-inicio" class="font-semibold text-slate-600">32</span> questões ilustradas • Baseado na Jornada SAEB 5º Ano
-                </p>
+        <div class="qty-selector-box">
+          <div class="qty-header">Quantidade de questões aleatórias:</div>
+          <div class="qty-stepper">
+            <button type="button" class="step-btn" onclick="alterarQuantidade(-1)" aria-label="Diminuir questões">−</button>
+            <div class="qty-display">
+              <strong id="qty-number">10</strong>
+              <span>questões</span>
             </div>
-        </section>
+            <button type="button" class="step-btn" onclick="alterarQuantidade(1)" aria-label="Aumentar questões">+</button>
+          </div>
 
-        <!-- TELA 2: SIMULADO EM ANDAMENTO -->
-        <section id="tela-teste" class="hidden fade-in">
-            <!-- Barra de Progresso -->
-            <div class="bg-white rounded-2xl shadow-sm border border-slate-200 p-4 mb-5">
-                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                    <div class="flex items-center gap-2">
-                        <span class="bg-blue-600 text-white text-xs font-bold px-3 py-1 rounded-full" id="badge-progresso">
-                            Questão 1 de 10
-                        </span>
-                        <span class="bg-indigo-50 text-indigo-700 border border-indigo-200 text-xs font-semibold px-3 py-1 rounded-full" id="badge-tema">
-                            Tema
-                        </span>
-                    </div>
-                    <span class="text-xs font-medium text-slate-500" id="status-respondidas">
-                        0 de 10 respondidas
-                    </span>
-                </div>
-                <div class="w-full bg-slate-100 h-3 rounded-full overflow-hidden">
-                    <div id="barra-progresso" class="bg-gradient-to-r from-blue-500 to-indigo-600 h-full rounded-full transition-all duration-300" style="width: 10%;"></div>
-                </div>
-                <!-- Mini-navegador de bolinhas -->
-                <div id="bolinhas-navegacao" class="flex flex-wrap items-center justify-center gap-1.5 mt-3 pt-3 border-t border-slate-100">
-                </div>
-            </div>
+          <input type="range" id="question-count" min="5" max="15" value="10" oninput="sincronizarSlider(this.value)" />
 
-            <!-- Cartão da Questão -->
-            <div class="bg-white rounded-3xl shadow-md border border-slate-200 p-6 sm:p-8 mb-5">
-                <p id="texto-enunciado" class="text-lg sm:text-xl font-semibold text-slate-800 leading-relaxed mb-5"></p>
+          <div class="preset-pills">
+            <button type="button" class="preset-pill" data-val="5" onclick="sincronizarSlider(5)">Rápido (5)</button>
+            <button type="button" class="preset-pill active" data-val="10" onclick="sincronizarSlider(10)">Padrão (10)</button>
+            <button type="button" class="preset-pill" data-val="15" onclick="sincronizarSlider(15)">Desafio (15)</button>
+          </div>
+        </div>
 
-                <!-- Área de Ilustração SVG (quando houver) -->
-                <div id="area-svg" class="hidden my-5 flex justify-center">
-                    <div id="conteudo-svg" class="bg-slate-50 border border-slate-200 rounded-2xl p-4 max-w-full overflow-x-auto flex justify-center"></div>
-                </div>
+        <button class="btn btn-primary" onclick="iniciarSimulado()">
+          🚀 Começar Simulado
+        </button>
 
-                <!-- Alternativas -->
-                <div id="lista-alternativas" class="space-y-3 mt-6">
-                </div>
-            </div>
-
-            <!-- Aviso se tentar finalizar sem responder tudo -->
-            <div id="aviso-incompleto" class="hidden bg-amber-50 border border-amber-300 text-amber-900 rounded-2xl p-4 mb-5 flex items-center justify-between gap-3">
-                <div class="flex items-center gap-3">
-                    <span class="text-2xl">🤔</span>
-                    <p class="text-sm font-medium" id="texto-aviso-incompleto">Ainda falta responder algumas questões antes de ver o resultado!</p>
-                </div>
-                <button onclick="irParaPrimeiraSemResposta()" class="text-xs font-bold bg-amber-200 hover:bg-amber-300 text-amber-950 px-3 py-2 rounded-xl whitespace-nowrap transition">
-                    Ir para ela
-                </button>
-            </div>
-
-            <!-- Controles de Navegação -->
-            <div class="flex items-center justify-between gap-3">
-                <button id="btn-anterior" onclick="mudarQuestao(-1)" class="px-5 py-3.5 rounded-2xl font-semibold text-slate-700 bg-white border border-slate-300 hover:bg-slate-50 disabled:opacity-40 disabled:cursor-not-allowed transition flex items-center gap-2">
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
-                    </svg>
-                    <span>Anterior</span>
-                </button>
-
-                <button id="btn-proxima" onclick="mudarQuestao(1)" class="px-6 py-3.5 rounded-2xl font-bold text-white bg-blue-600 hover:bg-blue-700 shadow-md shadow-blue-600/20 transition flex items-center gap-2">
-                    <span>Próxima Questão</span>
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
-                    </svg>
-                </button>
-
-                <button id="btn-finalizar" onclick="finalizarSimulado()" class="hidden px-6 py-3.5 rounded-2xl font-bold text-white bg-emerald-600 hover:bg-emerald-700 shadow-md shadow-emerald-600/25 transition flex items-center gap-2">
-                    <span>Concluir e Ver Resultado</span>
-                    <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
-                        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
-                    </svg>
-                </button>
-            </div>
-        </section>
-
-        <!-- TELA 3: RESULTADO E RELATÓRIO PEDAGÓGICO -->
-        <section id="tela-resultado" class="hidden fade-in space-y-6">
-            <!-- Resumo da Pontuação -->
-            <div class="bg-white rounded-3xl shadow-lg border border-blue-100 p-6 sm:p-8 text-center print-shadow-none">
-                <div id="icone-medalha" class="text-5xl sm:text-6xl mb-3">🏆</div>
-                <h2 id="titulo-resultado" class="text-2xl sm:text-3xl font-bold text-slate-800 mb-2"></h2>
-                <p id="subtitulo-resultado" class="text-slate-600 max-w-xl mx-auto mb-6"></p>
-
-                <div class="inline-flex flex-wrap items-center justify-center gap-6 bg-slate-50 border border-slate-200 rounded-2xl px-6 py-4 mb-6">
-                    <div class="text-center">
-                        <span class="block text-xs uppercase tracking-wider font-bold text-slate-400">Pontuação</span>
-                        <span id="placar-acertos" class="text-3xl font-display font-bold text-blue-600">8 / 10</span>
-                    </div>
-                    <div class="h-10 w-px bg-slate-200 hidden sm:block"></div>
-                    <div class="text-center">
-                        <span class="block text-xs uppercase tracking-wider font-bold text-slate-400">Aproveitamento</span>
-                        <span id="placar-percentual" class="text-3xl font-display font-bold text-emerald-600">80%</span>
-                    </div>
-                    <div class="h-10 w-px bg-slate-200 hidden sm:block"></div>
-                    <div class="text-center">
-                        <span class="block text-xs uppercase tracking-wider font-bold text-slate-400">Estrelas</span>
-                        <span id="placar-estrelas" class="text-2xl">⭐⭐⭐⭐</span>
-                    </div>
-                </div>
-
-                <!-- Mapa visual de acertos e erros -->
-                <div class="max-w-xl mx-auto">
-                    <p id="titulo-mapa-respostas" class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-2.5">Resumo das Questões</p>
-                    <div id="mapa-respostas" class="grid grid-cols-5 sm:grid-cols-10 gap-2"></div>
-                </div>
-
-                <!-- Botões de ação -->
-                <div class="flex flex-wrap items-center justify-center gap-3 mt-7 no-print">
-                    <button onclick="iniciarSimulado()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-6 py-3.5 rounded-2xl shadow-md shadow-blue-600/20 transition flex items-center gap-2">
-                        <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-                            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
-                        </svg>
-                        <span>Fazer Novo Teste (Sortear outras)</span>
-                    </button>
-                    <button onclick="window.print()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold px-5 py-3.5 rounded-2xl transition flex items-center gap-2">
-                        <span>🖨️ Imprimir Resultado</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Diagnóstico: O que estudar mais -->
-            <div id="card-plano-estudos" class="bg-gradient-to-br from-amber-50 to-orange-50 rounded-3xl shadow-md border border-amber-200 p-6 sm:p-8 print-shadow-none">
-                <div class="flex items-start gap-3.5 mb-4">
-                    <div class="bg-amber-400/25 text-amber-700 p-3 rounded-2xl text-2xl">📚</div>
-                    <div>
-                        <h3 class="text-xl sm:text-2xl font-bold text-amber-950" id="titulo-plano-estudos">O que vale a pena estudar mais</h3>
-                        <p class="text-sm text-amber-800 mt-0.5" id="subtitulo-plano-estudos">Veja os temas em que você teve dúvida e como ficar craque neles:</p>
-                    </div>
-                </div>
-
-                <div id="lista-recomendacoes" class="space-y-3 mt-4"></div>
-
-                <div id="mensagem-incentivo-final" class="mt-5 bg-white/80 border border-amber-200/80 rounded-2xl p-4 text-sm sm:text-base text-slate-700 leading-relaxed"></div>
-            </div>
-
-            <!-- Revisão Detalhada Questão por Questão -->
-            <div class="space-y-4">
-                <h3 class="text-xl sm:text-2xl font-bold text-slate-800 px-1">Revisão Detalhada das Questões</h3>
-                <div id="lista-revisao" class="space-y-4"></div>
-            </div>
-
-            <!-- Botão inferior para refazer -->
-            <div class="text-center pt-4 pb-8 no-print">
-                <button onclick="iniciarSimulado()" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-8 py-4 rounded-2xl shadow-lg transition inline-flex items-center gap-2">
-                    <span>🎲 Sortear Novo Simulado</span>
-                </button>
-            </div>
-        </section>
-
-        <!-- TELA 4: MODO PROFESSOR (BANCO DE QUESTÕES E IMPORTAÇÃO) -->
-        <section id="tela-professor" class="hidden fade-in space-y-6">
-            <div class="bg-white rounded-3xl shadow-md border border-slate-200 p-6 sm:p-8">
-                <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full">Painel Pedagógico</span>
-                        <h2 class="text-2xl font-bold text-slate-800 mt-2">Banco de Questões (SAEB 5º Ano)</h2>
-                        <p class="text-sm text-slate-600">Total de <strong id="total-questoes-prof">32</strong> questões disponíveis para o sorteio aleatório. <span id="status-nuvem-prof" class="text-xs text-emerald-600 font-semibold"></span></p>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <button onclick="exportarBancoJSON()" class="bg-slate-100 hover:bg-slate-200 text-slate-700 text-sm font-semibold px-4 py-2.5 rounded-xl transition">
-                            ⬇️ Exportar Banco (JSON)
-                        </button>
-                        <button onclick="voltarInicio()" class="bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition">
-                            ← Voltar para Tela do Aluno
-                        </button>
-                    </div>
-                </div>
-
-                <!-- Formulário rápido para o professor adicionar uma questão extra -->
-                <details class="bg-blue-50/70 border border-blue-200 rounded-2xl p-4 mb-4">
-                    <summary class="font-bold text-blue-900 cursor-pointer select-none flex items-center gap-2">
-                        <span>➕ Adicionar Nova Questão Individualmente</span>
-                    </summary>
-                    <form onsubmit="adicionarQuestaoProfessor(event)" class="mt-4 space-y-3 text-sm">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div>
-                                <label class="block font-semibold text-slate-700 mb-1">Tema:</label>
-                                <select id="nova-tema" class="w-full p-2.5 rounded-xl border border-slate-300 bg-white">
-                                    <option value="Mapas e Localização">Mapas e Localização</option>
-                                    <option value="Poliedros">Poliedros</option>
-                                    <option value="Figuras 3D e Planificações">Figuras 3D e Planificações</option>
-                                    <option value="Polígonos">Polígonos</option>
-                                    <option value="Perímetro">Perímetro</option>
-                                    <option value="Área">Área</option>
-                                    <option value="Medidas de Grandeza">Medidas de Grandeza</option>
-                                    <option value="Unidades de Medida">Unidades de Medida</option>
-                                    <option value="Unidades de Tempo">Unidades de Tempo</option>
-                                    <option value="Matemática Financeira">Matemática Financeira</option>
-                                    <option value="Números Naturais">Números Naturais</option>
-                                    <option value="Números Decimais">Números Decimais</option>
-                                    <option value="Frações">Frações</option>
-                                    <option value="Proporcionalidade">Proporcionalidade</option>
-                                    <option value="Gráficos e Tabelas">Gráficos e Tabelas</option>
-                                </select>
-                            </div>
-                            <div>
-                                <label class="block font-semibold text-slate-700 mb-1">Alternativa Correta:</label>
-                                <select id="nova-correta" class="w-full p-2.5 rounded-xl border border-slate-300 bg-white">
-                                    <option value="0">Opção A</option>
-                                    <option value="1">Opção B</option>
-                                    <option value="2">Opção C</option>
-                                    <option value="3">Opção D</option>
-                                </select>
-                            </div>
-                        </div>
-                        <div>
-                            <label class="block font-semibold text-slate-700 mb-1">Enunciado da questão:</label>
-                            <textarea id="nova-enunciado" required rows="2" placeholder="Digite o problema matemático..." class="w-full p-2.5 rounded-xl border border-slate-300 bg-white"></textarea>
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
-                            <input type="text" id="nova-op0" required placeholder="Alternativa A" class="p-2.5 rounded-xl border border-slate-300 bg-white">
-                            <input type="text" id="nova-op1" required placeholder="Alternativa B" class="p-2.5 rounded-xl border border-slate-300 bg-white">
-                            <input type="text" id="nova-op2" required placeholder="Alternativa C" class="p-2.5 rounded-xl border border-slate-300 bg-white">
-                            <input type="text" id="nova-op3" required placeholder="Alternativa D" class="p-2.5 rounded-xl border border-slate-300 bg-white">
-                        </div>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                            <div>
-                                <label class="block font-semibold text-slate-700 mb-1">Explicação do acerto:</label>
-                                <input type="text" id="nova-exp-acerto" required placeholder="Ex: Muito bem! Você somou..." class="w-full p-2.5 rounded-xl border border-slate-300 bg-white">
-                            </div>
-                            <div>
-                                <label class="block font-semibold text-slate-700 mb-1">Dica em caso de erro:</label>
-                                <input type="text" id="nova-dica-erro" required placeholder="Ex: Lembre-se de alinhar as unidades..." class="w-full p-2.5 rounded-xl border border-slate-300 bg-white">
-                            </div>
-                        </div>
-                        <button type="submit" class="bg-blue-600 hover:bg-blue-700 text-white font-bold px-5 py-2.5 rounded-xl transition">
-                            Salvar Questão no Banco
-                        </button>
-                    </form>
-                </details>
-
-                <!-- Importação em Lote via JSON ou CSV -->
-                <details class="bg-indigo-50/70 border border-indigo-200 rounded-2xl p-4 mb-6">
-                    <summary class="font-bold text-indigo-900 cursor-pointer select-none flex items-center gap-2">
-                        <span>📥 Importar Várias Questões de Uma Vez (JSON ou CSV)</span>
-                    </summary>
-                    <div class="mt-4 space-y-3 text-sm">
-                        <p class="text-slate-600 text-xs leading-relaxed">
-                            Cole abaixo um texto em formato <strong>JSON</strong> ou <strong>CSV</strong> (separado por ponto e vírgula <code class="bg-white px-1.5 py-0.5 rounded border">Tema;Enunciado;OpA;OpB;OpC;OpD;IndiceCorreta(0a3);ExplicacaoAcerto;DicaErro</code>) ou carregue um arquivo:
-                        </p>
-                        <div class="flex flex-wrap items-center gap-2">
-                            <input type="file" id="arquivo-importacao" accept=".json,.csv,.txt" onchange="lerArquivoImportacao(event)" class="text-xs text-slate-600 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-indigo-600 file:text-white hover:file:bg-indigo-700 cursor-pointer">
-                            <button type="button" onclick="preencherExemploImportacao()" class="text-xs text-indigo-700 underline hover:text-indigo-900">
-                                Ver exemplo de formato
-                            </button>
-                        </div>
-                        <textarea id="texto-importacao" rows="4" placeholder='[{"tema":"Frações","enunciado":"Quanto é 1/2 + 1/2?","opcoes":["1","2","1/4","0"],"correta":0,"explicacaoAcerto":"Duas metades formam 1 inteiro!","dicaErro":"Some os numeradores e mantenha o denominador 2."}]' class="w-full p-3 rounded-xl border border-slate-300 bg-white font-mono text-xs"></textarea>
-                        <div class="flex items-center justify-between gap-3">
-                            <span id="feedback-importacao" class="text-xs font-semibold"></span>
-                            <button type="button" onclick="processarImportacaoLote()" class="bg-indigo-600 hover:bg-indigo-700 text-white font-bold px-5 py-2.5 rounded-xl transition">
-                                Importar Questões
-                            </button>
-                        </div>
-                    </div>
-                </details>
-
-                <!-- Filtro por tema no modo professor -->
-                <div class="mb-4 flex flex-wrap items-center gap-2">
-                    <label for="filtro-tema-prof" class="text-sm font-semibold text-slate-600">Filtrar por tema:</label>
-                    <select id="filtro-tema-prof" onchange="renderizarBancoProfessor()" class="text-sm border border-slate-300 rounded-xl px-3 py-2 bg-white">
-                        <option value="TODOS">Todos os temas</option>
-                    </select>
-                </div>
-
-                <div id="lista-banco-professor" class="space-y-4"></div>
-            </div>
-        </section>
-
-        <!-- TELA 5: DASHBOARD ESTATÍSTICO -->
-        <section id="tela-dashboard" class="hidden fade-in space-y-6">
-            <div class="bg-white rounded-3xl shadow-md border border-slate-200 p-6 sm:p-8">
-                <div class="flex flex-wrap items-center justify-between gap-4 mb-6 pb-4 border-b border-slate-100">
-                    <div>
-                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-3 py-1 rounded-full">Indicadores e Desempenho</span>
-                        <h2 class="text-2xl sm:text-3xl font-bold text-slate-800 mt-2">Dashboard Estatístico das Avaliações</h2>
-                        <p class="text-sm text-slate-600">Acompanhe o desempenho dos alunos, taxa de acerto por questão e temas com maior dificuldade.</p>
-                    </div>
-                    <div class="flex flex-wrap gap-2">
-                        <button onclick="exportarRelatorioCSV()" class="bg-emerald-600 hover:bg-emerald-700 text-white text-sm font-bold px-4 py-2.5 rounded-xl transition flex items-center gap-1.5 shadow-sm">
-                            <span>📊 Exportar Relatório (CSV)</span>
-                        </button>
-                        <button onclick="voltarInicio()" class="bg-slate-800 hover:bg-slate-900 text-white text-sm font-semibold px-4 py-2.5 rounded-xl transition">
-                            ← Voltar
-                        </button>
-                    </div>
-                </div>
-
-                <!-- KPIs Principais -->
-                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
-                    <div class="bg-blue-50/80 border border-blue-100 rounded-2xl p-4">
-                        <span class="text-xs font-bold uppercase tracking-wider text-blue-600">Avaliações Realizadas</span>
-                        <p id="kpi-total-avaliacoes" class="text-3xl font-display font-bold text-blue-950 mt-1">0</p>
-                        <span class="text-xs text-blue-700">Total de testes concluídos</span>
-                    </div>
-                    <div class="bg-emerald-50/80 border border-emerald-100 rounded-2xl p-4">
-                        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600">Média Geral de Acertos</span>
-                        <p id="kpi-media-geral" class="text-3xl font-display font-bold text-emerald-950 mt-1">0%</p>
-                        <span id="kpi-media-nota" class="text-xs text-emerald-700">Aproveitamento médio</span>
-                    </div>
-                    <div class="bg-rose-50/80 border border-rose-100 rounded-2xl p-4">
-                        <span class="text-xs font-bold uppercase tracking-wider text-rose-600">Questão Mais Difícil</span>
-                        <p id="kpi-mais-dificil" class="text-lg font-display font-bold text-rose-950 mt-1 truncate">-</p>
-                        <span id="kpi-mais-dificil-taxa" class="text-xs text-rose-700">Menor taxa de acerto</span>
-                    </div>
-                    <div class="bg-amber-50/80 border border-amber-100 rounded-2xl p-4">
-                        <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Questão Mais Fácil</span>
-                        <p id="kpi-mais-facil" class="text-lg font-display font-bold text-amber-950 mt-1 truncate">-</p>
-                        <span id="kpi-mais-facil-taxa" class="text-xs text-amber-800">Maior taxa de acerto</span>
-                    </div>
-                </div>
-
-                <!-- Gráficos Interativos (Chart.js) -->
-                <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
-                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
-                        <h3 class="font-bold text-slate-800 text-base mb-1">Distribuição de Notas dos Participantes</h3>
-                        <p class="text-xs text-slate-500 mb-4">Quantidade de avaliações por faixa de aproveitamento (%)</p>
-                        <div class="relative h-64">
-                            <canvas id="grafico-distribuicao"></canvas>
-                        </div>
-                    </div>
-                    <div class="bg-slate-50 border border-slate-200 rounded-2xl p-5">
-                        <h3 class="font-bold text-slate-800 text-base mb-1">Desempenho Médio por Tema</h3>
-                        <p class="text-xs text-slate-500 mb-4">Percentual de acertos em cada bloco de conteúdo</p>
-                        <div class="relative h-64">
-                            <canvas id="grafico-temas"></canvas>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Tabela de Desempenho por Questão Específica -->
-                <div class="mb-8">
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                        <div>
-                            <h3 class="font-bold text-slate-800 text-lg">Indicadores por Questão Específica</h3>
-                            <p class="text-xs text-slate-500">Ordenado das questões com menor taxa de acerto (mais difíceis) para as mais fáceis.</p>
-                        </div>
-                    </div>
-                    <div class="overflow-x-auto border border-slate-200 rounded-2xl">
-                        <table class="w-full text-left border-collapse text-sm">
-                            <thead>
-                                <tr class="bg-slate-100 text-slate-700 text-xs uppercase">
-                                    <th class="py-3 px-4 font-bold">ID</th>
-                                    <th class="py-3 px-4 font-bold">Tema</th>
-                                    <th class="py-3 px-4 font-bold">Enunciado Resumido</th>
-                                    <th class="py-3 px-4 font-bold text-center">Respostas</th>
-                                    <th class="py-3 px-4 font-bold text-center">Acertos</th>
-                                    <th class="py-3 px-4 font-bold text-center">Taxa de Acerto</th>
-                                </tr>
-                            </thead>
-                            <tbody id="tabela-questoes-estatisticas" class="divide-y divide-slate-200 bg-white">
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-
-                <!-- Histórico de Participantes -->
-                <div>
-                    <h3 class="font-bold text-slate-800 text-lg mb-3">Histórico Recente de Participantes</h3>
-                    <div class="overflow-x-auto border border-slate-200 rounded-2xl">
-                        <table class="w-full text-left border-collapse text-sm">
-                            <thead>
-                                <tr class="bg-slate-100 text-slate-700 text-xs uppercase">
-                                    <th class="py-3 px-4 font-bold">Data / Hora</th>
-                                    <th class="py-3 px-4 font-bold">Estudante</th>
-                                    <th class="py-3 px-4 font-bold text-center">Questões</th>
-                                    <th class="py-3 px-4 font-bold text-center">Acertos</th>
-                                    <th class="py-3 px-4 font-bold text-center">Nota (%)</th>
-                                    <th class="py-3 px-4 font-bold">Temas para Revisar</th>
-                                </tr>
-                            </thead>
-                            <tbody id="tabela-historico-alunos" class="divide-y divide-slate-200 bg-white">
-                            </tbody>
-                        </table>
-                    </div>
-                </div>
-            </div>
-        </section>
-
+        <div id="bank-status" class="sync-status">Carregando banco de questões...</div>
+      </div>
     </main>
 
-    <!-- Rodapé -->
-    <footer class="text-center text-xs text-slate-400 py-5 no-print">
-        Simulado SAEB • Matemática 5º Ano • Material de apoio pedagógico
+    <!-- TELA DO SIMULADO -->
+    <section id="screen-quiz" class="card hidden">
+      <div class="quiz-header">
+        <span id="quiz-topic" class="topic-tag">Tema</span>
+        <span id="quiz-counter" class="q-counter">Questão 1 de 10</span>
+      </div>
+
+      <div class="progress-track">
+        <div id="quiz-progress" class="progress-fill" style="width: 10%"></div>
+      </div>
+
+      <div id="quiz-question-text" class="question-text"></div>
+      <div id="quiz-visual" class="question-visual hidden"></div>
+      <div id="quiz-options" class="options-list"></div>
+
+      <div class="quiz-nav">
+        <button id="btn-prev" class="btn btn-outline" onclick="navegarQuestao(-1)">⬅️ Anterior</button>
+        <button id="btn-next" class="btn btn-primary" onclick="navegarQuestao(1)">Próxima ➡️</button>
+        <button id="btn-finish" class="btn btn-success hidden" onclick="finalizarSimulado()">✅ Finalizar</button>
+      </div>
+    </section>
+
+    <!-- TELA DE RESULTADO -->
+    <section id="screen-result" class="card hidden">
+      <div class="result-hero">
+        <div id="result-stars" class="stars-row">⭐⭐⭐</div>
+        <h2 id="result-greeting" style="font-size: 1.4rem; font-weight: 900;">Parabéns!</h2>
+        <div class="score-circle">
+          <span id="result-score" class="big-num">8/10</span>
+          <span id="result-percent" class="sub-num">80% de acerto</span>
+        </div>
+        <p id="result-summary-text" style="color: var(--muted); font-weight: 700; font-size: 0.94rem;"></p>
+        <div id="result-map" class="result-map"></div>
+      </div>
+
+      <div id="study-recommendations" class="study-box"></div>
+
+      <h3 style="font-size: 1.08rem; font-weight: 900; margin-bottom: 12px;">📋 Correção Comentada</h3>
+      <div id="review-list"></div>
+
+      <div style="margin-top: 20px;">
+        <button class="btn btn-primary" onclick="reiniciarParaInicio()">🔄 Fazer Novo Simulado</button>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      Simulado SAEB • Matemática 5º Ano • <strong>Versão 2.2</strong>
     </footer>
+  </div>
 
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-        import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-        import { getFirestore, collection, addDoc, onSnapshot } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+  <script>
+    /**
+     * CAMADA DE DADOS (DataService) - Arquitetura pronta para migração futura
+     * Hoje: Lê ./questoes.json (com fallback local) e salva resultados no localStorage.
+     * Futuro (Firebase / Supabase): Basta substituir os métodos loadQuestions() e saveAttempt()
+     * mantendo exatamente o mesmo formato de objeto!
+     */
+    const DataService = {
+      STORAGE_RESULTS_KEY: 'saeb_5ano_resultados_v2',
+      STORAGE_BANK_CACHE_KEY: 'saeb_5ano_questoes_cache_v2',
 
-        // =========================================================================
-        // DICAS DE ESTUDO POR TEMA (Para o Relatório Pedagógico Final)
-        // =========================================================================
-        const DICAS_ESTUDO_TEMA = {
-            "Mapas e Localização": "Pratique encontrar objetos em tabelas usando letras e números (como no jogo Batalha Naval) e observe sempre para qual lado o personagem está olhando antes de virar à direita ou à esquerda.",
-            "Poliedros": "Pegue caixas de remédio, dados e pirâmides de papel para contar: Faces (os lados planos), Arestas (as linhas de dobra) e Vértices (as pontinhas).",
-            "Figuras 3D e Planificações": "Imagine desmontar uma caixa de papelão deixando-a aberta na mesa. Observe o formato da base (círculo, quadrado ou triângulo) para descobrir qual sólido ela forma.",
-            "Polígonos": "Observe a quantidade de lados das figuras planas e procure 'cantos retos' (como o canto de um caderno) e lados que seguem na mesma direção sem se cruzar.",
-            "Perímetro": "Lembre-se: perímetro é a volta completa por fora da figura! Basta somar a medida de todos os lados do contorno.",
-            "Área": "Área é o espaço de dentro! Em malhas quadriculadas, conte cada quadradinho inteiro e junte dois meios-quadradinhos para formar 1 inteiro.",
-            "Medidas de Grandeza": "Observe objetos do dia a dia: líquidos como água e leite são medidos em litros (L) ou mililitros (mL); coisas pesadas em quilogramas (kg).",
-            "Unidades de Medida": "Guarde as transformações principais: 1 metro = 100 centímetros; 1 quilograma = 1.000 gramas; 1 litro = 1.000 mililitros.",
-            "Unidades de Tempo": "Lembre-se de que 1 hora tem 60 minutos, 1 dia tem 24 horas e 1 semana tem 7 dias.",
-            "Matemática Financeira": "Treine somar valores com vírgula (reais e centavos) e calcular o troco fazendo a subtração do valor pago pelo preço da compra.",
-            "Números Naturais": "Organize sempre unidade embaixo de unidade, dezena embaixo de dezena e centena embaixo de centena antes de somar ou subtrair.",
-            "Números Decimais": "Na hora de somar ou subtrair números com vírgula, o segredo é colocar vírgula exatamente embaixo de vírgula.",
-            "Frações": "O número de baixo (denominador) mostra em quantas partes iguais o todo foi dividido; o número de cima (numerador) mostra quantas partes foram pintadas ou usadas.",
-            "Proporcionalidade": "Se uma receita ou compra dobra de quantidade, todos os ingredientes ou valores também dobram (multiplicamos pelo mesmo número).",
-            "Gráficos e Tabelas": "Leia primeiro o título do gráfico e observe até qual número cada coluna sobe no eixo vertical antes de comparar os valores."
+      async loadQuestions() {
+        // 1. Tenta carregar o arquivo externo questoes.json na mesma pasta do repositório
+        try {
+          const resp = await fetch('./questoes.json?v=' + Date.now());
+          if (resp.ok) {
+            const data = await resp.json();
+            const lista = Array.isArray(data) ? data : (data.questoes || []);
+            if (lista.length > 0) {
+              localStorage.setItem(this.STORAGE_BANK_CACHE_KEY, JSON.stringify(lista));
+              return { questoes: lista, fonte: 'questoes.json' };
+            }
+          }
+        } catch (e) {
+          // Segue para cache ou fallback
+        }
+
+        // 2. Tenta cache local (caso o professor tenha atualizado no mesmo navegador)
+        try {
+          const cached = JSON.parse(localStorage.getItem(this.STORAGE_BANK_CACHE_KEY) || 'null');
+          if (Array.isArray(cached) && cached.length > 0) {
+            return { questoes: cached, fonte: 'cache local' };
+          }
+        } catch (e) {}
+
+        // 3. Fallback embutido mínimo caso seja aberto offline via file://
+        return { questoes: FALLBACK_QUESTOES, fonte: 'banco interno' };
+      },
+
+      async saveAttempt(attemptRecord) {
+        // Ponto único de gravação (futuramente: Firebase Firestore / Supabase insert)
+        try {
+          const atuais = JSON.parse(localStorage.getItem(this.STORAGE_RESULTS_KEY) || '[]');
+          atuais.unshift(attemptRecord);
+          localStorage.setItem(this.STORAGE_RESULTS_KEY, JSON.stringify(atuais.slice(0, 500)));
+        } catch (e) {
+          console.warn('Não foi possível salvar localmente:', e);
+        }
+      }
+    };
+
+    const FALLBACK_QUESTOES = [
+      {
+        id: 'Q01',
+        tema: 'Mapas e Localização',
+        enunciado: 'A figura mostra um teatro onde as cadeiras da plateia são numeradas de 1 a 25 (5 fileiras com 5 cadeiras cada). Mara recebeu um ingresso dizendo que sua cadeira fica bem no centro da plateia. Qual é o número da cadeira de Mara?',
+        svg: '<svg viewBox="0 0 260 175" width="250" height="170"><rect x="25" y="8" width="210" height="22" rx="4" fill="#e2e8f0" stroke="#94a3b8"/><text x="130" y="23" font-size="11" font-weight="bold" text-anchor="middle" fill="#334155">PALCO</text><g font-size="11" font-weight="bold" text-anchor="middle" fill="#1e3a8a"><rect x="35" y="38" width="34" height="22" rx="3" fill="#dbeafe" stroke="#60a5fa"/><text x="52" y="53">1</text><rect x="74" y="38" width="34" height="22" rx="3" fill="#dbeafe" stroke="#60a5fa"/><text x="91" y="53">2</text><rect x="113" y="38" width="34" height="22" rx="3" fill="#dbeafe" stroke="#60a5fa"/><text x="130" y="53">3</text><rect x="152" y="38" width="34" height="22" rx="3" fill="#dbeafe" stroke="#60a5fa"/><text x="169" y="53">4</text><rect x="191" y="38" width="34" height="22" rx="3" fill="#dbeafe" stroke="#60a5fa"/><text x="208" y="53">5</text><rect x="35" y="64" width="34" height="22" rx="3" fill="#dbeafe" stroke="#60a5fa"/><text x="52" y="79">6</text><rect x="74" y="64" width="34" height="22" rx="3" fill="#dbeafe" stroke="#60a5fa"/><text x="91" y="79">7</text><rect x="113" y="64" width="34" height="22" rx="3" fill="#dbeafe" stroke="#60a5fa"/><text x="130" y="79">8</text><rect x="152" y="64" width="34" height="22" rx="3" fill="#dbeafe" stroke="#60a5fa"/><text x="169" y="79">9</text><rect x="191" y="64" width="34" height="22" rx="3" fill="#dbeafe" stroke="#60a5fa"/><text x="208" y="79">10</text><rect x="35" y="90" width="34" height="22" rx="3" fill="#dbeafe" stroke="#60a5fa"/><text x="52" y="105">11</text><rect x="74" y="90" width="34" height="22" rx="3" fill="#dbeafe" stroke="#60a5fa"/><text x="91" y="105">12</text><rect x="113" y="90" width="34" height="22" rx="3" fill="#fef08a" stroke="#eab308" stroke-width="1.5"/><text x="130" y="105">?</text><rect x="152" y="90" width="34" height="22" rx="3" fill="#dbeafe" stroke="#60a5fa"/><text x="169" y="105">14</text><rect x="191" y="90" width="34" height="22" rx="3" fill="#dbeafe" stroke="#60a5fa"/><text x="208" y="105">15</text><rect x="35" y="116" width="34" height="22" rx="3" fill="#dbeafe" stroke="#60a5fa"/><text x="52" y="131">16</text><rect x="74" y="116" width="34" height="22" rx="3" fill="#dbeafe" stroke="#60a5fa"/><text x="91" y="131">17</text><rect x="113" y="116" width="34" height="22" rx="3" fill="#dbeafe" stroke="#60a5fa"/><text x="130" y="131">18</text><rect x="152" y="116" width="34" height="22" rx="3" fill="#dbeafe" stroke="#60a5fa"/><text x="169" y="131">19</text><rect x="191" y="116" width="34" height="22" rx="3" fill="#dbeafe" stroke="#60a5fa"/><text x="208" y="131">20</text><rect x="35" y="142" width="34" height="22" rx="3" fill="#dbeafe" stroke="#60a5fa"/><text x="52" y="157">21</text><rect x="74" y="142" width="34" height="22" rx="3" fill="#dbeafe" stroke="#60a5fa"/><text x="91" y="157">22</text><rect x="113" y="142" width="34" height="22" rx="3" fill="#dbeafe" stroke="#60a5fa"/><text x="130" y="157">23</text><rect x="152" y="142" width="34" height="22" rx="3" fill="#dbeafe" stroke="#60a5fa"/><text x="169" y="157">24</text><rect x="191" y="142" width="34" height="22" rx="3" fill="#dbeafe" stroke="#60a5fa"/><text x="208" y="157">25</text></g></svg>',
+        alternativas: ['12', '13', '22', '23'],
+        correta: 1,
+        explicacaoAcerto: 'Como há 5 fileiras, a fileira central é a 3ª (11, 12, 13, 14, 15), e a cadeira do meio dessa fileira é a de número 13.',
+        dicaErro: 'Conte até a 3ª fileira (que fica bem no meio entre a 1ª e a 5ª) e encontre a cadeira do meio entre 11 e 15.',
+        dicaEstudo: 'Pratique localizar posições centrais e coordenadas em tabelas de linhas e colunas.'
+      }
+    ];
+
+    let bancoQuestoes = [];
+    let simuladoAtual = [];
+    let respostasAluno = [];
+    let indiceAtual = 0;
+    let nomeAluno = 'Estudante';
+
+    async function inicializarApp() {
+      const { questoes, fonte } = await DataService.loadQuestions();
+      bancoQuestoes = questoes;
+      const statusEl = document.getElementById('bank-status');
+      statusEl.textContent = `Banco pronto: ${bancoQuestoes.length} questões disponíveis (${fonte}).`;
+    }
+
+    function sincronizarSlider(val) {
+      const n = Math.max(5, Math.min(15, parseInt(val, 10) || 10));
+      document.getElementById('question-count').value = n;
+      document.getElementById('qty-number').textContent = n;
+      document.querySelectorAll('.preset-pill').forEach(btn => {
+        btn.classList.toggle('active', parseInt(btn.dataset.val, 10) === n);
+      });
+    }
+
+    function alterarQuantidade(delta) {
+      const atual = parseInt(document.getElementById('question-count').value, 10) || 10;
+      sincronizarSlider(atual + delta);
+    }
+
+    function embaralhar(array) {
+      const copia = [...array];
+      for (let i = copia.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [copia[i], copia[j]] = [copia[j], copia[i]];
+      }
+      return copia;
+    }
+
+    function sortearQuestoesVariadas(qtd) {
+      const porTema = {};
+      bancoQuestoes.forEach(q => {
+        if (!porTema[q.tema]) porTema[q.tema] = [];
+        porTema[q.tema].push(q);
+      });
+
+      const temas = embaralhar(Object.keys(porTema));
+      temas.forEach(t => { porTema[t] = embaralhar(porTema[t]); });
+
+      const selecionadas = [];
+      let rodada = 0;
+      while (selecionadas.length < qtd && selecionadas.length < bancoQuestoes.length) {
+        let adicionou = false;
+        for (const t of temas) {
+          if (porTema[t][rodada] && selecionadas.length < qtd) {
+            selecionadas.push(porTema[t][rodada]);
+            adicionou = true;
+          }
+        }
+        if (!adicionou) break;
+        rodada++;
+      }
+
+      return embaralhar(selecionadas).map(q => {
+        const indices = q.alternativas.map((_, idx) => idx);
+        const embaralhados = embaralhar(indices);
+        return {
+          ...q,
+          alternativasExibidas: embaralhados.map(i => q.alternativas[i]),
+          indiceCorretoExibido: embaralhados.indexOf(q.correta)
         };
+      });
+    }
 
-        // =========================================================================
-        // BANCO DE QUESTÕES (28 Questões baseadas na Lista 2 SAEB - 5º Ano)
-        // =========================================================================
-        const BANCO_QUESTOES = [
-            // 1. MAPAS E LOCALIZAÇÃO
-            {
-                id: 1,
-                tema: "Mapas e Localização",
-                enunciado: "Observe o mapa da sala de aula abaixo. Cada carteira é identificada por uma letra (coluna) e um número (linha). Em qual posição está a carteira de Lucas (marcada com a estrela)?",
-                svg: `<svg width="310" height="215" viewBox="0 0 310 215" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="45" y="10" width="240" height="24" rx="6" fill="#1e3a8a"/>
-                    <text x="165" y="26" fill="white" font-size="12" font-weight="bold" text-anchor="middle">LOUSA / QUADRO</text>
-                    <!-- Cabeçalhos Colunas -->
-                    <text x="80" y="54" fill="#334155" font-size="13" font-weight="bold" text-anchor="middle">A</text>
-                    <text x="140" y="54" fill="#334155" font-size="13" font-weight="bold" text-anchor="middle">B</text>
-                    <text x="200" y="54" fill="#334155" font-size="13" font-weight="bold" text-anchor="middle">C</text>
-                    <text x="260" y="54" fill="#334155" font-size="13" font-weight="bold" text-anchor="middle">D</text>
-                    <!-- Linhas -->
-                    <text x="28" y="88" fill="#334155" font-size="13" font-weight="bold" text-anchor="middle">1</text>
-                    <text x="28" y="138" fill="#334155" font-size="13" font-weight="bold" text-anchor="middle">2</text>
-                    <text x="28" y="188" fill="#334155" font-size="13" font-weight="bold" text-anchor="middle">3</text>
-                    <!-- Carteiras -->
-                    <g fill="#e2e8f0" stroke="#94a3b8" stroke-width="1.5">
-                        <rect x="58" y="66" width="44" height="34" rx="6"/><rect x="118" y="66" width="44" height="34" rx="6"/><rect x="178" y="66" width="44" height="34" rx="6"/><rect x="238" y="66" width="44" height="34" rx="6"/>
-                        <rect x="58" y="116" width="44" height="34" rx="6"/><rect x="118" y="116" width="44" height="34" rx="6"/><rect x="238" y="116" width="44" height="34" rx="6"/>
-                        <rect x="58" y="166" width="44" height="34" rx="6"/><rect x="118" y="166" width="44" height="34" rx="6"/><rect x="178" y="166" width="44" height="34" rx="6"/><rect x="238" y="166" width="44" height="34" rx="6"/>
-                    </g>
-                    <!-- Carteira Lucas C2 -->
-                    <rect x="178" y="116" width="44" height="34" rx="6" fill="#fef08a" stroke="#eab308" stroke-width="2"/>
-                    <text x="200" y="138" font-size="16" text-anchor="middle">⭐</text>
-                </svg>`,
-                opcoes: ["Coluna B, Linha 2 (B2)", "Coluna C, Linha 2 (C2)", "Coluna C, Linha 3 (C3)", "Coluna B, Linha 3 (B3)"],
-                correta: 1,
-                explicacaoAcerto: "Isso mesmo! Seguindo a coluna C de cima para baixo e cruzando com a linha 2 da esquerda para a direita, encontramos a carteira C2.",
-                dicaErro: "Para achar a coordenada, suba o dedo da estrela até a letra no topo (Coluna C) e depois leve o dedo para a esquerda até o número da fila (Linha 2)."
-            },
-            {
-                id: 2,
-                tema: "Mapas e Localização",
-                enunciado: "Mariana está na Casa (ponto azul) e quer chegar até a Escola (bandeira verde) caminhando pelas linhas da malha. Cada quadradinho vale 1 quarteirão. Qual trajeto a leva corretamente até a Escola?",
-                svg: `<svg width="280" height="200" viewBox="0 0 280 200" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <pattern id="gridMap" width="40" height="40" patternUnits="userSpaceOnUse">
-                            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#cbd5e1" stroke-width="1.5"/>
-                        </pattern>
-                    </defs>
-                    <rect x="20" y="20" width="240" height="160" fill="url(#gridMap)" stroke="#94a3b8" stroke-width="1.5"/>
-                    <!-- Casa em (60, 140) -->
-                    <circle cx="60" cy="140" r="10" fill="#2563eb"/>
-                    <text x="60" y="165" font-size="11" font-weight="bold" fill="#1e3a8a" text-anchor="middle">Casa</text>
-                    <!-- Escola em (220, 60) -->
-                    <circle cx="220" cy="60" r="10" fill="#16a34a"/>
-                    <text x="220" y="42" font-size="11" font-weight="bold" fill="#14532d" text-anchor="middle">Escola</text>
-                    <!-- Setas de orientação -->
-                    <text x="245" y="172" font-size="10" fill="#64748b" text-anchor="end">→ Direita | ↑ Cima</text>
-                </svg>`,
-                opcoes: [
-                    "4 quarteirões para a direita e 2 quarteirões para cima",
-                    "2 quarteirões para a direita e 4 quarteirões para cima",
-                    "3 quarteirões para a direita e 3 quarteirões para cima",
-                    "4 quarteirões para a esquerda e 2 quarteirões para baixo"
-                ],
-                correta: 0,
-                explicacaoAcerto: "Perfeito! Da Casa até a coluna da Escola são 4 espaços para a direita, e depois 2 espaços para cima.",
-                dicaErro: "Conte os trechos entre os cruzamentos: da Casa para a direita há 4 pedaços de rua (4 quarteirões) e, subindo até a Escola, há 2 pedaços (2 quarteirões)."
-            },
-            {
-                id: 3,
-                tema: "Mapas e Localização",
-                enunciado: "Pedro está caminhando pela Rua das Flores no sentido indicado pela seta e vai virar à sua DIREITA na próxima esquina. Em qual rua ele vai entrar?",
-                svg: `<svg width="300" height="190" viewBox="0 0 300 190" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Ruas -->
-                    <rect x="20" y="75" width="260" height="40" fill="#e2e8f0"/>
-                    <rect x="130" y="15" width="40" height="160" fill="#e2e8f0"/>
-                    <line x1="20" y1="95" x2="280" y2="95" stroke="#94a3b8" stroke-dasharray="6,4" stroke-width="1.5"/>
-                    <line x1="150" y1="15" x2="150" y2="175" stroke="#94a3b8" stroke-dasharray="6,4" stroke-width="1.5"/>
-                    <!-- Nomes -->
-                    <text x="72" y="70" font-size="11" font-weight="bold" fill="#334155" text-anchor="middle">Rua das Flores</text>
-                    <text x="215" y="42" font-size="11" font-weight="bold" fill="#1e40af" text-anchor="middle">Rua do Sol (Norte)</text>
-                    <text x="215" y="155" font-size="11" font-weight="bold" fill="#0f766e" text-anchor="middle">Rua da Lua (Sul)</text>
-                    <!-- Seta Pedro -->
-                    <path d="M 45 95 L 105 95" stroke="#dc2626" stroke-width="4" stroke-linecap="round"/>
-                    <polygon points="115,95 102,88 102,102" fill="#dc2626"/>
-                    <text x="75" y="128" font-size="11" font-weight="bold" fill="#dc2626" text-anchor="middle">Pedro →</text>
-                </svg>`,
-                opcoes: ["Rua do Sol", "Rua da Lua", "Continuará na Rua das Flores", "Voltará para trás"],
-                correta: 1,
-                explicacaoAcerto: "Excelente! Como Pedro está olhando para a direita da tela, o braço direito dele aponta para baixo, na direção da Rua da Lua.",
-                dicaErro: "Dica importante: coloque-se no lugar da seta! Se você estiver andando da esquerda para a direita da folha, sua mão direita fica para baixo (Rua da Lua)."
-            },
+    function iniciarSimulado() {
+      const inputNome = document.getElementById('student-name').value.trim();
+      nomeAluno = inputNome || 'Estudante';
+      const qtd = parseInt(document.getElementById('question-count').value, 10) || 10;
 
-            // 2. POLIEDROS
-            {
-                id: 4,
-                tema: "Poliedros",
-                enunciado: "Observe o cubo desenhado abaixo. Quantos VÉRTICES (pontas) e quantas FACES (lados planos) um cubo possui?",
-                svg: `<svg width="200" height="170" viewBox="0 0 200 170" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Face traseira -->
-                    <polygon points="75,30 155,30 155,110 75,110" fill="#dbeafe" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="4,3"/>
-                    <!-- Face frontal -->
-                    <polygon points="45,60 125,60 125,140 45,140" fill="#93c5fd" fill-opacity="0.6" stroke="#1d4ed8" stroke-width="2.5"/>
-                    <!-- Conexões -->
-                    <line x1="45" y1="60" x2="75" y2="30" stroke="#1d4ed8" stroke-width="2.5"/>
-                    <line x1="125" y1="60" x2="155" y2="30" stroke="#1d4ed8" stroke-width="2.5"/>
-                    <line x1="125" y1="140" x2="155" y2="110" stroke="#1d4ed8" stroke-width="2.5"/>
-                    <line x1="45" y1="140" x2="75" y2="110" stroke="#60a5fa" stroke-width="1.5" stroke-dasharray="4,3"/>
-                    <!-- Vértices -->
-                    <circle cx="45" cy="60" r="4" fill="#dc2626"/><circle cx="125" cy="60" r="4" fill="#dc2626"/>
-                    <circle cx="125" cy="140" r="4" fill="#dc2626"/><circle cx="45" cy="140" r="4" fill="#dc2626"/>
-                    <circle cx="75" cy="30" r="4" fill="#dc2626"/><circle cx="155" cy="30" r="4" fill="#dc2626"/>
-                    <circle cx="155" cy="110" r="4" fill="#dc2626"/><circle cx="75" cy="110" r="4" fill="#dc2626"/>
-                </svg>`,
-                opcoes: [
-                    "8 vértices e 6 faces",
-                    "6 vértices e 8 faces",
-                    "12 vértices e 6 faces",
-                    "8 vértices e 12 faces"
-                ],
-                correta: 0,
-                explicacaoAcerto: "Muito bem! Um dado (cubo) tem 6 faces numeradas de 1 a 6 e 8 pontinhas (4 em cima e 4 embaixo).",
-                dicaErro: "Pense em um dado de jogo: ele tem 6 lados (faces) e 8 cantos pontudos (4 no topo e 4 na base). As 12 linhas são as arestas."
-            },
-            {
-                id: 5,
-                tema: "Poliedros",
-                enunciado: "Na aula de Geometria, a professora mostrou quatro sólidos geométricos. Qual deles NÃO é um poliedro (ou seja, é um corpo redondo)?",
-                svg: `<svg width="320" height="120" viewBox="0 0 320 120" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Cubo -->
-                    <rect x="20" y="35" width="45" height="45" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>
-                    <polygon points="20,35 35,20 80,20 65,35" fill="#93c5fd" stroke="#1d4ed8" stroke-width="2"/>
-                    <polygon points="65,35 80,20 80,65 65,80" fill="#60a5fa" stroke="#1d4ed8" stroke-width="2"/>
-                    <text x="50" y="102" font-size="11" font-weight="bold" text-anchor="middle" fill="#334155">Cubo</text>
-                    <!-- Pirâmide -->
-                    <polygon points="130,22 100,80 145,80" fill="#fde68a" stroke="#b45309" stroke-width="2"/>
-                    <polygon points="130,22 145,80 162,68" fill="#fcd34d" stroke="#b45309" stroke-width="2"/>
-                    <text x="132" y="102" font-size="11" font-weight="bold" text-anchor="middle" fill="#334155">Pirâmide</text>
-                    <!-- Cilindro -->
-                    <ellipse cx="210" cy="30" rx="22" ry="8" fill="#fbcfe8" stroke="#be185d" stroke-width="2"/>
-                    <path d="M188,30 L188,75 A22,8 0 0,0 232,75 L232,30" fill="#f9a8d4" stroke="#be185d" stroke-width="2"/>
-                    <text x="210" y="102" font-size="11" font-weight="bold" text-anchor="middle" fill="#334155">Cilindro</text>
-                    <!-- Prisma -->
-                    <polygon points="275,25 255,45 295,45" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/>
-                    <rect x="255" y="45" width="40" height="35" fill="#86efac" stroke="#15803d" stroke-width="2"/>
-                    <text x="275" y="102" font-size="11" font-weight="bold" text-anchor="middle" fill="#334155">Prisma</text>
-                </svg>`,
-                opcoes: ["Cubo", "Pirâmide", "Cilindro", "Prisma"],
-                correta: 2,
-                explicacaoAcerto: "Acertou! O cilindro tem superfície arredondada e rola se for deitado, por isso é um corpo redondo e não um poliedro.",
-                dicaErro: "Poliedros têm apenas superfícies planas (como caixas e pirâmides). O cilindro tem partes curvas que rolam, por isso é chamado de corpo redondo."
-            },
+      simuladoAtual = sortearQuestoesVariadas(qtd);
+      respostasAluno = new Array(simuladoAtual.length).fill(null);
+      indiceAtual = 0;
 
-            // 3. FIGURAS 3D E PLANIFICAÇÕES
-            {
-                id: 6,
-                tema: "Figuras 3D e Planificações",
-                enunciado: "Se desmontarmos uma pirâmide de base quadrada (como a das pirâmides do Egito), qual planificação (molde) vamos obter?",
-                svg: `<svg width="320" height="135" viewBox="0 0 320 135" xmlns="http://www.w3.org/2000/svg">
-                    <!-- A: Pirâmide base quadrada -->
-                    <g transform="translate(15,15)">
-                        <rect x="28" y="28" width="28" height="28" fill="#93c5fd" stroke="#1d4ed8" stroke-width="1.5"/>
-                        <polygon points="28,28 56,28 42,4" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
-                        <polygon points="28,56 56,56 42,80" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
-                        <polygon points="28,28 28,56 4,42" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
-                        <polygon points="56,28 56,56 80,42" fill="#dbeafe" stroke="#1d4ed8" stroke-width="1.5"/>
-                        <text x="42" y="105" font-size="11" font-weight="bold" text-anchor="middle">Molde 1</text>
-                    </g>
-                    <!-- B: Cubo -->
-                    <g transform="translate(115,15)">
-                        <rect x="28" y="10" width="22" height="22" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
-                        <rect x="6" y="32" width="22" height="22" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
-                        <rect x="28" y="32" width="22" height="22" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
-                        <rect x="50" y="32" width="22" height="22" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
-                        <rect x="28" y="54" width="22" height="22" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
-                        <rect x="28" y="76" width="22" height="22" fill="#fde68a" stroke="#b45309" stroke-width="1.5"/>
-                        <text x="39" y="105" font-size="11" font-weight="bold" text-anchor="middle">Molde 2</text>
-                    </g>
-                    <!-- C: Cilindro -->
-                    <g transform="translate(215,15)">
-                        <rect x="15" y="26" width="55" height="32" fill="#fbcfe8" stroke="#be185d" stroke-width="1.5"/>
-                        <circle cx="42" cy="14" r="12" fill="#f9a8d4" stroke="#be185d" stroke-width="1.5"/>
-                        <circle cx="42" cy="70" r="12" fill="#f9a8d4" stroke="#be185d" stroke-width="1.5"/>
-                        <text x="42" y="105" font-size="11" font-weight="bold" text-anchor="middle">Molde 3</text>
-                    </g>
-                </svg>`,
-                opcoes: [
-                    "Molde 1 (1 quadrado no centro e 4 triângulos)",
-                    "Molde 2 (6 quadrados)",
-                    "Molde 3 (1 retângulo e 2 círculos)",
-                    "Nenhum dos moldes acima"
-                ],
-                correta: 0,
-                explicacaoAcerto: "Parabéns! Uma pirâmide de base quadrada tem 1 quadrado embaixo e 4 paredes triangulares que se encontram no topo.",
-                dicaErro: "Observe o nome da figura: pirâmide de BASE QUADRADA. Então o molde precisa ter 1 quadrado no meio e 4 triângulos nos lados (Molde 1)."
-            },
-            {
-                id: 7,
-                tema: "Figuras 3D e Planificações",
-                enunciado: "Uma lata de leite em pó tem o formato de um cilindro. Qual conjunto de peças planas forma a planificação de um cilindro?",
-                svg: null,
-                opcoes: [
-                    "Dois círculos e um retângulo",
-                    "Dois quadrados e quatro retângulos",
-                    "Um círculo e um triângulo",
-                    "Quatro triângulos e um quadrado"
-                ],
-                correta: 0,
-                explicacaoAcerto: "Isso mesmo! A tampa e o fundo são dois círculos, e o rótulo em volta, quando aberto, vira um retângulo.",
-                dicaErro: "Pense no rótulo de uma lata de refrigerante ou leite: quando você tira o rótulo e estica na mesa, ele é um retângulo, e as tampas são dois círculos."
-            },
+      document.getElementById('screen-home').classList.add('hidden');
+      document.getElementById('screen-result').classList.add('hidden');
+      document.getElementById('screen-quiz').classList.remove('hidden');
 
-            // 4. POLÍGONOS
-            {
-                id: 8,
-                tema: "Polígonos",
-                enunciado: "Observe os quadriláteros desenhados na malha abaixo. Qual deles possui TODOS os 4 lados com a mesma medida, mas NÃO tem ângulos retos (cantos quadrados)?",
-                svg: `<svg width="310" height="125" viewBox="0 0 310 125" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Quadrado -->
-                    <rect x="20" y="25" width="50" height="50" fill="#bfdbfe" stroke="#1d4ed8" stroke-width="2"/>
-                    <text x="45" y="102" font-size="11" font-weight="bold" text-anchor="middle">Quadrado</text>
-                    <!-- Retângulo -->
-                    <rect x="92" y="32" width="65" height="36" fill="#bbf7d0" stroke="#15803d" stroke-width="2"/>
-                    <text x="124" y="102" font-size="11" font-weight="bold" text-anchor="middle">Retângulo</text>
-                    <!-- Losango -->
-                    <polygon points="200,20 225,50 200,80 175,50" fill="#fef08a" stroke="#ca8a04" stroke-width="2"/>
-                    <text x="200" y="102" font-size="11" font-weight="bold" text-anchor="middle">Losango</text>
-                    <!-- Trapézio -->
-                    <polygon points="255,30 285,30 300,75 240,75" fill="#fbcfe8" stroke="#be185d" stroke-width="2"/>
-                    <text x="270" y="102" font-size="11" font-weight="bold" text-anchor="middle">Trapézio</text>
-                </svg>`,
-                opcoes: ["Quadrado", "Retângulo", "Losango", "Trapézio"],
-                correta: 2,
-                explicacaoAcerto: "Excelente! O losango (como a figura amarela da bandeira do Brasil) tem os 4 lados iguais, mas seus cantos são mais fechados ou abertos que 90°.",
-                dicaErro: "O quadrado e o retângulo têm cantos retos (90°). O trapézio tem lados de tamanhos diferentes. Já o losango tem os 4 lados iguais e inclinados!"
-            },
-            {
-                id: 9,
-                tema: "Polígonos",
-                enunciado: "Um triângulo foi ampliado na malha quadriculada dobrando a medida de todos os seus lados. O que acontece com os ÂNGULOS internos desse triângulo após a ampliação?",
-                svg: null,
-                opcoes: [
-                    "Os ângulos permanecem exatamente iguais",
-                    "Os ângulos também dobram de tamanho",
-                    "Os ângulos diminuem pela metade",
-                    "O triângulo vira um quadrado"
-                ],
-                correta: 0,
-                explicacaoAcerto: "Muito bem! Quando ampliamos ou reduzimos uma figura proporcionalmente, os lados mudam de tamanho, mas os ângulos (a abertura dos cantos) não mudam!",
-                dicaErro: "Imagine dar zoom na foto de um triângulo no celular: a figura fica maior, mas o formato dos cantos (ângulos) continua exatamente o mesmo!"
-            },
+      renderizarQuestaoAtual();
+    }
 
-            // 5. PERÍMETRO
-            {
-                id: 10,
-                tema: "Perímetro",
-                enunciado: "Na malha quadriculada abaixo, o lado de cada quadradinho mede 1 cm. Qual é o PERÍMETRO da figura cinza?",
-                svg: `<svg width="240" height="160" viewBox="0 0 240 160" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <pattern id="gridPerim" width="25" height="25" patternUnits="userSpaceOnUse">
-                            <path d="M 25 0 L 0 0 0 25" fill="none" stroke="#cbd5e1" stroke-width="1"/>
-                        </pattern>
-                    </defs>
-                    <rect x="20" y="15" width="200" height="125" fill="url(#gridPerim)" stroke="#94a3b8"/>
-                    <!-- Retângulo 5x3 quadradinhos -->
-                    <rect x="45" y="40" width="125" height="75" fill="#94a3b8" fill-opacity="0.45" stroke="#1e293b" stroke-width="3"/>
-                    <text x="107" y="33" font-size="11" font-weight="bold" fill="#1e3a8a" text-anchor="middle">5 cm</text>
-                    <text x="186" y="82" font-size="11" font-weight="bold" fill="#1e3a8a" text-anchor="middle">3 cm</text>
-                </svg>`,
-                opcoes: ["8 cm", "15 cm", "16 cm", "30 cm"],
-                correta: 2,
-                explicacaoAcerto: "Perfeito! Você somou os 4 lados do contorno: 5 + 3 + 5 + 3 = 16 cm.",
-                dicaErro: "Cuidado para não somar apenas dois lados (5 + 3 = 8)! O perímetro é a volta completa: 5 cm em cima + 3 cm na direita + 5 cm embaixo + 3 cm na esquerda = 16 cm."
-            },
-            {
-                id: 11,
-                tema: "Perímetro",
-                enunciado: "Um jardim quadrado tem lados medindo 4 metros. Se o jardineiro construir outro jardim quadrado com o DOBRO da medida do lado (8 metros), o que acontecerá com o perímetro?",
-                svg: null,
-                opcoes: [
-                    "O perímetro também vai dobrar (passará de 16 m para 32 m)",
-                    "O perímetro continuará sendo 16 m",
-                    "O perímetro aumentará apenas 4 m",
-                    "O perímetro ficará 4 vezes maior"
-                ],
-                correta: 0,
-                explicacaoAcerto: "Isso mesmo! Antes o perímetro era 4 × 4 = 16 m. Dobrando o lado para 8 m, o novo perímetro é 4 × 8 = 32 m (o dobro!).",
-                dicaErro: "Calcule os dois contornos: no primeiro quadrado, 4 + 4 + 4 + 4 = 16 m. No segundo, 8 + 8 + 8 + 8 = 32 m. De 16 para 32, o perímetro dobrou!"
-            },
+    function renderizarQuestaoAtual() {
+      const q = simuladoAtual[indiceAtual];
+      const total = simuladoAtual.length;
 
-            // 6. ÁREA
-            {
-                id: 12,
-                tema: "Área",
-                enunciado: "Considerando que cada quadradinho inteiro da malha vale 1 unidade de área, qual é a ÁREA total da figura azul (que possui 4 quadradinhos inteiros e 2 metades)?",
-                svg: `<svg width="220" height="150" viewBox="0 0 220 150" xmlns="http://www.w3.org/2000/svg">
-                    <defs>
-                        <pattern id="gridArea" width="30" height="30" patternUnits="userSpaceOnUse">
-                            <path d="M 30 0 L 0 0 0 30" fill="none" stroke="#cbd5e1" stroke-width="1"/>
-                        </pattern>
-                    </defs>
-                    <rect x="20" y="15" width="180" height="120" fill="url(#gridArea)" stroke="#94a3b8"/>
-                    <!-- Trapézio feito de 2x2 inteiros + 2 triângulos metade -->
-                    <polygon points="80,45 140,45 170,105 50,105" fill="#3b82f6" fill-opacity="0.55" stroke="#1d4ed8" stroke-width="2.5"/>
-                </svg>`,
-                opcoes: ["4 unidades", "5 unidades", "6 unidades", "8 unidades"],
-                correta: 1,
-                explicacaoAcerto: "Mandou bem! Os 4 quadradinhos inteiros mais as 2 metades (que juntas formam 1 inteiro) dão 4 + 1 = 5 unidades de área.",
-                dicaErro: "Junte as duas pontas triangulares (metade + metade = 1 quadradinho inteiro) e some com os 4 quadradinhos inteiros do meio: 1 + 4 = 5."
-            },
-            {
-                id: 13,
-                tema: "Área",
-                enunciado: "Uma placa retangular tem 3 metros de largura por 4 metros de comprimento (área de 12 m²). Se dobrarmos a largura E dobrarmos o comprimento (6 m por 8 m), qual será a nova área?",
-                svg: null,
-                opcoes: [
-                    "24 m² (o dobro)",
-                    "48 m² (quatro vezes maior)",
-                    "14 m²",
-                    "36 m²"
-                ],
-                correta: 1,
-                explicacaoAcerto: "Excelente raciocínio! 6 × 8 = 48 m². Quando dobramos os dois lados de um retângulo, a área fica 4 vezes maior!",
-                dicaErro: "Multiplique as novas medidas: largura 6 m × comprimento 8 m = 48 m². Note que 48 é 4 vezes maior que 12!"
-            },
+      document.getElementById('quiz-topic').textContent = q.tema;
+      document.getElementById('quiz-counter').textContent = `Questão ${indiceAtual + 1} de ${total}`;
+      document.getElementById('quiz-progress').style.width = `${((indiceAtual + 1) / total) * 100}%`;
+      document.getElementById('quiz-question-text').textContent = `${indiceAtual + 1}. ${q.enunciado}`;
 
-            // 7. MEDIDAS DE GRANDEZA
-            {
-                id: 14,
-                tema: "Medidas de Grandeza",
-                enunciado: "Para encher um balde de limpeza cheio de água, qual das medidas abaixo representa a capacidade mais provável desse balde?",
-                svg: null,
-                opcoes: ["10 mililitros (10 mL)", "10 litros (10 L)", "10 quilogramas (10 kg)", "10 metros (10 m)"],
-                correta: 1,
-                explicacaoAcerto: "Perfeito! Líquidos são medidos em litros ou mililitros, e um balde comum comporta cerca de 10 litros.",
-                dicaErro: "10 mL equivale a apenas uma colher de sopa! Para líquidos em maior quantidade, como a água de um balde, usamos litros (10 L)."
-            },
-            {
-                id: 15,
-                tema: "Medidas de Grandeza",
-                enunciado: "Júlia mediu o comprimento da sua mesa usando seu livro de Matemática como medida e percebeu que cabem exatamente 5 livros enfileirados. Se cada livro mede 25 cm, qual é o comprimento aproximado da mesa?",
-                svg: null,
-                opcoes: ["100 cm", "125 cm", "75 cm", "150 cm"],
-                correta: 1,
-                explicacaoAcerto: "Muito bem! 5 livros × 25 cm = 125 cm (ou 1 metro e 25 centímetros).",
-                dicaErro: "Some 25 cm cinco vezes (25 + 25 + 25 + 25 + 25) ou faça 5 × 25 = 125 cm."
-            },
+      const visualEl = document.getElementById('quiz-visual');
+      if (q.svg && q.svg.trim()) {
+        visualEl.innerHTML = q.svg;
+        visualEl.classList.remove('hidden');
+      } else {
+        visualEl.innerHTML = '';
+        visualEl.classList.add('hidden');
+      }
 
-            // 8. UNIDADES DE MEDIDA
-            {
-                id: 16,
-                tema: "Unidades de Medida",
-                enunciado: "Rafael tem 1 metro e 45 centímetros de altura. Qual é a altura de Rafael escrita apenas em CENTÍMETROS?",
-                svg: null,
-                opcoes: ["145 cm", "1.450 cm", "14,5 cm", "104,5 cm"],
-                correta: 0,
-                explicacaoAcerto: "Isso mesmo! Como 1 metro tem 100 centímetros, somamos 100 + 45 = 145 cm.",
-                dicaErro: "Lembre-se de que 1 metro = 100 centímetros. Então 1 metro e 45 cm é igual a 100 + 45 = 145 cm."
-            },
-            {
-                id: 17,
-                tema: "Unidades de Medida",
-                enunciado: "Uma garrafa de suco contém 2 litros (2 L). Quantos copos de 250 mililitros (250 mL) podem ser enchidos completamente com essa garrafa?",
-                svg: null,
-                opcoes: ["4 copos", "6 copos", "8 copos", "10 copos"],
-                correta: 2,
-                explicacaoAcerto: "Perfeito! 2 litros são 2.000 mL. Como 1.000 mL enchem 4 copos de 250 mL, 2.000 mL enchem 8 copos!",
-                dicaErro: "Transforme litros em mililitros primeiro: 1 litro = 1.000 mL, então 2 litros = 2.000 mL. Dividindo 2.000 por 250, encontramos 8 copos."
-            },
+      const letras = ['A', 'B', 'C', 'D'];
+      const optionsEl = document.getElementById('quiz-options');
+      optionsEl.innerHTML = q.alternativasExibidas.map((alt, idx) => `
+        <button type="button" class="option-btn ${respostasAluno[indiceAtual] === idx ? 'selected' : ''}" onclick="selecionarAlternativa(${idx})">
+          <span class="option-letter">${letras[idx]}</span>
+          <span>${alt}</span>
+        </button>
+      `).join('');
 
-            // 9. UNIDADES DE TEMPO
-            {
-                id: 18,
-                tema: "Unidades de Tempo",
-                enunciado: "Uma sessão de cinema começou às 14h20min e terminou às 16h05min. Quanto tempo durou esse filme?",
-                svg: `<svg width="150" height="120" viewBox="0 0 150 120" xmlns="http://www.w3.org/2000/svg">
-                    <circle cx="75" cy="60" r="46" fill="#eff6ff" stroke="#2563eb" stroke-width="3"/>
-                    <circle cx="75" cy="60" r="3" fill="#1e3a8a"/>
-                    <text x="75" y="26" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e3a8a">12</text>
-                    <text x="111" y="64" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e3a8a">3</text>
-                    <text x="75" y="101" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e3a8a">6</text>
-                    <text x="39" y="64" font-size="11" font-weight="bold" text-anchor="middle" fill="#1e3a8a">9</text>
-                    <!-- Ponteiros 14:20 -->
-                    <line x1="75" y1="60" x2="96" y2="72" stroke="#1e3a8a" stroke-width="3.5" stroke-linecap="round"/>
-                    <line x1="75" y1="60" x2="105" y2="82" stroke="#dc2626" stroke-width="2" stroke-linecap="round"/>
-                </svg>`,
-                opcoes: [
-                    "1 hora e 45 minutos",
-                    "1 hora e 25 minutos",
-                    "2 horas e 15 minutos",
-                    "1 hora e 15 minutos"
-                ],
-                correta: 0,
-                explicacaoAcerto: "Excelente! De 14h20 até 15h20 passa 1 hora; de 15h20 até 16h00 são 40 minutos, mais 5 minutos até 16h05 = 1 hora e 45 minutos.",
-                dicaErro: "Conte por partes: de 14h20 até 15h20 dá 1 hora. Depois, para chegar às 16h00 faltam 40 minutos, mais 5 minutos = 1 hora e 45 minutos."
-            },
-            {
-                id: 19,
-                tema: "Unidades de Tempo",
-                enunciado: "As férias escolares de inverno vão durar exatamente 28 dias. Quantas semanas completas correspondem a 28 dias?",
-                svg: null,
-                opcoes: ["3 semanas", "4 semanas", "5 semanas", "2 semanas"],
-                correta: 1,
-                explicacaoAcerto: "Isso mesmo! Como cada semana tem 7 dias, 28 ÷ 7 = 4 semanas.",
-                dicaErro: "Lembre-se de que 1 semana tem 7 dias. Divida 28 por 7 (ou veja na tabuada: 7 × 4 = 28) para encontrar 4 semanas."
-            },
+      document.getElementById('btn-prev').disabled = indiceAtual === 0;
+      const ehUltima = indiceAtual === total - 1;
+      document.getElementById('btn-next').classList.toggle('hidden', ehUltima);
+      document.getElementById('btn-finish').classList.toggle('hidden', !ehUltima);
+    }
 
-            // 10. MATEMÁTICA FINANCEIRA
-            {
-                id: 20,
-                tema: "Matemática Financeira",
-                enunciado: "Carlos comprou um caderno por R$ 18,50 e um estojo por R$ 14,00. Ele pagou com uma cédula de R$ 50,00. Quanto Carlos recebeu de troco?",
-                svg: null,
-                opcoes: ["R$ 32,50", "R$ 17,50", "R$ 18,50", "R$ 22,50"],
-                correta: 1,
-                explicacaoAcerto: "Muito bem! A compra deu R$ 18,50 + R$ 14,00 = R$ 32,50. Subtraindo de R$ 50,00, o troco foi de R$ 17,50.",
-                dicaErro: "Faça em duas etapas: primeiro some o gasto (18,50 + 14,00 = 32,50). Depois tire esse valor da nota de R$ 50,00 (50,00 - 32,50 = 17,50)."
-            },
-            {
-                id: 21,
-                tema: "Matemática Financeira",
-                enunciado: "Sofia juntou no seu cofrinho: 3 notas de R$ 10,00, 4 notas de R$ 5,00 e 6 moedas de R$ 0,50. Qual é o valor total que Sofia tem?",
-                svg: null,
-                opcoes: ["R$ 53,00", "R$ 56,00", "R$ 48,00", "R$ 50,50"],
-                correta: 0,
-                explicacaoAcerto: "Parabéns! 30 reais + 20 reais + 3 reais (das 6 moedas de 50 centavos) = R$ 53,00.",
-                dicaErro: "Calcule cada grupo: 3 × 10 = 30 reais; 4 × 5 = 20 reais; 6 moedas de 50 centavos formam 3 reais. Somando tudo: 30 + 20 + 3 = R$ 53,00."
-            },
+    function selecionarAlternativa(idx) {
+      respostasAluno[indiceAtual] = idx;
+      renderizarQuestaoAtual();
+    }
 
-            // 11. NÚMEROS NATURAIS
-            {
-                id: 22,
-                tema: "Números Naturais",
-                enunciado: "Na biblioteca da escola há 1.480 livros de literatura e 935 livros didáticos. Quantos livros há ao todo nessa biblioteca?",
-                svg: null,
-                opcoes: ["2.315 livros", "2.415 livros", "2.325 livros", "1.415 livros"],
-                correta: 1,
-                explicacaoAcerto: "Acertou! Somando 1.480 + 935 com atenção às reservas, chegamos a 2.415 livros.",
-                dicaErro: "Arme a conta colocando unidade embaixo de unidade: 0+5=5; 8+3=11 (fica 1 e sobe 1); 1+4+9=14 (fica 4 e sobe 1); 1+1=2. Total: 2.415."
-            },
-            {
-                id: 23,
-                tema: "Números Naturais",
-                enunciado: "Uma fábrica produziu 3.600 brinquedos e vai distribuí-los igualmente entre 12 lojas. Quantos brinquedos cada loja vai receber?",
-                svg: null,
-                opcoes: ["30 brinquedos", "300 brinquedos", "360 brinquedos", "250 brinquedos"],
-                correta: 1,
-                explicacaoAcerto: "Excelente! Como 36 ÷ 12 = 3, acrescentando os dois zeros de 3.600 temos 300 brinquedos por loja.",
-                dicaErro: "Uma dica rápida: divida 36 por 12 (que dá 3) e depois repita os dois zeros do 3.600 no resultado, formando 300."
-            },
+    function navegarQuestao(delta) {
+      const novo = indiceAtual + delta;
+      if (novo >= 0 && novo < simuladoAtual.length) {
+        indiceAtual = novo;
+        renderizarQuestaoAtual();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
 
-            // 12. NÚMEROS DECIMAIS
-            {
-                id: 24,
-                tema: "Números Decimais",
-                enunciado: "Na competição de salto em distância, Pedro saltou 3,45 metros e Tiago saltou 3,8 metros. Qual foi a diferença entre os saltos dos dois amigos?",
-                svg: null,
-                opcoes: ["0,35 metro", "0,37 metro", "3,07 metros", "0,45 metro"],
-                correta: 0,
-                explicacaoAcerto: "Isso mesmo! Igualando as casas decimais, fazemos 3,80 - 3,45 = 0,35 metro.",
-                dicaErro: "Cuidado! 3,8 é o mesmo que 3,80 (e não 3,08). Colocando vírgula embaixo de vírgula: 3,80 - 3,45 = 0,35."
-            },
+    async function finalizarSimulado() {
+      const naoRespondidas = respostasAluno.filter(r => r === null).length;
+      if (naoRespondidas > 0) {
+        const confirmar = confirm(`Você ainda não respondeu ${naoRespondidas} questão(ões). Deseja finalizar mesmo assim?`);
+        if (!confirmar) return;
+      }
 
-            // 13. FRAÇÕES
-            {
-                id: 25,
-                tema: "Frações",
-                enunciado: "Observe a barra de chocolate dividida em 8 pedaços iguais. Qual fração representa a parte PINTADA (escura) da barra?",
-                svg: `<svg width="260" height="75" viewBox="0 0 260 75" xmlns="http://www.w3.org/2000/svg">
-                    <rect x="20" y="15" width="220" height="45" rx="4" fill="#f8fafc" stroke="#1e293b" stroke-width="2"/>
-                    <!-- 3 partes pintadas -->
-                    <rect x="20" y="15" width="27.5" height="45" fill="#7c2d12" stroke="#1e293b" stroke-width="1.5"/>
-                    <rect x="47.5" y="15" width="27.5" height="45" fill="#7c2d12" stroke="#1e293b" stroke-width="1.5"/>
-                    <rect x="75" y="15" width="27.5" height="45" fill="#7c2d12" stroke="#1e293b" stroke-width="1.5"/>
-                    <!-- Divisórias restantes -->
-                    <line x1="130" y1="15" x2="130" y2="60" stroke="#1e293b" stroke-width="1.5"/>
-                    <line x1="157.5" y1="15" x2="157.5" y2="60" stroke="#1e293b" stroke-width="1.5"/>
-                    <line x1="185" y1="15" x2="185" y2="60" stroke="#1e293b" stroke-width="1.5"/>
-                    <line x1="212.5" y1="15" x2="212.5" y2="60" stroke="#1e293b" stroke-width="1.5"/>
-                </svg>`,
-                opcoes: ["3/5", "3/8", "5/8", "8/3"],
-                correta: 1,
-                explicacaoAcerto: "Perfeito! São 3 pedaços pintados de um total de 8 pedaços iguais, ou seja, 3/8.",
-                dicaErro: "Conte o total de quadradinhos (8) para colocar embaixo na fração, e conte apenas os pintados (3) para colocar em cima: 3/8."
-            },
-            {
-                id: 26,
-                tema: "Frações",
-                enunciado: "Uma turma tem 24 alunos. Sabemos que 1/4 (um quarto) desses alunos usa óculos. Quantos alunos usam óculos?",
-                svg: null,
-                opcoes: ["4 alunos", "6 alunos", "8 alunos", "12 alunos"],
-                correta: 1,
-                explicacaoAcerto: "Muito bem! Calcular 1/4 de 24 é o mesmo que dividir 24 em 4 grupos iguais: 24 ÷ 4 = 6 alunos.",
-                dicaErro: "Para achar 1/4 (um quarto) de uma quantidade, basta dividir o total por 4: 24 ÷ 4 = 6."
-            },
+      let acertos = 0;
+      const temasErrados = {};
+      const detalhes = [];
+      const letras = ['A', 'B', 'C', 'D'];
 
-            // 14. PROPORCIONALIDADE
-            {
-                id: 27,
-                tema: "Proporcionalidade",
-                enunciado: "Para fazer 2 bolos de cenoura, Dona Marta usa 6 ovos. Se ela quiser fazer 6 bolos iguais a esses para uma festa, de quantos ovos ela vai precisar?",
-                svg: null,
-                opcoes: ["12 ovos", "18 ovos", "24 ovos", "10 ovos"],
-                correta: 1,
-                explicacaoAcerto: "Excelente! Como 6 bolos é o triplo de 2 bolos (2 × 3 = 6), ela também precisará do triplo de ovos: 6 × 3 = 18 ovos.",
-                dicaErro: "Veja quantos ovos cada bolo usa: 6 ovos para 2 bolos dá 3 ovos por bolo. Para 6 bolos, fazemos 6 × 3 = 18 ovos!"
-            },
-
-            // 15. GRÁFICOS E TABELAS
-            {
-                id: 28,
-                tema: "Gráficos e Tabelas",
-                enunciado: "O gráfico mostra a fruta preferida dos alunos do 5º ano. Quantos alunos preferem MAÇÃ a mais do que UVA?",
-                svg: `<svg width="310" height="195" viewBox="0 0 310 195" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Eixos -->
-                    <line x1="45" y1="20" x2="45" y2="155" stroke="#475569" stroke-width="2"/>
-                    <line x1="45" y1="155" x2="290" y2="155" stroke="#475569" stroke-width="2"/>
-                    <!-- Linhas guia (escala: 1 aluno = 5px, base y=155) -->
-                    <line x1="45" y1="130" x2="290" y2="130" stroke="#e2e8f0" stroke-dasharray="3,3"/>
-                    <text x="38" y="134" font-size="10" text-anchor="end" fill="#64748b">5</text>
-                    <line x1="45" y1="105" x2="290" y2="105" stroke="#e2e8f0" stroke-dasharray="3,3"/>
-                    <text x="38" y="109" font-size="10" text-anchor="end" fill="#64748b">10</text>
-                    <line x1="45" y1="80" x2="290" y2="80" stroke="#e2e8f0" stroke-dasharray="3,3"/>
-                    <text x="38" y="84" font-size="10" text-anchor="end" fill="#64748b">15</text>
-                    <line x1="45" y1="55" x2="290" y2="55" stroke="#e2e8f0" stroke-dasharray="3,3"/>
-                    <text x="38" y="59" font-size="10" text-anchor="end" fill="#64748b">20</text>
-                    <line x1="45" y1="30" x2="290" y2="30" stroke="#e2e8f0" stroke-dasharray="3,3"/>
-                    <text x="38" y="34" font-size="10" text-anchor="end" fill="#64748b">25</text>
-                    <!-- Barra Banana: 15 (h=75, y=80) -->
-                    <rect x="65" y="80" width="38" height="75" rx="4" fill="#facc15"/>
-                    <text x="84" y="74" font-size="11" font-weight="bold" text-anchor="middle" fill="#334155">15</text>
-                    <text x="84" y="172" font-size="11" font-weight="bold" text-anchor="middle" fill="#334155">Banana</text>
-                    <!-- Barra Maçã: 22 (h=110, y=45) -->
-                    <rect x="130" y="45" width="38" height="110" rx="4" fill="#ef4444"/>
-                    <text x="149" y="39" font-size="11" font-weight="bold" text-anchor="middle" fill="#334155">22</text>
-                    <text x="149" y="172" font-size="11" font-weight="bold" text-anchor="middle" fill="#334155">Maçã</text>
-                    <!-- Barra Uva: 14 (h=70, y=85) -->
-                    <rect x="195" y="85" width="38" height="70" rx="4" fill="#8b5cf6"/>
-                    <text x="214" y="79" font-size="11" font-weight="bold" text-anchor="middle" fill="#334155">14</text>
-                    <text x="214" y="172" font-size="11" font-weight="bold" text-anchor="middle" fill="#334155">Uva</text>
-                </svg>`,
-                opcoes: ["6 alunos", "8 alunos", "14 alunos", "36 alunos"],
-                correta: 1,
-                explicacaoAcerto: "Perfeito! Maçã teve 22 votos e Uva teve 14 votos. A diferença entre eles é 22 - 14 = 8 alunos.",
-                dicaErro: "Sempre que a pergunta pedir 'quanto a mais', fazemos uma subtração: pegue o valor da Maçã (22) e subtraia o da Uva (14): 22 - 14 = 8."
-            },
-            {
-                id: 29,
-                tema: "Números Decimais",
-                enunciado: "Mariana comprou uma maçã por R$ 2,35 e uma banana por R$ 1,45. Quanto ela gastou no total?",
-                svg: null,
-                opcoes: ["R$ 3,70", "R$ 3,80", "R$ 4,80", "R$ 3,90"],
-                correta: 1,
-                explicacaoAcerto: "Muito bem! Somando 2,35 + 1,45 com vírgula embaixo de vírgula, obtemos R$ 3,80.",
-                dicaErro: "Alinhe as vírgulas: 5 + 5 = 10 centavos (fica 0 e sobe 1); 1 + 3 + 4 = 8 décimos; 2 + 1 = 3 reais. Total: R$ 3,80."
-            },
-            {
-                id: 30,
-                tema: "Proporcionalidade",
-                enunciado: "Uma impressora imprime 15 páginas em 1 minuto. Mantendo esse mesmo ritmo, quantas páginas ela imprimirá em 4 minutos?",
-                svg: null,
-                opcoes: ["45 páginas", "60 páginas", "75 páginas", "30 páginas"],
-                correta: 1,
-                explicacaoAcerto: "Excelente! Como o tempo quadruplicou (4 minutos), multiplicamos 15 × 4 = 60 páginas.",
-                dicaErro: "Se em 1 minuto saem 15 páginas, em 4 minutos teremos 15 + 15 + 15 + 15 = 60 páginas."
-            },
-            {
-                id: 31,
-                tema: "Gráficos e Tabelas",
-                enunciado: "A tabela mostra os pontos de dois times em um campeonato: Time Azul (18 pontos no 1º turno e 24 no 2º turno) e Time Verde (21 pontos no 1º turno e 19 no 2º turno). Qual time fez mais pontos no total e quantos pontos ele fez?",
-                svg: null,
-                opcoes: [
-                    "Time Azul, com 42 pontos",
-                    "Time Verde, com 40 pontos",
-                    "Time Azul, com 40 pontos",
-                    "Empataram com 42 pontos"
-                ],
-                correta: 0,
-                explicacaoAcerto: "Perfeito! Time Azul fez 18 + 24 = 42 pontos, enquanto o Time Verde fez 21 + 19 = 40 pontos.",
-                dicaErro: "Some os dois turnos de cada time separadamente: Azul (18 + 24 = 42) e Verde (21 + 19 = 40). O Azul venceu com 42 pontos!"
-            },
-            {
-                id: 32,
-                tema: "Unidades de Tempo",
-                enunciado: "Um jogo de futebol tem dois tempos de 45 minutos cada, mais 15 minutos de intervalo. Qual é a duração total desse evento em horas e minutos?",
-                svg: null,
-                opcoes: [
-                    "1 hora e 30 minutos",
-                    "1 hora e 45 minutos",
-                    "2 horas e 05 minutos",
-                    "1 hora e 15 minutos"
-                ],
-                correta: 1,
-                explicacaoAcerto: "Mandou bem! 45 + 45 + 15 = 105 minutos. Tirando 60 minutos (1 hora), sobram 45 minutos: 1h 45min.",
-                dicaErro: "Some todos os minutos: 45 + 45 + 15 = 105 minutos. Como 1 hora tem 60 minutos, 105 - 60 = 45 minutos, ou seja, 1 hora e 45 minutos."
-            }
-        ];
-
-        // =========================================================================
-        // ESTADO DA APLICAÇÃO E PERSISTÊNCIA FIREBASE
-        // =========================================================================
-        let nomeAluno = "";
-        let quantidadeDesejada = 10;
-        let questoesSorteio = [];
-        let respostasAluno = [];
-        let indiceAtual = 0;
-
-        let historicoAvaliacoes = [];
-        let chartDistribuicao = null;
-        let chartTemas = null;
-
-        let db = null;
-        let auth = null;
-        let currentUser = null;
-        const appId = typeof __app_id !== 'undefined' ? __app_id : 'saeb-matematica-5ano';
-
-        async function inicializarFirebase() {
-            try {
-                if (typeof __firebase_config === 'undefined') return;
-                const firebaseConfig = JSON.parse(__firebase_config);
-                const app = initializeApp(firebaseConfig);
-                auth = getAuth(app);
-                db = getFirestore(app);
-
-                if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-                    await signInWithCustomToken(auth, __initial_auth_token);
-                } else {
-                    await signInAnonymously(auth);
-                }
-
-                onAuthStateChanged(auth, (user) => {
-                    currentUser = user;
-                    if (user) {
-                        escutarDadosNuvem();
-                    }
-                });
-            } catch (err) {
-                console.warn("Modo offline ativo (Firebase indisponível):", err);
-            }
+      simuladoAtual.forEach((q, idx) => {
+        const resp = respostasAluno[idx];
+        const acertou = resp === q.indiceCorretoExibido;
+        if (acertou) {
+          acertos++;
+        } else {
+          if (!temasErrados[q.tema]) temasErrados[q.tema] = [];
+          if (!temasErrados[q.tema].includes(q.dicaEstudo)) {
+            temasErrados[q.tema].push(q.dicaEstudo);
+          }
         }
+        detalhes.push({
+          id: q.id,
+          tema: q.tema,
+          acertou
+        });
+      });
+
+      const total = simuladoAtual.length;
+      const percentual = Math.round((acertos / total) * 100);
+
+      // Salva registro estruturado (pronto para migração Firebase/Supabase)
+      await DataService.saveAttempt({
+        id: 'ATT-' + Date.now(),
+        versaoApp: '2.2',
+        aluno: nomeAluno,
+        dataISO: new Date().toISOString(),
+        acertos,
+        total,
+        percentual,
+        detalhes
+      });
+
+      // Renderiza tela de resultado
+      document.getElementById('screen-quiz').classList.add('hidden');
+      document.getElementById('screen-result').classList.remove('hidden');
+
+      const starsEl = document.getElementById('result-stars');
+      const greetingEl = document.getElementById('result-greeting');
+      if (percentual >= 80) {
+        starsEl.textContent = '⭐⭐⭐';
+        greetingEl.textContent = `Excelente trabalho, ${nomeAluno}!`;
+      } else if (percentual >= 50) {
+        starsEl.textContent = '⭐⭐';
+        greetingEl.textContent = `Muito bem, ${nomeAluno}! Continue praticando!`;
+      } else {
+        starsEl.textContent = '⭐';
+        greetingEl.textContent = `Bom esforço, ${nomeAluno}! Vamos revisar juntos!`;
+      }
+
+      document.getElementById('result-score').textContent = `${acertos}/${total}`;
+      document.getElementById('result-percent').textContent = `${percentual}% de acerto`;
+      document.getElementById('result-summary-text').textContent =
+        `Você acertou ${acertos} e errou ${total - acertos} de ${total} questões.`;
+
+      document.getElementById('result-map').innerHTML = detalhes.map((d, i) => `
+        <span class="map-pill ${d.acertou ? 'ok' : 'err'}">Q${i + 1}: ${d.acertou ? '✓' : '✕'}</span>
+      `).join('');
+
+      const studyEl = document.getElementById('study-recommendations');
+      const listaTemasErrados = Object.keys(temasErrados);
+      if (listaTemasErrados.length === 0) {
+        studyEl.innerHTML = `
+          <h3>🏆 Desempenho Incrível!</h3>
+          <p>Você acertou todas as questões! Continue resolvendo novos simulados com 15 questões para manter suas habilidades de Matemática sempre afiadas.</p>
+        `;
+      } else {
+        studyEl.innerHTML = `
+          <h3>📚 O que você deve estudar mais</h3>
+          <p>Cada erro é uma chance de aprender! Veja os temas em que você pode focar seus estudos agora:</p>
+          ${listaTemasErrados.map(tema => `
+            <div class="study-topic-card">
+              <strong>📌 ${tema}</strong>
+              <span>${temasErrados[tema].join(' ')}</span>
+            </div>
+          `).join('')}
+        `;
+      }
+
+      document.getElementById('review-list').innerHTML = simuladoAtual.map((q, idx) => {
+        const resp = respostasAluno[idx];
+        const acertou = resp === q.indiceCorretoExibido;
+        const textoAluno = resp !== null ? `(${letras[resp]}) ${q.alternativasExibidas[resp]}` : 'Não respondida';
+        const textoCorreto = `(${letras[q.indiceCorretoExibido]}) ${q.alternativasExibidas[q.indiceCorretoExibido]}`;
+
+        return `
+          <div class="review-item ${acertou ? 'correct' : 'wrong'}">
+            <div class="review-top">
+              <span class="topic-tag">${q.tema}</span>
+              <span class="status-badge ${acertou ? 'ok' : 'err'}">${acertou ? '✓ Acertou' : '✕ Precisa revisar'}</span>
+            </div>
+            <p style="font-weight: 700; font-size: 0.94rem; margin-bottom: 6px;">${idx + 1}. ${q.enunciado}</p>
+            <p style="font-size: 0.85rem; color: var(--muted);">Sua resposta: <strong>${textoAluno}</strong></p>
+            ${!acertou ? `<p style="font-size: 0.85rem; color: #166534;">Resposta correta: <strong>${textoCorreto}</strong></p>` : ''}
+            <div class="feedback-msg ${acertou ? 'ok' : 'err'}">
+              ${acertou
+                ? `<strong>Muito bem!</strong> ${q.explicacaoAcerto}`
+                : `<strong>Não desanime!</strong> ${q.dicaErro}`}
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function reiniciarParaInicio() {
+      document.getElementById('screen-result').classList.add('hidden');
+      document.getElementById('screen-quiz').classList.add('hidden');
+      document.getElementById('screen-home').classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
 
-        function escutarDadosNuvem() {
-            if (!db || !currentUser) return;
-
-            // Escuta avaliações realizadas
-            const refAvaliacoes = collection(db, 'artifacts', appId, 'public', 'data', 'avaliacoes');
-            onSnapshot(refAvaliacoes, (snapshot) => {
-                const lista = [];
-                snapshot.forEach(doc => {
-                    lista.push({ idDoc: doc.id, ...doc.data() });
-                });
-                lista.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
-                historicoAvaliacoes = lista;
-
-                if (!document.getElementById('tela-dashboard').classList.contains('hidden')) {
-                    renderizarDashboard();
-                }
-            }, (error) => {
-                console.error("Erro ao ler avaliações:", error);
-            });
-
-            // Escuta questões extras adicionadas pelo professor
-            const refQuestoesExtras = collection(db, 'artifacts', appId, 'public', 'data', 'questoes_extras');
-            onSnapshot(refQuestoesExtras, (snapshot) => {
-                let adicionadas = 0;
-                snapshot.forEach(doc => {
-                    const q = doc.data();
-                    if (!BANCO_QUESTOES.some(existente => existente.id === q.id)) {
-                        BANCO_QUESTOES.push(q);
-                        adicionadas++;
-                    }
-                });
-                if (adicionadas > 0) {
-                    atualizarLimitesQuantidade();
-                    if (!document.getElementById('tela-professor').classList.contains('hidden')) {
-                        renderizarBancoProfessor();
-                    }
-                }
-                const statusEl = document.getElementById('status-nuvem-prof');
-                if (statusEl) statusEl.innerText = "• Sincronizado com a nuvem";
-            }, (error) => {
-                console.error("Erro ao ler questões extras:", error);
-            });
-        }
-
-        async function salvarAvaliacaoNuvem(registro) {
-            historicoAvaliacoes.unshift(registro);
-            if (!db || !currentUser) return;
-            try {
-                const refAvaliacoes = collection(db, 'artifacts', appId, 'public', 'data', 'avaliacoes');
-                await addDoc(refAvaliacoes, registro);
-            } catch (err) {
-                console.error("Erro ao salvar avaliação:", err);
-            }
-        }
-
-        async function salvarQuestaoExtraNuvem(questao) {
-            if (!db || !currentUser) return;
-            try {
-                const refQuestoesExtras = collection(db, 'artifacts', appId, 'public', 'data', 'questoes_extras');
-                await addDoc(refQuestoesExtras, questao);
-            } catch (err) {
-                console.error("Erro ao salvar questão na nuvem:", err);
-            }
-        }
-
-        // =========================================================================
-        // FUNÇÕES DE SORTEIO INTELIGENTE (5 a 30 questões variadas)
-        // =========================================================================
-        function atualizarQtdEscolhida(valor) {
-            quantidadeDesejada = parseInt(valor, 10);
-            document.getElementById('badge-qtd-escolhida').innerText = `${quantidadeDesejada} questões`;
-            document.getElementById('texto-btn-iniciar').innerText = `Iniciar Teste de ${quantidadeDesejada} Questões`;
-        }
-
-        function atualizarLimitesQuantidade() {
-            const slider = document.getElementById('input-qtd-questoes');
-            const maxDisponivel = Math.min(30, BANCO_QUESTOES.length);
-            slider.max = maxDisponivel;
-            if (quantidadeDesejada > maxDisponivel) {
-                quantidadeDesejada = maxDisponivel;
-                slider.value = maxDisponivel;
-                atualizarQtdEscolhida(maxDisponivel);
-            }
-            document.getElementById('contador-banco-inicio').innerText = BANCO_QUESTOES.length;
-        }
-
-        function embaralhar(lista) {
-            const arr = [...lista];
-            for (let i = arr.length - 1; i > 0; i--) {
-                const j = Math.floor(Math.random() * (i + 1));
-                [arr[i], arr[j]] = [arr[j], arr[i]];
-            }
-            return arr;
-        }
-
-        function sortearQuestoesVariadas(qtd) {
-            const alvo = Math.min(qtd, BANCO_QUESTOES.length);
-            const porTema = {};
-            BANCO_QUESTOES.forEach(q => {
-                if (!porTema[q.tema]) porTema[q.tema] = [];
-                porTema[q.tema].push(q);
-            });
-
-            const escolhidas = [];
-            const idsUsados = new Set();
-
-            // Distribui em rodadas pelos temas para garantir diversidade máxima
-            while (escolhidas.length < alvo) {
-                let adicionouNestaRodada = false;
-                const temasEmbaralhados = embaralhar(Object.keys(porTema));
-
-                for (const tema of temasEmbaralhados) {
-                    if (escolhidas.length >= alvo) break;
-                    const disponiveisNoTema = embaralhar(porTema[tema].filter(q => !idsUsados.has(q.id)));
-                    if (disponiveisNoTema.length > 0) {
-                        const q = disponiveisNoTema[0];
-                        escolhidas.push(q);
-                        idsUsados.add(q.id);
-                        adicionouNestaRodada = true;
-                    }
-                }
-                if (!adicionouNestaRodada) break;
-            }
-
-            // Embaralha a ordem final das questões e das alternativas
-            return embaralhar(escolhidas).map(q => {
-                const alternativasComIndice = q.opcoes.map((texto, idx) => ({
-                    texto,
-                    ehCorreta: idx === q.correta
-                }));
-                const alternativasEmbaralhadas = embaralhar(alternativasComIndice);
-                const novoIndiceCorreto = alternativasEmbaralhadas.findIndex(a => a.ehCorreta);
-
-                return {
-                    ...q,
-                    opcoesExibidas: alternativasEmbaralhadas.map(a => a.texto),
-                    corretaExibida: novoIndiceCorreto
-                };
-            });
-        }
-
-        // =========================================================================
-        // CONTROLE DE TELAS E NAVEGAÇÃO
-        // =========================================================================
-        function esconderTodasTelas() {
-            document.getElementById('tela-inicio').classList.add('hidden');
-            document.getElementById('tela-teste').classList.add('hidden');
-            document.getElementById('tela-resultado').classList.add('hidden');
-            document.getElementById('tela-professor').classList.add('hidden');
-            document.getElementById('tela-dashboard').classList.add('hidden');
-        }
-
-        function voltarInicio() {
-            esconderTodasTelas();
-            document.getElementById('tela-inicio').classList.remove('hidden');
-            atualizarLimitesQuantidade();
-            document.getElementById('texto-btn-professor').innerText = "Banco de Questões (Professor)";
-        }
-
-        function iniciarSimulado() {
-            const inputNome = document.getElementById('input-nome-aluno');
-            if (inputNome && inputNome.value.trim() !== "") {
-                nomeAluno = inputNome.value.trim();
-            }
-
-            questoesSorteio = sortearQuestoesVariadas(quantidadeDesejada);
-            respostasAluno = new Array(questoesSorteio.length).fill(null);
-            indiceAtual = 0;
-
-            esconderTodasTelas();
-            document.getElementById('tela-teste').classList.remove('hidden');
-            document.getElementById('aviso-incompleto').classList.add('hidden');
-            renderizarQuestaoAtual();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function renderizarQuestaoAtual() {
-            const q = questoesSorteio[indiceAtual];
-            const total = questoesSorteio.length;
-            const respondidas = respostasAluno.filter(r => r !== null).length;
-
-            // Atualiza cabeçalho de progresso
-            document.getElementById('badge-progresso').innerText = `Questão ${indiceAtual + 1} de ${total}`;
-            document.getElementById('badge-tema').innerText = q.tema;
-            document.getElementById('status-respondidas').innerText = `${respondidas} de ${total} respondidas`;
-            document.getElementById('barra-progresso').style.width = `${((indiceAtual + 1) / total) * 100}%`;
-
-            // Mini-navegador de bolinhas
-            const containerBolinhas = document.getElementById('bolinhas-navegacao');
-            containerBolinhas.innerHTML = '';
-            questoesSorteio.forEach((_, idx) => {
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.innerText = idx + 1;
-                btn.onclick = () => {
-                    indiceAtual = idx;
-                    renderizarQuestaoAtual();
-                };
-
-                let classes = "w-7 h-7 rounded-full text-xs font-bold transition ";
-                if (idx === indiceAtual) {
-                    classes += "bg-blue-600 text-white ring-2 ring-blue-300 scale-110";
-                } else if (respostasAluno[idx] !== null) {
-                    classes += "bg-emerald-100 text-emerald-800 border border-emerald-300";
-                } else {
-                    classes += "bg-slate-100 text-slate-500 hover:bg-slate-200";
-                }
-                btn.className = classes;
-                containerBolinhas.appendChild(btn);
-            });
-
-            // Enunciado e SVG
-            document.getElementById('texto-enunciado').innerText = `${indiceAtual + 1}. ${q.enunciado}`;
-            const areaSvg = document.getElementById('area-svg');
-            const conteudoSvg = document.getElementById('conteudo-svg');
-            if (q.svg) {
-                conteudoSvg.innerHTML = q.svg;
-                areaSvg.classList.remove('hidden');
-            } else {
-                conteudoSvg.innerHTML = '';
-                areaSvg.classList.add('hidden');
-            }
-
-            // Alternativas
-            const listaAlt = document.getElementById('lista-alternativas');
-            listaAlt.innerHTML = '';
-            const letras = ['A', 'B', 'C', 'D'];
-
-            q.opcoesExibidas.forEach((textoOpcao, idx) => {
-                const selecionada = respostasAluno[indiceAtual] === idx;
-                const btn = document.createElement('button');
-                btn.type = 'button';
-                btn.onclick = () => selecionarAlternativa(idx);
-
-                btn.className = selecionada
-                    ? "option-btn w-full text-left p-4 rounded-2xl border-2 border-blue-600 bg-blue-50/80 flex items-center gap-3.5 shadow-sm"
-                    : "option-btn w-full text-left p-4 rounded-2xl border-2 border-slate-200 bg-white hover:border-blue-300 flex items-center gap-3.5";
-
-                btn.innerHTML = `
-                    <span class="w-9 h-9 rounded-xl font-display font-bold text-base flex items-center justify-center shrink-0 ${
-                        selecionada ? 'bg-blue-600 text-white' : 'bg-slate-100 text-slate-700'
-                    }">${letras[idx]}</span>
-                    <span class="text-base sm:text-lg font-medium ${selecionada ? 'text-blue-950' : 'text-slate-700'}">${textoOpcao}</span>
-                `;
-                listaAlt.appendChild(btn);
-            });
-
-            // Botões Anterior / Próxima / Finalizar
-            document.getElementById('btn-anterior').disabled = indiceAtual === 0;
-            if (indiceAtual === total - 1) {
-                document.getElementById('btn-proxima').classList.add('hidden');
-                document.getElementById('btn-finalizar').classList.remove('hidden');
-            } else {
-                document.getElementById('btn-proxima').classList.remove('hidden');
-                document.getElementById('btn-finalizar').classList.add('hidden');
-            }
-        }
-
-        function selecionarAlternativa(indiceOpcao) {
-            respostasAluno[indiceAtual] = indiceOpcao;
-            document.getElementById('aviso-incompleto').classList.add('hidden');
-            renderizarQuestaoAtual();
-        }
-
-        function mudarQuestao(delta) {
-            const novoIndice = indiceAtual + delta;
-            if (novoIndice >= 0 && novoIndice < questoesSorteio.length) {
-                indiceAtual = novoIndice;
-                renderizarQuestaoAtual();
-            }
-        }
-
-        function irParaPrimeiraSemResposta() {
-            const pendente = respostasAluno.findIndex(r => r === null);
-            if (pendente !== -1) {
-                indiceAtual = pendente;
-                document.getElementById('aviso-incompleto').classList.add('hidden');
-                renderizarQuestaoAtual();
-            }
-        }
-
-        // =========================================================================
-        // CORREÇÃO E GERAÇÃO DO RELATÓRIO PEDAGÓGICO FINAL
-        // =========================================================================
-        function finalizarSimulado() {
-            const totalSemResposta = respostasAluno.filter(r => r === null).length;
-            if (totalSemResposta > 0) {
-                const aviso = document.getElementById('aviso-incompleto');
-                document.getElementById('texto-aviso-incompleto').innerText =
-                    totalSemResposta === 1
-                        ? "Falta responder 1 questão antes de concluir o teste!"
-                        : `Faltam responder ${totalSemResposta} questões antes de concluir o teste!`;
-                aviso.classList.remove('hidden');
-                return;
-            }
-
-            let acertos = 0;
-            const errosPorTema = {};
-            const detalhesQuestoes = [];
-
-            questoesSorteio.forEach((q, idx) => {
-                const respIdx = respostasAluno[idx];
-                const acertou = respIdx === q.corretaExibida;
-                if (acertou) {
-                    acertos++;
-                } else {
-                    errosPorTema[q.tema] = (errosPorTema[q.tema] || 0) + 1;
-                }
-                detalhesQuestoes.push({
-                    numero: idx + 1,
-                    questao: q,
-                    respostaEscolhidaIdx: respIdx,
-                    acertou
-                });
-            });
-
-            const total = questoesSorteio.length;
-            const percentual = Math.round((acertos / total) * 100);
-            const saudacaoNome = nomeAluno ? `, ${nomeAluno}` : "";
-
-            // Cabeçalho de pontuação
-            let medalha = "🌟";
-            let titulo = "";
-            let subtitulo = "";
-            let estrelas = "⭐⭐";
-
-            if (acertos === 10) {
-                medalha = "🏆";
-                titulo = `Espetacular${saudacaoNome}! Você gabaritou!`;
-                subtitulo = "Você acertou todas as 10 questões! Seu raciocínio matemático está afiadíssimo.";
-                estrelas = "⭐⭐⭐⭐⭐";
-            } else if (acertos >= 8) {
-                medalha = "🥇";
-                titulo = `Parabéns${saudacaoNome}! Excelente desempenho!`;
-                subtitulo = "Você demonstrou ótimo domínio dos conteúdos do 5º ano. Veja abaixo os detalhes de cada questão.";
-                estrelas = "⭐⭐⭐⭐";
-            } else if (acertos >= 5) {
-                medalha = "👏";
-                titulo = `Muito bem${saudacaoNome}! Você está no caminho certo!`;
-                subtitulo = "Você já domina várias ideias importantes e agora pode revisar os pontos que ficaram com dúvida.";
-                estrelas = "⭐⭐⭐";
-            } else {
-                medalha = "💪";
-                titulo = `Bom esforço${saudacaoNome}! Cada treino deixa você mais forte!`;
-                subtitulo = "Errar faz parte de aprender Matemática. Leia as dicas gentis abaixo e tente um novo simulado!";
-                estrelas = "⭐⭐";
-            }
-
-            document.getElementById('icone-medalha').innerText = medalha;
-            document.getElementById('titulo-resultado').innerText = titulo;
-            document.getElementById('subtitulo-resultado').innerText = subtitulo;
-            document.getElementById('placar-acertos').innerText = `${acertos} / ${total}`;
-            document.getElementById('placar-percentual').innerText = `${percentual}%`;
-            document.getElementById('placar-estrelas').innerText = estrelas;
-
-            // Mapa visual de acertos/erros
-            document.getElementById('titulo-mapa-respostas').innerText = `Resumo das ${total} Questões`;
-            const mapaDiv = document.getElementById('mapa-respostas');
-            mapaDiv.innerHTML = '';
-            detalhesQuestoes.forEach(item => {
-                const card = document.createElement('div');
-                card.className = item.acertou
-                    ? "bg-emerald-50 border border-emerald-300 text-emerald-800 rounded-xl py-2 px-1 text-center font-bold text-xs"
-                    : "bg-rose-50 border border-rose-200 text-rose-800 rounded-xl py-2 px-1 text-center font-bold text-xs";
-                card.innerHTML = `<div>Q${item.numero}</div><div class="text-sm mt-0.5">${item.acertou ? '✅' : '❌'}</div>`;
-                mapaDiv.appendChild(card);
-            });
-
-            // Registra estatísticas da avaliação no Firestore e histórico
-            const registroEstatistico = {
-                nome: nomeAluno || "Estudante Anônimo",
-                dataFormatada: new Date().toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' }),
-                timestamp: Date.now(),
-                totalQuestoes: total,
-                acertos: acertos,
-                percentual: percentual,
-                temasRevisar: Object.keys(errosPorTema),
-                respostasDetalhadas: detalhesQuestoes.map(d => ({
-                    questaoId: d.questao.id,
-                    tema: d.questao.tema,
-                    acertou: d.acertou
-                }))
-            };
-            salvarAvaliacaoNuvem(registroEstatistico);
-
-            // Plano de Estudos ("O que estudar mais")
-            const listaRec = document.getElementById('lista-recomendacoes');
-            const msgIncentivo = document.getElementById('mensagem-incentivo-final');
-            listaRec.innerHTML = '';
-
-            const temasComErro = Object.keys(errosPorTema);
-            if (temasComErro.length === 0) {
-                document.getElementById('titulo-plano-estudos').innerText = "Missão Cumprida! Nenhuma pendência de estudo";
-                document.getElementById('subtitulo-plano-estudos').innerText = "Você acertou todos os temas sorteados nesta rodada!";
-                msgIncentivo.innerHTML = `🎉 <strong>Continue assim${saudacaoNome}!</strong> Que tal clicar em <em>"Fazer Novo Teste"</em> para enfrentar outras ${total} questões diferentes do banco e testar seus conhecimentos em novos temas do SAEB?`;
-            } else {
-                document.getElementById('titulo-plano-estudos').innerText = "O que você deve estudar mais";
-                document.getElementById('subtitulo-plano-estudos').innerText =
-                    `Identificamos ${temasComErro.length} ${temasComErro.length === 1 ? 'tema' : 'temas'} em que vale a pena reforçar seus estudos:`;
-
-                temasComErro.forEach(tema => {
-                    const qtdErros = errosPorTema[tema];
-                    const dica = DICAS_ESTUDO_TEMA[tema] || "Releia os exemplos do caderno com calma e resolva exercícios parecidos passo a passo.";
-                    const itemDiv = document.createElement('div');
-                    itemDiv.className = "bg-white rounded-2xl p-4 border border-amber-200 shadow-sm";
-                    itemDiv.innerHTML = `
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-1.5">
-                            <span class="font-bold text-amber-950 text-base">📌 ${tema}</span>
-                            <span class="text-xs font-semibold bg-amber-100 text-amber-800 px-2.5 py-0.5 rounded-full">
-                                ${qtdErros} ${qtdErros === 1 ? 'questão para revisar' : 'questões para revisar'}
-                            </span>
-                        </div>
-                        <p class="text-sm text-slate-700 leading-relaxed">${dica}</p>
-                    `;
-                    listaRec.appendChild(itemDiv);
-                });
-
-                msgIncentivo.innerHTML = `✨ <strong>Mensagem para você${saudacaoNome}:</strong> Aprender Matemática é como treinar um esporte — quanto mais você pratica, mais fácil fica! Revise essas dicas com calma, peça ajuda ao seu professor se precisar e faça um novo teste para ver sua evolução.`;
-            }
-
-            // Revisão Detalhada Questão por Questão
-            const listaRev = document.getElementById('lista-revisao');
-            listaRev.innerHTML = '';
-            const letras = ['A', 'B', 'C', 'D'];
-
-            detalhesQuestoes.forEach(item => {
-                const q = item.questao;
-                const letraMarcada = letras[item.respostaEscolhidaIdx];
-                const textoMarcado = q.opcoesExibidas[item.respostaEscolhidaIdx];
-                const letraCorreta = letras[q.corretaExibida];
-                const textoCorreto = q.opcoesExibidas[q.corretaExibida];
-
-                const card = document.createElement('div');
-                card.className = item.acertou
-                    ? "bg-white rounded-3xl border-2 border-emerald-200 p-5 sm:p-6 shadow-sm print-shadow-none"
-                    : "bg-white rounded-3xl border-2 border-amber-200 p-5 sm:p-6 shadow-sm print-shadow-none";
-
-                const feedbackHTML = item.acertou
-                    ? `
-                        <div class="mt-4 bg-emerald-50 border border-emerald-200 rounded-2xl p-4">
-                            <p class="font-bold text-emerald-900 text-sm sm:text-base flex items-center gap-2">
-                                <span>✅ Parabéns! Você acertou (${letraMarcada}: ${textoMarcado})</span>
-                            </p>
-                            <p class="text-sm text-emerald-800 mt-1.5 leading-relaxed">
-                                <strong>Por que está certo:</strong> ${q.explicacaoAcerto}
-                            </p>
-                        </div>
-                    `
-                    : `
-                        <div class="mt-4 bg-amber-50/90 border border-amber-200 rounded-2xl p-4 space-y-2">
-                            <p class="font-bold text-amber-950 text-sm sm:text-base flex items-center gap-2">
-                                <span>💛 Quase lá! Desta vez não foi a resposta certa</span>
-                            </p>
-                            <p class="text-sm text-slate-700">
-                                Você marcou a alternativa <strong>${letraMarcada}) ${textoMarcado}</strong>, mas a resposta correta era <strong>${letraCorreta}) ${textoCorreto}</strong>.
-                            </p>
-                            <p class="text-sm text-amber-900 bg-white/80 p-3 rounded-xl border border-amber-200/70 leading-relaxed">
-                                <strong>💡 Dica para aprender:</strong> ${q.dicaErro}
-                            </p>
-                        </div>
-                    `;
-
-                card.innerHTML = `
-                    <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-                        <span class="text-xs font-bold uppercase tracking-wider px-3 py-1 rounded-full ${
-                            item.acertou ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'
-                        }">
-                            Questão ${item.numero} • ${item.acertou ? 'Acertou' : 'Para Revisar'}
-                        </span>
-                        <span class="text-xs font-semibold text-slate-500">${q.tema}</span>
-                    </div>
-                    <p class="font-semibold text-slate-800 text-base leading-relaxed">${q.enunciado}</p>
-                    ${q.svg ? `<div class="my-3 flex justify-center"><div class="bg-slate-50 border border-slate-200 rounded-xl p-3">${q.svg}</div></div>` : ''}
-                    ${feedbackHTML}
-                `;
-                listaRev.appendChild(card);
-            });
-
-            esconderTodasTelas();
-            document.getElementById('tela-resultado').classList.remove('hidden');
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        // =========================================================================
-        // MODO PROFESSOR (INSPEÇÃO E ADIÇÃO DE QUESTÕES)
-        // =========================================================================
-        function alternarModoProfessor() {
-            const telaProf = document.getElementById('tela-professor');
-            if (!telaProf.classList.contains('hidden')) {
-                voltarInicio();
-                return;
-            }
-
-            esconderTodasTelas();
-            telaProf.classList.remove('hidden');
-            document.getElementById('texto-btn-professor').innerText = "Voltar ao Simulado";
-
-            // Preenche filtro de temas
-            const select = document.getElementById('filtro-tema-prof');
-            const valorAtual = select.value;
-            const temasUnicos = [...new Set(BANCO_QUESTOES.map(q => q.tema))].sort();
-            select.innerHTML = '<option value="TODOS">Todos os temas (' + BANCO_QUESTOES.length + ')</option>';
-            temasUnicos.forEach(t => {
-                const count = BANCO_QUESTOES.filter(q => q.tema === t).length;
-                const opt = document.createElement('option');
-                opt.value = t;
-                opt.innerText = `${t} (${count})`;
-                select.appendChild(opt);
-            });
-            if ([...select.options].some(o => o.value === valorAtual)) {
-                select.value = valorAtual;
-            }
-
-            renderizarBancoProfessor();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function renderizarBancoProfessor() {
-            const filtro = document.getElementById('filtro-tema-prof').value;
-            const lista = document.getElementById('lista-banco-professor');
-            document.getElementById('total-questoes-prof').innerText = BANCO_QUESTOES.length;
-            lista.innerHTML = '';
-
-            const filtradas = filtro === 'TODOS'
-                ? BANCO_QUESTOES
-                : BANCO_QUESTOES.filter(q => q.tema === filtro);
-
-            const letras = ['A', 'B', 'C', 'D'];
-
-            filtradas.forEach(q => {
-                const card = document.createElement('div');
-                card.className = "border border-slate-200 rounded-2xl p-4 bg-slate-50/70";
-                const opcoesHTML = q.opcoes.map((op, i) => `
-                    <li class="text-sm ${i === q.correta ? 'font-bold text-emerald-700' : 'text-slate-600'}">
-                        ${letras[i]}) ${op} ${i === q.correta ? '✅' : ''}
-                    </li>
-                `).join('');
-
-                card.innerHTML = `
-                    <div class="flex items-center justify-between gap-2 mb-2">
-                        <span class="text-xs font-bold bg-blue-100 text-blue-800 px-2.5 py-1 rounded-full">#${q.id} • ${q.tema}</span>
-                        ${q.svg ? '<span class="text-xs text-slate-400">🖼️ Possui ilustração SVG</span>' : ''}
-                    </div>
-                    <p class="font-semibold text-slate-800 text-sm sm:text-base mb-2">${q.enunciado}</p>
-                    <ul class="space-y-1 mb-3 pl-2">${opcoesHTML}</ul>
-                    <div class="text-xs text-slate-600 bg-white p-2.5 rounded-xl border border-slate-200 space-y-1">
-                        <p><strong class="text-emerald-700">Explicação do acerto:</strong> ${q.explicacaoAcerto}</p>
-                        <p><strong class="text-amber-700">Dica no erro:</strong> ${q.dicaErro}</p>
-                    </div>
-                `;
-                lista.appendChild(card);
-            });
-        }
-
-        function adicionarQuestaoProfessor(e) {
-            e.preventDefault();
-            const novoId = BANCO_QUESTOES.reduce((max, q) => Math.max(max, q.id), 0) + 1;
-            const nova = {
-                id: novoId,
-                tema: document.getElementById('nova-tema').value,
-                enunciado: document.getElementById('nova-enunciado').value.trim(),
-                svg: null,
-                opcoes: [
-                    document.getElementById('nova-op0').value.trim(),
-                    document.getElementById('nova-op1').value.trim(),
-                    document.getElementById('nova-op2').value.trim(),
-                    document.getElementById('nova-op3').value.trim()
-                ],
-                correta: parseInt(document.getElementById('nova-correta').value, 10),
-                explicacaoAcerto: document.getElementById('nova-exp-acerto').value.trim(),
-                dicaErro: document.getElementById('nova-dica-erro').value.trim()
-            };
-
-            BANCO_QUESTOES.push(nova);
-            salvarQuestaoExtraNuvem(nova);
-            e.target.reset();
-            alternarModoProfessor();
-            alternarModoProfessor();
-        }
-
-        // =========================================================================
-        // IMPORTAÇÃO EM LOTE (JSON / CSV) E EXPORTAÇÃO DO BANCO
-        // =========================================================================
-        function preencherExemploImportacao() {
-            const exemplo = [
-                {
-                    tema: "Frações",
-                    enunciado: "Ana comeu 2/5 de uma pizza. Que fração da pizza sobrou?",
-                    opcoes: ["3/5", "2/5", "1/5", "5/5"],
-                    correta: 0,
-                    explicacaoAcerto: "Isso mesmo! A pizza inteira tem 5/5. Tirando 2/5, sobram 3/5.",
-                    dicaErro: "Subtraia 2 partes de um total de 5 partes iguais: 5 - 2 = 3, ou seja, 3/5."
-                }
-            ];
-            document.getElementById('texto-importacao').value = JSON.stringify(exemplo, null, 2);
-        }
-
-        function lerArquivoImportacao(event) {
-            const arquivo = event.target.files[0];
-            if (!arquivo) return;
-            const leitor = new FileReader();
-            leitor.onload = (e) => {
-                document.getElementById('texto-importacao').value = e.target.result;
-            };
-            leitor.readAsText(arquivo, 'UTF-8');
-        }
-
-        function processarImportacaoLote() {
-            const bruto = document.getElementById('texto-importacao').value.trim();
-            const feedback = document.getElementById('feedback-importacao');
-            if (!bruto) {
-                feedback.className = "text-xs font-semibold text-rose-600";
-                feedback.innerText = "Cole um JSON ou CSV antes de importar.";
-                return;
-            }
-
-            let novasLista = [];
-            try {
-                if (bruto.startsWith('[') || bruto.startsWith('{')) {
-                    const parsed = JSON.parse(bruto);
-                    const arr = Array.isArray(parsed) ? parsed : [parsed];
-                    novasLista = arr.map(item => ({
-                        tema: item.tema || "Números Naturais",
-                        enunciado: String(item.enunciado || "").trim(),
-                        svg: item.svg || null,
-                        opcoes: Array.isArray(item.opcoes) ? item.opcoes.map(String) : [],
-                        correta: parseInt(item.correta ?? 0, 10),
-                        explicacaoAcerto: item.explicacaoAcerto || "Excelente! Você resolveu corretamente.",
-                        dicaErro: item.dicaErro || "Releia o enunciado com atenção e refaça os cálculos passo a passo."
-                    })).filter(q => q.enunciado && q.opcoes.length >= 2);
-                } else {
-                    // Formato CSV separado por ponto e vírgula
-                    const linhas = bruto.split(/\r?\n/).filter(l => l.trim() !== "");
-                    linhas.forEach(linha => {
-                        const cols = linha.split(';').map(c => c.trim());
-                        if (cols.length >= 7 && cols[1].toLowerCase() !== "enunciado") {
-                            novasLista.push({
-                                tema: cols[0] || "Números Naturais",
-                                enunciado: cols[1],
-                                svg: null,
-                                opcoes: [cols[2], cols[3], cols[4], cols[5]],
-                                correta: Math.min(3, Math.max(0, parseInt(cols[6], 10) || 0)),
-                                explicacaoAcerto: cols[7] || "Muito bem! Resposta correta.",
-                                dicaErro: cols[8] || "Revise os dados do problema e tente novamente."
-                            });
-                        }
-                    });
-                }
-
-                if (novasLista.length === 0) {
-                    throw new Error("Nenhuma questão válida encontrada.");
-                }
-
-                let proximoId = BANCO_QUESTOES.reduce((max, q) => Math.max(max, q.id), 0) + 1;
-                novasLista.forEach(q => {
-                    q.id = proximoId++;
-                    BANCO_QUESTOES.push(q);
-                    salvarQuestaoExtraNuvem(q);
-                });
-
-                feedback.className = "text-xs font-semibold text-emerald-700";
-                feedback.innerText = `✅ ${novasLista.length} ${novasLista.length === 1 ? 'questão importada' : 'questões importadas'} com sucesso!`;
-                document.getElementById('texto-importacao').value = "";
-                atualizarLimitesQuantidade();
-                renderizarBancoProfessor();
-            } catch (err) {
-                feedback.className = "text-xs font-semibold text-rose-600";
-                feedback.innerText = `Erro ao importar: verifique a estrutura do JSON ou CSV (${err.message}).`;
-            }
-        }
-
-        function exportarBancoJSON() {
-            const dados = JSON.stringify(BANCO_QUESTOES, null, 2);
-            const blob = new Blob([dados], { type: "application/json;charset=utf-8;" });
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement("a");
-            link.href = url;
-            link.download = "banco_questoes_saeb_5ano.json";
-            link.click();
-            URL.revokeObjectURL(url);
-        }
-
-        // =========================================================================
-        // DASHBOARD ESTATÍSTICO E EXPORTAÇÃO CSV
-        // =========================================================================
-        function abrirDashboard() {
-            esconderTodasTelas();
-            document.getElementById('tela-dashboard').classList.remove('hidden');
-            document.getElementById('texto-btn-professor').innerText = "Banco de Questões (Professor)";
-            renderizarDashboard();
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        }
-
-        function renderizarDashboard() {
-            const totalAvaliacoes = historicoAvaliacoes.length;
-            document.getElementById('kpi-total-avaliacoes').innerText = totalAvaliacoes;
-
-            // Calcula média geral
-            const mediaGeral = totalAvaliacoes > 0
-                ? Math.round(historicoAvaliacoes.reduce((acc, item) => acc + (item.percentual || 0), 0) / totalAvaliacoes)
-                : 0;
-            document.getElementById('kpi-media-geral').innerText = `${mediaGeral}%`;
-            document.getElementById('kpi-media-nota').innerText = totalAvaliacoes > 0
-                ? `Média em ${totalAvaliacoes} ${totalAvaliacoes === 1 ? 'avaliação' : 'avaliações'}`
-                : "Aguardando avaliações";
-
-            // Consolida estatísticas por questão e por tema
-            const statsQuestoes = {};
-            BANCO_QUESTOES.forEach(q => {
-                statsQuestoes[q.id] = {
-                    id: q.id,
-                    tema: q.tema,
-                    enunciado: q.enunciado,
-                    totalRespostas: 0,
-                    acertos: 0
-                };
-            });
-
-            const statsTemas = {};
-            historicoAvaliacoes.forEach(av => {
-                (av.respostasDetalhadas || []).forEach(r => {
-                    if (statsQuestoes[r.questaoId]) {
-                        statsQuestoes[r.questaoId].totalRespostas++;
-                        if (r.acertou) statsQuestoes[r.questaoId].acertos++;
-                    }
-                    const temaNome = r.tema || "Outros";
-                    if (!statsTemas[temaNome]) statsTemas[temaNome] = { total: 0, acertos: 0 };
-                    statsTemas[temaNome].total++;
-                    if (r.acertou) statsTemas[temaNome].acertos++;
-                });
-            });
-
-            const listaStatsQuestoes = Object.values(statsQuestoes).map(s => ({
-                ...s,
-                taxa: s.totalRespostas > 0 ? Math.round((s.acertos / s.totalRespostas) * 100) : null
-            }));
-
-            const respondidas = listaStatsQuestoes.filter(s => s.totalRespostas > 0);
-            if (respondidas.length > 0) {
-                const ordenadasPorDificuldade = [...respondidas].sort((a, b) => a.taxa - b.taxa);
-                const maisDificil = ordenadasPorDificuldade[0];
-                const maisFacil = ordenadasPorDificuldade[ordenadasPorDificuldade.length - 1];
-
-                document.getElementById('kpi-mais-dificil').innerText = `Q#${maisDificil.id} • ${maisDificil.tema}`;
-                document.getElementById('kpi-mais-dificil-taxa').innerText = `${maisDificil.taxa}% de acerto (${maisDificil.acertos}/${maisDificil.totalRespostas})`;
-
-                document.getElementById('kpi-mais-facil').innerText = `Q#${maisFacil.id} • ${maisFacil.tema}`;
-                document.getElementById('kpi-mais-facil-taxa').innerText = `${maisFacil.taxa}% de acerto (${maisFacil.acertos}/${maisFacil.totalRespostas})`;
-            } else {
-                document.getElementById('kpi-mais-dificil').innerText = "Sem dados";
-                document.getElementById('kpi-mais-dificil-taxa').innerText = "Realize um teste para medir";
-                document.getElementById('kpi-mais-facil').innerText = "Sem dados";
-                document.getElementById('kpi-mais-facil-taxa').innerText = "Realize um teste para medir";
-            }
-
-            // Renderiza Tabela de Questões (mais difíceis no topo, depois não respondidas)
-            const tbodyQuestoes = document.getElementById('tabela-questoes-estatisticas');
-            tbodyQuestoes.innerHTML = '';
-            const ordenadasTabela = [...listaStatsQuestoes].sort((a, b) => {
-                if (a.taxa === null && b.taxa === null) return a.id - b.id;
-                if (a.taxa === null) return 1;
-                if (b.taxa === null) return -1;
-                return a.taxa - b.taxa;
-            });
-
-            ordenadasTabela.forEach(q => {
-                const tr = document.createElement('tr');
-                tr.className = "hover:bg-slate-50 transition";
-
-                let badgeTaxa = `<span class="text-xs text-slate-400 font-medium">Não sorteada</span>`;
-                if (q.taxa !== null) {
-                    const corBadge = q.taxa < 50
-                        ? "bg-rose-100 text-rose-800"
-                        : q.taxa < 80
-                            ? "bg-amber-100 text-amber-800"
-                            : "bg-emerald-100 text-emerald-800";
-                    badgeTaxa = `<span class="text-xs font-bold px-2.5 py-1 rounded-full ${corBadge}">${q.taxa}%</span>`;
-                }
-
-                tr.innerHTML = `
-                    <td class="py-3 px-4 font-bold text-slate-700">#${q.id}</td>
-                    <td class="py-3 px-4 font-medium text-indigo-700 whitespace-nowrap">${q.tema}</td>
-                    <td class="py-3 px-4 text-slate-600 max-w-md truncate" title="${q.enunciado}">${q.enunciado}</td>
-                    <td class="py-3 px-4 text-center font-semibold text-slate-700">${q.totalRespostas}</td>
-                    <td class="py-3 px-4 text-center font-semibold text-emerald-700">${q.acertos}</td>
-                    <td class="py-3 px-4 text-center">${badgeTaxa}</td>
-                `;
-                tbodyQuestoes.appendChild(tr);
-            });
-
-            // Renderiza Histórico de Participantes
-            const tbodyAlunos = document.getElementById('tabela-historico-alunos');
-            tbodyAlunos.innerHTML = '';
-            if (historicoAvaliacoes.length === 0) {
-                tbodyAlunos.innerHTML = `<tr><td colspan="6" class="py-6 px-4 text-center text-slate-400">Nenhuma avaliação concluída ainda. Faça um simulado para ver os indicadores aqui!</td></tr>`;
-            } else {
-                historicoAvaliacoes.slice(0, 30).forEach(av => {
-                    const tr = document.createElement('tr');
-                    tr.className = "hover:bg-slate-50 transition";
-                    const temasTexto = (av.temasRevisar && av.temasRevisar.length > 0)
-                        ? av.temasRevisar.join(", ")
-                        : "Nenhum (Gabaritou!)";
-
-                    tr.innerHTML = `
-                        <td class="py-3 px-4 text-xs text-slate-500 whitespace-nowrap">${av.dataFormatada || '-'}</td>
-                        <td class="py-3 px-4 font-semibold text-slate-800">${av.nome || 'Estudante'}</td>
-                        <td class="py-3 px-4 text-center text-slate-600">${av.totalQuestoes}</td>
-                        <td class="py-3 px-4 text-center font-bold text-blue-700">${av.acertos}</td>
-                        <td class="py-3 px-4 text-center font-bold text-emerald-700">${av.percentual}%</td>
-                        <td class="py-3 px-4 text-xs text-slate-600">${temasTexto}</td>
-                    `;
-                    tbodyAlunos.appendChild(tr);
-                });
-            }
-
-            renderizarGraficosDashboard(statsTemas);
-        }
-
-        function renderizarGraficosDashboard(statsTemas) {
-            if (typeof Chart === 'undefined') return;
-
-            // Gráfico 1: Distribuição de Notas
-            const faixas = [0, 0, 0, 0]; // 0-49%, 50-69%, 70-89%, 90-100%
-            historicoAvaliacoes.forEach(av => {
-                const p = av.percentual || 0;
-                if (p < 50) faixas[0]++;
-                else if (p < 70) faixas[1]++;
-                else if (p < 90) faixas[2]++;
-                else faixas[3]++;
-            });
-
-            const ctxDist = document.getElementById('grafico-distribuicao').getContext('2d');
-            if (chartDistribuicao) chartDistribuicao.destroy();
-            chartDistribuicao = new Chart(ctxDist, {
-                type: 'bar',
-                data: {
-                    labels: ['0% a 49%', '50% a 69%', '70% a 89%', '90% a 100%'],
-                    datasets: [{
-                        label: 'Avaliações',
-                        data: faixas,
-                        backgroundColor: ['#f43f5e', '#f59e0b', '#3b82f6', '#10b981'],
-                        borderRadius: 8
-                    }]
-                },
-                options: {
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { display: false } },
-                    scales: {
-                        y: { beginAtZero: true, ticks: { precision: 0 } }
-                    }
-                }
-            });
-
-            // Gráfico 2: Desempenho por Tema
-            const temasLabels = Object.keys(statsTemas);
-            const temasValores = temasLabels.map(t => Math.round((statsTemas[t].acertos / statsTemas[t].total) * 100));
-
-            const ctxTemas = document.getElementById('grafico-temas').getContext('2d');
-            if (chartTemas) chartTemas.destroy();
-            chartTemas = new Chart(ctxTemas, {
-                type: 'bar',
-                data: {
-                    labels: temasLabels.length > 0 ? temasLabels : ['Sem dados'],
-                    datasets: [{
-                        label: '% de Acerto',
-                        data: temasValores.length > 0 ? temasValores : [0],
-                        backgroundColor: '#6366f1',
-                        borderRadius: 6
-                    }]
-                },
-                options: {
-                    indexAxis: 'y',
-                    responsive: true,
-                    maintainAspectRatio: false,
-                    plugins: { legend: { display: false } },
-                    scales: {
-                        x: { beginAtZero: true, max: 100 }
-                    }
-                }
-            });
-        }
-
-        function exportarRelatorioCSV() {
-            const linhas = [
-                ["Data", "Estudante", "Total Questoes", "Acertos", "Aproveitamento (%)", "Temas para Revisar"].join(";")
-            ];
-            historicoAvaliacoes.forEach(av => {
-                const temas = (av.temasRevisar && av.temasRevisar.length > 0) ? av.temasRevisar.join(", ") : "Nenhum";
-                linhas.push([
-                    `"${av.dataFormatada || ''}"`,
-                    `"${(av.nome || 'Estudante').replace(/"/g, '""')}"`,
-                    av.totalQuestoes,
-                    av.acertos,
-                    av.percentual,
-                    `"${temas}"`
-                ].join(";"));
-            });
-
-            const csvConteudo = "\uFEFF" + linhas.join("\n");
-            const blob = new Blob([csvConteudo], { type: "text/csv;charset=utf-8;" });
-            const url = URL.createObjectURL(blob);
-            const link = document.createElement("a");
-            link.href = url;
-            link.download = `relatorio_saeb_matematica_${new Date().toISOString().slice(0, 10)}.csv`;
-            link.click();
-            URL.revokeObjectURL(url);
-        }
-
-        // Expõe funções no escopo global para os eventos inline do HTML
-        window.voltarInicio = voltarInicio;
-        window.iniciarSimulado = iniciarSimulado;
-        window.atualizarQtdEscolhida = atualizarQtdEscolhida;
-        window.mudarQuestao = mudarQuestao;
-        window.irParaPrimeiraSemResposta = irParaPrimeiraSemResposta;
-        window.finalizarSimulado = finalizarSimulado;
-        window.alternarModoProfessor = alternarModoProfessor;
-        window.renderizarBancoProfessor = renderizarBancoProfessor;
-        window.adicionarQuestaoProfessor = adicionarQuestaoProfessor;
-        window.preencherExemploImportacao = preencherExemploImportacao;
-        window.lerArquivoImportacao = lerArquivoImportacao;
-        window.processarImportacaoLote = processarImportacaoLote;
-        window.exportarBancoJSON = exportarBancoJSON;
-        window.abrirDashboard = abrirDashboard;
-        window.exportarRelatorioCSV = exportarRelatorioCSV;
-
-        // Inicializa limites e banco na nuvem
-        atualizarLimitesQuantidade();
-        inicializarFirebase();
-    </script>
+    inicializarApp();
+  </script>
 </body>
 </html>
